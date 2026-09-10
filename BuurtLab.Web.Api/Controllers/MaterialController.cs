@@ -1,86 +1,73 @@
-using BuurtLab.Web.Api.Models;
+using BuurtLab.WEB.API.Models;
 using Microsoft.AspNetCore.Mvc;
+using System.Xml.Linq;
 
-namespace BuurtLab.Web.Api.Controllers
-{
-    [ApiController]
-    [Route("[controller]")]
-    public class MaterialController : ControllerBase
-    {
-        private static List<MaterialModel> _materialList { get; set; } = [];
-        public MaterialController()
-        {
-            if (_materialList.Count > 0)
-                return;
+namespace BuurtLab.WEB.API.Controllers;
 
-            _materialList.Add(new MaterialModel
-            {
-                Description = "Ik weet het niet",
-                Id = 1,
-                Name = "Computer"
-            });
-            _materialList.Add(new MaterialModel
-            {
-                Description = "Ik weet het",
-                Id = 5,
-                Name = "Printer"
-            });
+[ApiController]
+[Route("API/V1/[controller]")]
+
+public class MaterialController : ControllerBase {
+    private static List<MaterialModel> _materialsList { get; set; } = [];
+
+    public MaterialController() {
+        _materialsList.Add(new MaterialModel {
+            Id = 1,
+            Name = "Plastic",
+            Description = "Plastic is plastikich"
+        });
+
+        _materialsList.Add(new MaterialModel {
+            Id = 2,
+            Name = "Wood",
+            Description = "Wood is wooden"
+        });
+    }
+
+    [HttpGet(Name = "GetAllMaterials")]
+
+    public IActionResult GetAll() {
+        return Ok(_materialsList);
+    }
+
+
+    [HttpGet("{id}", Name = "GetById")]
+    public IActionResult GetById(int id) {
+        var responseModel = _materialsList.FirstOrDefault(m => m.Id == id);
+        if (responseModel == null) {
+            return NotFound();
         }
+        return Ok(responseModel);
+    }
+    [HttpPost(Name = "CreateMaterial")]
+    public IActionResult CreateMaterial([FromBody] MaterialCreateModel material) {
+        var materialModel = new MaterialModel {
+            Id = _materialsList.Count > 0 ? _materialsList.Max(m => m.Id) + 1 : 1,
+            Name = material.Name,
+            Description = material.Description
+        };
+        _materialsList.Add(materialModel);
+        return Created($"/api/v1/materials/{materialModel.Id}", materialModel);
+    }
 
-        [HttpGet(Name = "GetAllMaterials")]
-        public IActionResult GetAll()
-        {
-            return Ok(_materialList);
+    [HttpPut()]
+    public IActionResult UpdateMaterial([FromBody] MaterialModel material) {
+        var existingMaterial = _materialsList.FirstOrDefault(m => m.Id == material.Id);
+        if (existingMaterial == null) {
+            return NotFound();
         }
+        existingMaterial.Name = material.Name;
+        existingMaterial.Description = material.Description;
+        return NoContent();
+    }
 
-        [HttpGet(Name = "GetById")]
-        public IActionResult Get(int Id)
-        {
-            var responseModel = _materialList.FirstOrDefault(x => x.Id == Id);
-            if (responseModel == null)
-                return NotFound();
-
-            return Ok(responseModel);
+    [HttpDelete("{id}")]
+    public IActionResult Delete(int id) {
+        MaterialModel? material = _materialsList.FirstOrDefault(m => m.Id == id);
+        if (material is null) {
+            return NotFound();
         }
-
-        [HttpPost(Name = "CreateMaterial")]
-        public IActionResult CreateMaterial([FromBody] MaterialCreateModel material)
-        {
-            var newMaterial = new MaterialModel
-            {
-                Id = _materialList.Max(x => x.Id) + 1,
-                Name = material.Name,
-                Description = material.Description
-            };
-            _materialList.Add(newMaterial);
-            return Created($"/api/materials/{newMaterial.Id}", newMaterial);
-        }
-
-        [HttpPut("{id}", Name = "UpdateMaterial")]
-        public IActionResult UpdateMaterial(int id, [FromBody] MaterialCreateModel material)
-        {
-            var existingMaterial = _materialList.FirstOrDefault(x => x.Id == id);
-            if (existingMaterial == null)
-                return NotFound();
-
-            existingMaterial.Name = material.Name;
-            existingMaterial.Description = material.Description;
-
-            return NoContent();
-        }
-
-
-        [HttpDelete("{id}", Name = "DeleteMaterial")]
-        public IActionResult DeleteMaterial(int id)
-        {
-            var existing = _materialList.FirstOrDefault(x => x.Id == id);
-            if (existing == null)
-                return NotFound();
-
-            _materialList.Remove(existing);
-            return NoContent();
-        }
-
-
+        _materialsList.Remove(material);
+        return NoContent();
     }
 }
