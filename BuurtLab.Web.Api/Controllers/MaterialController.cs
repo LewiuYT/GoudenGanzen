@@ -6,7 +6,6 @@ namespace BuurtLab.WEB.API.Controllers;
 
 [ApiController]
 [Route("API/V1/[controller]")]
-
 public class MaterialController : ControllerBase {
     private static List<MaterialModel> _materialsList { get; set; } = [];
 
@@ -25,13 +24,12 @@ public class MaterialController : ControllerBase {
     }
 
     [HttpGet(Name = "GetAllMaterials")]
-
     public IActionResult GetAll() {
         return Ok(_materialsList);
     }
 
 
-    [HttpGet("{id}", Name = "GetById")]
+    [HttpGet("{id}", Name = "GetMaterialById")]
     public IActionResult GetById(int id) {
         var responseModel = _materialsList.FirstOrDefault(m => m.Id == id);
         if (responseModel == null) {
@@ -69,13 +67,5 @@ public class MaterialController : ControllerBase {
         }
         _materialsList.Remove(material);
         return NoContent();
-    }
-}
-
-public class BorrowerController : Controller
-{
-    public IActionResult Index()
-    {
-        return View();
     }
 }
