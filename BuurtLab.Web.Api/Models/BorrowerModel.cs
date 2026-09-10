@@ -4,6 +4,4 @@ public class BorrowerModel : BorrowerCreateModel
 {
     public int Id { get; set; }
 
-
-
 }
