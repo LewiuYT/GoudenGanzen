@@ -71,3 +71,11 @@ public class MaterialController : ControllerBase {
         return NoContent();
     }
 }
+
+public class BorrowerController : Controller
+{
+    public IActionResult Index()
+    {
+        return View();
+    }
+}
