@@ -1,7 +1,6 @@
 namespace BuurtLab.WEB.API.Models;
 
-public class BorrowingCreateModel
-{
+public class BorrowingCreateModel {
     public int BorrowerId { get; set; }
     public int MaterialId { get; set; }
     public DateTime BorrowedAt { get; set; }
