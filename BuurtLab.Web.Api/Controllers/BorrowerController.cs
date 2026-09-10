@@ -51,8 +51,25 @@ public class BorrowerController : Controller
     }
 
     [HttpPost(Name = "CreateBorrower")]
+    
     public IActionResult CreateMaterial([FromBody] BorrowerCreateModel borrower)
     {
+        if (string.IsNullOrWhiteSpace(borrower.FirstName))
+        {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.LastName))
+        {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.PhoneNumber))
+        {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.Email))
+        {
+            return BadRequest();
+        }
         var borrowModel = new BorrowerModel
         {
             Id = borrowerList.Count > 0 ? borrowerList.Max(m => m.Id) + 1 : 1,
@@ -71,6 +88,22 @@ public class BorrowerController : Controller
         if (existingMaterial == null)
         {
             return NotFound();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.FirstName))
+        {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.LastName))
+        {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.PhoneNumber))
+        {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrower.Email))
+        {
+            return BadRequest();
         }
         existingMaterial.LastName = borrower.LastName;
         existingMaterial.FirstName = borrower.FirstName;
