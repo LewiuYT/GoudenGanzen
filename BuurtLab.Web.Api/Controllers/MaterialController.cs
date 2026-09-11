@@ -7,9 +7,13 @@ namespace BuurtLab.WEB.API.Controllers;
 [ApiController]
 [Route("API/V1/[controller]")]
 public class MaterialController : ControllerBase {
+    private bool _isInitialized = false;
     private static List<MaterialModel> _materialsList { get; set; } = [];
 
     public MaterialController() {
+        if (_isInitialized) {
+            return;
+        }
         _materialsList.Add(new MaterialModel {
             Id = 1,
             Name = "Plastic",
@@ -21,6 +25,7 @@ public class MaterialController : ControllerBase {
             Name = "Wood",
             Description = "Wood is wooden"
         });
+        _isInitialized = true;
     }
 
     [HttpGet(Name = "GetAllMaterials")]
