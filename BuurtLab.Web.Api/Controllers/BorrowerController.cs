@@ -1,3 +1,4 @@
+using BuurtLab.Web.Api.Models;
 using BuurtLab.WEB.API.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -37,6 +38,13 @@ public class BorrowerController : Controller
     {
         return Ok(borrowerList);
     }
+    [HttpGet("SelectList",Name = "GetBorrowerSelectList")]
+    public IActionResult GetBorrowerSelectList()
+    {
+        
+        var result = borrowerList.Select(x => new SelectListItem { Id = x.Id, Name = x.FirstName + " " + x.LastName });
+        return Ok(result);
+    } 
 
 
     [HttpGet("{id}", Name = "GetBorrowerById")]
@@ -99,5 +107,6 @@ public class BorrowerController : Controller
         borrowerList.Remove(borrower);
         return NoContent();
     }
+
 
 }
