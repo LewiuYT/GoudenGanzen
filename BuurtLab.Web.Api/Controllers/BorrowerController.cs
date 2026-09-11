@@ -38,6 +38,7 @@ public class BorrowerController : Controller
     {
         return Ok(borrowerList);
     }
+    
     [HttpGet("SelectList",Name = "GetBorrowerSelectList")]
     public IActionResult GetBorrowerSelectList()
     {

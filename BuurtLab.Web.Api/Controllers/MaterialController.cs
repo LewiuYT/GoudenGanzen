@@ -1,3 +1,4 @@
+using BuurtLab.Web.Api.Models;
 using BuurtLab.WEB.API.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Xml.Linq;
@@ -31,6 +32,12 @@ public class MaterialController : ControllerBase {
     [HttpGet(Name = "GetAllMaterials")]
     public IActionResult GetAll() {
         return Ok(_materialsList);
+    }
+    [HttpGet("SelectList" , Name ="MaterialSelectList")]
+    public IActionResult GetMaterialSelectList()
+    {
+        var result = _materialsList.Select(x => new SelectListItem { Id = x.Id , Name = x.Name });
+        return Ok(result);
     }
 
 
