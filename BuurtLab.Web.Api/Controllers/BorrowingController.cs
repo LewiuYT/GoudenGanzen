@@ -28,7 +28,7 @@ public class BorrowingController : ControllerBase
 
     [HttpPost(Name = "CreateBorrowing")]
     public IActionResult CreateBorrowing([FromBody] BorrowingCreateModel borrowing)
-    {
+    {      
         var borrowingModel = new BorrowingModel
         {
             Id = _borrowings.Count > 0 ? _borrowings.Max(m => m.Id) + 1 : 1,
@@ -52,6 +52,18 @@ public class BorrowingController : ControllerBase
         if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt)
         {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.BorrowerId?.ToString())) {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.MaterialId?.ToString())) {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString())) {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
+            return BadRequest();
         }
         _borrowings.Add(borrowingModel);
         return Created($"/api/v1/materials/{borrowingModel.Id}", borrowingModel);
@@ -84,6 +96,18 @@ public class BorrowingController : ControllerBase
         if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt)
         {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.BorrowerId?.ToString())) {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.MaterialId?.ToString())) {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString())) {
+            return BadRequest();
+        }
+        if (string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
+            return BadRequest();
         }
         return NoContent();
     }
