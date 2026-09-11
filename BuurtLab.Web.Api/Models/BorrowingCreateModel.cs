@@ -1,4 +1,4 @@
-namespace BuurtLab.WEB.API.Models;
+namespace BuurtLab.Web.Api.Models;
 
 public class BorrowingCreateModel {
     public int BorrowerId { get; set; }

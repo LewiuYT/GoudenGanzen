@@ -1,8 +1,8 @@
-using BuurtLab.WEB.API.Models;
+using BuurtLab.Web.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Xml.Linq;
 
-namespace BuurtLab.WEB.API.Controllers;
+namespace BuurtLab.Web.Api.Controllers;
 
 [ApiController]
 [Route("API/V1/[controller]")]
