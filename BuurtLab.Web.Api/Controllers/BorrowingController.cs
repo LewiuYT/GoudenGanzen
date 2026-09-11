@@ -9,6 +9,7 @@ namespace BuurtLab.WEB.API.Controllers;
 public class BorrowingController : ControllerBase
 {
     private static List<BorrowingModel> _borrowings = new List<BorrowingModel>();
+    private const int LoanPeriodDays = 14;
     [HttpGet]
     public ActionResult<IEnumerable<BorrowingModel>> GetAll()
     {
@@ -27,16 +28,16 @@ public class BorrowingController : ControllerBase
     }
 
     [HttpPost(Name = "CreateBorrowing")]
-    public IActionResult CreateBorrowing([FromBody] BorrowingCreateModel borrowing)
-    {      
-        var borrowingModel = new BorrowingModel
-        {
+    public IActionResult CreateBorrowing([FromBody] BorrowingCreateModel borrowing) {
+        const int LoanPeriodDays = 14;
+
+        var borrowingModel = new BorrowingModel {
             Id = _borrowings.Count > 0 ? _borrowings.Max(m => m.Id) + 1 : 1,
             BorrowerId = borrowing.BorrowerId,
             MaterialId = borrowing.MaterialId,
             BorrowedAt = borrowing.BorrowedAt,
             ReturnedAt = borrowing.ReturnedAt,
-            DueDate = borrowing.DueDate
+            DueDate = borrowing.BorrowedAt.AddDays(LoanPeriodDays)
         };
         if (borrowing.BorrowerId < 0 || borrowing.MaterialId < 0)
         {
@@ -49,17 +50,9 @@ public class BorrowingController : ControllerBase
         if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value > DateTime.Now) {
             return BadRequest("ReturnedAt cannot be in the future.");
         }
-
-        if (borrowing.DueDate.HasValue && borrowing.DueDate.Value < borrowing.BorrowedAt) {
-            return BadRequest("DueDate cannot be earlier than BorrowedAt.");
-        }
-
         if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt)
         {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString())|| string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
-            return BadRequest();
         }
         _borrowings.Add(borrowingModel);
         return Created($"/api/v1/materials/{borrowingModel.Id}", borrowingModel);
