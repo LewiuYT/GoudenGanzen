@@ -35,34 +35,30 @@ public class BorrowingController : ControllerBase
             BorrowerId = borrowing.BorrowerId,
             MaterialId = borrowing.MaterialId,
             BorrowedAt = borrowing.BorrowedAt,
-            ReturnedAt = borrowing.ReturnedAt
+            ReturnedAt = borrowing.ReturnedAt,
+            DueDate = borrowing.DueDate
         };
-        if (borrowing.BorrowerId < 0)
+        if (borrowing.BorrowerId < 0 || borrowing.MaterialId < 0)
         {
-            return BadRequest("BorrowerId must be greater than 0.");
-        }
-        if (borrowing.MaterialId < 0)
-        {
-            return BadRequest("MaterialId must be greater than 0.");
+            return BadRequest("Your Id must be greater than 0.");
         }
         if (borrowing.BorrowedAt > DateTime.Now)
         {
             return BadRequest("BorrowedAt cannot be in the future.");
         }
+        if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value > DateTime.Now) {
+            return BadRequest("ReturnedAt cannot be in the future.");
+        }
+
+        if (borrowing.DueDate.HasValue && borrowing.DueDate.Value < borrowing.BorrowedAt) {
+            return BadRequest("DueDate cannot be earlier than BorrowedAt.");
+        }
+
         if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt)
         {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
         }
-        if (string.IsNullOrWhiteSpace(borrowing.BorrowerId?.ToString())) {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.MaterialId?.ToString())) {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString())) {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
+        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString())|| string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
             return BadRequest();
         }
         _borrowings.Add(borrowingModel);
@@ -81,13 +77,9 @@ public class BorrowingController : ControllerBase
         existingBorrowing.MaterialId = borrowing.MaterialId;
         existingBorrowing.BorrowedAt = borrowing.BorrowedAt;
         existingBorrowing.ReturnedAt = borrowing.ReturnedAt;
-        if (borrowing.BorrowerId < 0)
-        {
-            return BadRequest("BorrowerId must be greater than 0.");
-        }
-        if (borrowing.MaterialId < 0)
-        {
-            return BadRequest("MaterialId must be greater than 0.");
+        
+        if (borrowing.BorrowerId < 0 || borrowing.MaterialId < 0) {
+            return BadRequest("Your Id must be greater than 0.");
         }
         if (borrowing.BorrowedAt > DateTime.Now)
         {
@@ -97,16 +89,7 @@ public class BorrowingController : ControllerBase
         {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
         }
-        if (string.IsNullOrWhiteSpace(borrowing.BorrowerId?.ToString())) {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.MaterialId?.ToString())) {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString())) {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
+        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString()) || string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
             return BadRequest();
         }
         return NoContent();
