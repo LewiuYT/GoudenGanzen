@@ -54,19 +54,7 @@ public class BorrowerController : Controller
     
     public IActionResult CreateMaterial([FromBody] BorrowerCreateModel borrower)
     {
-        if (string.IsNullOrWhiteSpace(borrower.FirstName))
-        {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.LastName))
-        {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.PhoneNumber))
-        {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.Email))
+        if (string.IsNullOrWhiteSpace(borrower.FirstName) || string.IsNullOrWhiteSpace(borrower.LastName) || string.IsNullOrWhiteSpace(borrower.PhoneNumber) || (string.IsNullOrWhiteSpace(borrower.Email)))
         {
             return BadRequest();
         }
@@ -84,26 +72,14 @@ public class BorrowerController : Controller
     [HttpPut()]
     public IActionResult UpdateMaterial([FromBody] BorrowerModel borrower)
     {
+        if (string.IsNullOrWhiteSpace(borrower.FirstName) || string.IsNullOrWhiteSpace(borrower.LastName) || string.IsNullOrWhiteSpace(borrower.PhoneNumber) || (string.IsNullOrWhiteSpace(borrower.Email)))
+        {
+            return BadRequest();
+        }
         var existingMaterial = borrowerList.FirstOrDefault(m => m.Id == borrower.Id);
         if (existingMaterial == null)
         {
             return NotFound();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.FirstName))
-        {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.LastName))
-        {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.PhoneNumber))
-        {
-            return BadRequest();
-        }
-        if (string.IsNullOrWhiteSpace(borrower.Email))
-        {
-            return BadRequest();
         }
         existingMaterial.LastName = borrower.LastName;
         existingMaterial.FirstName = borrower.FirstName;
