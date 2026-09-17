@@ -1,7 +1,10 @@
-﻿@using BuurtLab.Web.Models.Models
+﻿@page "/borrowers"
+
+@using BuurtLab.Web.Models.Models
 @using MudBlazor
 
-@page "/borrowers"
+@rendermode InteractiveServer
+
 <PageTitle>Uitleners</PageTitle>
 
 <h3>Uitleners</h3>
@@ -40,12 +43,18 @@
 </MudGrid>
 
 @code {
-    protected List<BorrowerModel> BorrowerList { get; set; } = new()
+    [Inject]
+    public HttpClient HttpClient { get; set; } = default;
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        new BorrowerModel { Id = 1, FirstName = "Jan", LastName = "Peeters", Email = "jan@example.com", PhoneNumber = "0470 11 22 33" },
-        new BorrowerModel { Id = 2, FirstName = "Sara", LastName = "Willems", Email = "sara@example.com", PhoneNumber = "0498 22 33 44" },
-        new BorrowerModel { Id = 3, FirstName = "Tom", LastName = "Jacobs", Email = "tom@example.com", PhoneNumber = "0468 55 66 77" }
-    };
+        if (!firstRender) return;
+        List<BorrowerModel>? borrower =
+        await HttpClient.GetFromJsonAsync<List<BorrowerModel>>("api/v1/borrower");
+        BorrowerList = borrower ?? new();
+        SelectedBorrower= BorrowerList.FirstOrDefault();
+        StateHasChanged();
+    }
+    protected List<BorrowerModel> BorrowerList { get; set; } = [];
 
     protected BorrowerModel? SelectedBorrower { get; set; }
 
