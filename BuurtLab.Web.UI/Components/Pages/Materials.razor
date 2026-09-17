@@ -1,6 +1,10 @@
-﻿@using BuurtLab.Web.Models.Models
+﻿@page "/materials"
+
+@using BuurtLab.Web.Models.Models
 @using MudBlazor
-@page "/materials"
+
+@rendermode InteractiveServer
+
 <h3>Materials</h3>
 
 <MudGrid>
@@ -34,9 +38,18 @@
 
 
 @code {
-
-	protected List <MaterialModel> MaterialList { get; set; } = new() { new MaterialModel { Id = 1, Name = "Beamer", Description = "Projector voor presentaties." }, new MaterialModel { Id = 2, Name = "Digitale camera", Description = "Camera voor foto en video." }, new MaterialModel { Id = 3, Name = "Statief", Description = "Statief voor camera of smartphone." } };
-
+	[Inject]
+	public HttpClient HttpClient { get; set; } = default;
+	protected override async Task OnAfterRenderAsync(bool firstRender) {
+		if (!firstRender) return;
+		List<MaterialModel>? materials =
+		await HttpClient.GetFromJsonAsync<List<MaterialModel>>("api/v1/material");
+		MaterialList = materials ?? new();
+		SelectedMaterial = MaterialList.FirstOrDefault();
+		StateHasChanged();
+	}
+	protected List<MaterialModel> MaterialList { get; set; } = [];
 	protected MaterialModel? SelectedMaterial { get; set; }
-	protected void SelectMaterial(MaterialModel material) { SelectedMaterial = material; }
+	protected void SelectMaterial(MaterialModel material) { 
+		SelectedMaterial = material; }
 }
