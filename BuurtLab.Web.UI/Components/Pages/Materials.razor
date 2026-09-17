@@ -1,22 +1,25 @@
 ﻿@using BuurtLab.Web.Models.Models
 @using MudBlazor
+@page "/materials"
 <h3>Materials</h3>
 
 <MudGrid>
-	<MudItem xs="12" md="4">
+	<MudItem xs="12" md="8">
 		<MudPaper Class="pa-4">
 			<MudText Typo="Typo.h6">Materialen</MudText>
 
 			@foreach (MaterialModel material in MaterialList) {
 				<MudButton FullWidth="true"
 						   Variant="Variant.Text"
+						   Color="Color.Success"
 						   OnClick="@(() => SelectMaterial(material))">
 					@material.Name
 				</MudButton>
+			}
 			</MudPaper>
 		</MudItem>
 
-		<MudItem xs="12" md="8">
+		<MudItem xs="12" md="4">
 			<MudPaper Class="pa-4">
 				@if (SelectedMaterial is null) {
 					<MudText>Selecteer een materiaal.</MudText>
@@ -32,7 +35,7 @@
 
 @code {
 
-	protected List MaterialList { get; set; } = new() { new MaterialModel { Id = 1, Name = "Beamer", Description = "Projector voor presentaties." }, new MaterialModel { Id = 2, Name = "Digitale camera", Description = "Camera voor foto en video." }, new MaterialModel { Id = 3, Name = "Statief", Description = "Statief voor camera of smartphone." } };
+	protected List <MaterialModel> MaterialList { get; set; } = new() { new MaterialModel { Id = 1, Name = "Beamer", Description = "Projector voor presentaties." }, new MaterialModel { Id = 2, Name = "Digitale camera", Description = "Camera voor foto en video." }, new MaterialModel { Id = 3, Name = "Statief", Description = "Statief voor camera of smartphone." } };
 
 	protected MaterialModel? SelectedMaterial { get; set; }
 	protected void SelectMaterial(MaterialModel material) { SelectedMaterial = material; }
