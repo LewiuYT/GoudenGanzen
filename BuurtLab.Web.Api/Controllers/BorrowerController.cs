@@ -20,7 +20,8 @@ public class BorrowerController : Controller
             Id = 1,
             LastName = "piet",
             FirstName = "Piraat",
-            Email = "piet.piraat@gmail.com"
+            Email = "piet.piraat@gmail.com",
+            PhoneNumber = "O422 11 33 44"
         });
 
         borrowerList.Add(new BorrowerModel
@@ -28,7 +29,8 @@ public class BorrowerController : Controller
             Id = 2,
             LastName = "ik",
             FirstName = "ben",
-            Email = "ik.ben@gmail.com"
+            Email = "ik.ben@gmail.com",
+            PhoneNumber = "0488 67 89 00"
         });
     }
 
@@ -71,7 +73,8 @@ public class BorrowerController : Controller
             Id = borrowerList.Count > 0 ? borrowerList.Max(m => m.Id) + 1 : 1,
             LastName = borrower.LastName,
             FirstName = borrower.FirstName,
-            Email = borrower.Email
+            Email = borrower.Email,
+            PhoneNumber = borrower.PhoneNumber
         };
         borrowerList.Add(borrowModel);
         return Created($"/api/v1/borrower/{borrowModel.Id}", borrowModel);
@@ -92,6 +95,7 @@ public class BorrowerController : Controller
         existingMaterial.LastName = borrower.LastName;
         existingMaterial.FirstName = borrower.FirstName;
         existingMaterial.Email = borrower.Email;
+        existingMaterial.PhoneNumber = borrower.PhoneNumber;
 
         return NoContent();
     }
