@@ -7,6 +7,34 @@ namespace BuurtLab.Web.Api.Controllers;
 [Route("API/V1/[controller]")]
 public class BorrowingController : ControllerBase {
     private static List<BorrowingModel> _borrowings = new List<BorrowingModel>();
+
+    public BorrowingController()
+    {
+        if (_borrowings.Count > 0)
+            return;
+
+        _borrowings.Add(new BorrowingModel  
+        {
+            Id = 1,
+            BorrowerId = 1,
+            MaterialId = 1,
+            LoanDurationDays = 7,
+            BorrowedAt = DateTime.Now,
+            ReturnedAt = null
+        });
+
+        _borrowings.Add(new BorrowingModel
+        {
+            Id = 2,
+            BorrowerId = 2,
+            MaterialId = 2,
+            LoanDurationDays = 7,
+            BorrowedAt = DateTime.Now,
+            ReturnedAt = null
+        });
+    }
+  
+
     [HttpGet]
     public ActionResult<IEnumerable<BorrowingModel>> GetAll() {
         return Ok(_borrowings);
