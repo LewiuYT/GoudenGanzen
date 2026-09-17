@@ -1,0 +1,56 @@
+﻿@using BuurtLab.Web.Models.Models
+@using MudBlazor
+
+@page "/borrowers"
+<PageTitle>Uitleners</PageTitle>
+
+<h3>Uitleners</h3>
+
+<MudGrid>
+    <MudItem xs="12" md="8">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6">Uitleners</MudText>
+
+            @foreach (var borrower in BorrowerList)
+            {
+                <MudButton FullWidth="true"
+                           Variant="Variant.Text"
+                           Color="Color.Info"
+                           OnClick="@(() => SelectBorrower(borrower))">
+                    @borrower.FirstName @borrower.LastName
+                </MudButton>
+            }
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" md="4">
+        <MudPaper Class="pa-4">
+            @if (SelectedBorrower is null)
+            {
+                <MudText>Selecteer een uitlener.</MudText>
+            }
+            else
+            {
+                <MudText Typo="Typo.h6">@SelectedBorrower.FirstName @SelectedBorrower.LastName</MudText>
+                <MudText>Email: @SelectedBorrower.Email</MudText>
+                <MudText>Telefoon: @SelectedBorrower.PhoneNumber</MudText>
+            }
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    protected List<BorrowerModel> BorrowerList { get; set; } = new()
+    {
+        new BorrowerModel { Id = 1, FirstName = "Jan", LastName = "Peeters", Email = "jan@example.com", PhoneNumber = "0470 11 22 33" },
+        new BorrowerModel { Id = 2, FirstName = "Sara", LastName = "Willems", Email = "sara@example.com", PhoneNumber = "0498 22 33 44" },
+        new BorrowerModel { Id = 3, FirstName = "Tom", LastName = "Jacobs", Email = "tom@example.com", PhoneNumber = "0468 55 66 77" }
+    };
+
+    protected BorrowerModel? SelectedBorrower { get; set; }
+
+    protected void SelectBorrower(BorrowerModel borrower)
+    {
+        SelectedBorrower = borrower;
+    }
+}
