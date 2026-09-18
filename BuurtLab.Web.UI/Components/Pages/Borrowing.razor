@@ -20,7 +20,8 @@
                            Variant="Variant.Text"
                            Color="Color.Info"
                            OnClick="@(() => SelectBorrowing(borrowing))">
-					@borrowing.Id
+					@_borrowerSelectList.FirstOrDefault(b => b.Id == borrowing.BorrowerId).Name ,
+                    @_materialSelectList.FirstOrDefault(b => b.Id == borrowing.MaterialId).Name
                 </MudButton>
             }
         </MudPaper>
@@ -34,7 +35,10 @@
             }
             else
             {
-                <MudText Typo="Typo.h6">@SelectedBorrowing.BorrowerId @SelectedBorrowing.MaterialId</MudText>
+                <MudText Typo="Typo.h6"> 
+                    @_borrowerSelectList.FirstOrDefault(b => b.Id == SelectedBorrowing.BorrowerId).Name ,
+                    @_materialSelectList.FirstOrDefault(b => b.Id == SelectedBorrowing.MaterialId).Name
+                </MudText>
                 <MudText>BorrowedAt: @SelectedBorrowing.BorrowedAt</MudText>
                 <MudText>Returned: @SelectedBorrowing.ReturnedAt</MudText>
                 <MudText>LoandDurationDays: @SelectedBorrowing.LoanDurationDays</MudText>
@@ -49,13 +53,21 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
-        List<BorrowingModel>? borrowing =
-        await HttpClient.GetFromJsonAsync<List<BorrowingModel>>("api/v1/borrowing");
+        List<BorrowingModel>? borrowing = await HttpClient.GetFromJsonAsync<List<BorrowingModel>>("api/v1/borrowing");
+        List<SelectListItem>? borrowers = await HttpClient.GetFromJsonAsync<List<SelectListItem>>("api/v1/borrower/SelectList");
+        List<SelectListItem>? materials = await HttpClient.GetFromJsonAsync<List<SelectListItem>>("api/v1/material/SelectList");
         _borrowings = borrowing ?? new();
+        _borrowerSelectList = borrowers ?? new();
+        _materialSelectList = materials ?? new();
         SelectedBorrowing = _borrowings.FirstOrDefault();
         StateHasChanged();
     }
+        
     protected List<BorrowingModel> _borrowings { get; set; } = [];
+
+    protected List<SelectListItem> _borrowerSelectList { get; set; } = [];
+
+    protected List<SelectListItem> _materialSelectList { get; set; } = [];
 
     protected BorrowingModel? SelectedBorrowing { get; set; }
 
