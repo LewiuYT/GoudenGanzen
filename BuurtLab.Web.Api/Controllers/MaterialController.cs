@@ -11,7 +11,7 @@ public class MaterialController : ControllerBase {
     private static List<MaterialModel> _materialsList { get; set; } = [];
 
     public MaterialController() {
-        if (_isInitialized) {
+        if (_materialsList.Count > 0) {
             return;
         }
         _materialsList.Add(new MaterialModel {

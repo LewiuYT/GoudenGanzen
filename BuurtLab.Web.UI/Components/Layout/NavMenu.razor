@@ -1,4 +1,5 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@using MudBlazor
+<div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">BuurtLab.Web.UI</a>
     </div>
@@ -10,24 +11,24 @@
     <nav class="nav flex-column">
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
+                <MudIcon Class="ma-4" Icon="@Icons.Material.Filled.Home" Color="Color.Primary" /> Home
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="materials" >
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Materials
+                <MudIcon class="ma-4" Icon="@Icons.Material.Filled.Window"Color="Color.Primary" /> Materials
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="borrowers">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Borrowers
+                <MudIcon Class="ma-4" Icon="@Icons.Material.Filled.PeopleAlt" Color="Color.Primary" /> Borrowers
             </NavLink>
         </div>
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="borrowing">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Borrowing
+                <MudIcon Class="ma-4" Icon="@Icons.Material.Filled.Store"Color="Color.Primary"/> Borrowing
             </NavLink>
         </div>
     </nav>
