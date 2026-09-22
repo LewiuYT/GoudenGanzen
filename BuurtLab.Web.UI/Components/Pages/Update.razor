@@ -1,0 +1,186 @@
+﻿@page "/update"
+@using BuurtLab.Web.Models
+@using BuurtLab.Web.Models.Models
+@using MudBlazor
+
+@inject HttpClient Http
+
+<PageTitle>Update</PageTitle>
+
+<MudPaper Class="pa-4">
+
+    <MudText Typo="Typo.h5">Wat wil je aanpassen?</MudText>
+
+    <MudStack Row="true" Spacing="2">
+        <MudButton Color="Color.Primary" Variant="Variant.Filled"
+                   OnClick="SelectMaterial">
+            Materials
+        </MudButton>
+
+        <MudButton Color="Color.Primary" Variant="Variant.Filled"
+                   OnClick="SelectBorrower">
+            Borrowers
+        </MudButton>
+
+        <MudButton Color="Color.Primary" Variant="Variant.Filled"
+                   OnClick="SelectBorrowing">
+            Borrowings
+        </MudButton>
+    </MudStack>
+
+    @if (SelectedType is not null)
+    {
+        <MudDivider Class="my-4" />
+
+        <MudText Typo="Typo.h6">Kies een item:</MudText>
+
+        <MudList T="UpdateItem">
+            @foreach (var item in CurrentList)
+            {
+                <MudListItem T="UpdateItem">
+                    <MudButton Variant="Variant.Text"
+                               OnClick="async () => await SelectItem(item.Id)">
+                        @item.DisplayName
+                    </MudButton>
+                </MudListItem>
+            }
+        </MudList>
+    }
+
+    @if (SelectedId > 0)
+    {
+        <MudDivider Class="my-4" />
+
+        @if (SelectedType == "Material" && Material is not null)
+        {
+            <MudTextField T="string" Label="Naam" @bind-Value="Material.Name" />
+            <MudTextField T="string" Label="Beschrijving" @bind-Value="Material.Description" />
+
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveMaterial">
+                Opslaan
+            </MudButton>
+        }
+
+        @if (SelectedType == "Borrower" && Borrower is not null)
+        {
+            <MudTextField T="string" Label="Voornaam" @bind-Value="Borrower.FirstName" />
+            <MudTextField T="string" Label="Achternaam" @bind-Value="Borrower.LastName" />
+            <MudTextField T="string" Label="Email" @bind-Value="Borrower.Email" />
+
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveBorrower">
+                Opslaan
+            </MudButton>
+        }
+
+        @if (SelectedType == "Borrowing" && Borrowing is not null)
+        {
+            <MudTextField T="int" Label="Materiaal ID" @bind-Value="Borrowing.MaterialId" />
+            <MudTextField T="int" Label="Lener ID" @bind-Value="Borrowing.BorrowerId" />
+
+            <MudDatePicker T="DateTime" Label="Ontleend op" @bind-Value="Borrowing.BorrowedAt" />
+            <MudDatePicker T="DateTime" Label="Terugbrengen tegen" @bind-Value="Borrowing.DueDate" />
+            <MudDatePicker T="DateTime?" Label="Teruggebracht op" @bind-Value="Borrowing.ReturnedAt" />
+
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveBorrowing">
+                Opslaan
+            </MudButton>
+        }
+    }
+
+</MudPaper>
+
+@code {
+    string? SelectedType;
+    int SelectedId;
+
+    List<UpdateItem> CurrentList = new();
+
+    MaterialModel? Material;
+    BorrowerModel? Borrower;
+    BorrowingModel? Borrowing;
+
+    private async Task SelectMaterial()
+    {
+        await SelectType("Material");
+    }
+
+    private async Task SelectBorrower()
+    {
+        await SelectType("Borrower");
+    }
+
+    private async Task SelectBorrowing()
+    {
+        await SelectType("Borrowing");
+    }
+
+    private async Task SelectType(string type)
+    {
+        SelectedType = type;
+        SelectedId = 0;
+        await LoadList();
+        StateHasChanged();
+    }
+
+    private async Task SelectItem(int id)
+    {
+        SelectedId = id;
+        await LoadSelectedItem();
+        StateHasChanged();
+    }
+
+    private async Task LoadList()
+    {
+        CurrentList = SelectedType switch
+        {
+            "Material" =>
+                (await Http.GetFromJsonAsync<List<MaterialModel>>("api/materials"))
+                .Select(m => new UpdateItem(m.Id, m.Name)).ToList(),
+
+            "Borrower" =>
+                (await Http.GetFromJsonAsync<List<BorrowerModel>>("api/borrowers"))
+                .Select(b => new UpdateItem(b.Id, $"{b.FirstName} {b.LastName}")).ToList(),
+
+            "Borrowing" =>
+                (await Http.GetFromJsonAsync<List<BorrowingModel>>("api/borrowings"))
+                .Select(o => new UpdateItem(o.Id, $"Ontlening #{o.Id}")).ToList(),
+
+            _ => new()
+        };
+    }
+
+    private async Task LoadSelectedItem()
+    {
+        switch (SelectedType)
+        {
+            case "Material":
+                Material = await Http.GetFromJsonAsync<MaterialModel>($"api/materials/{SelectedId}");
+                break;
+
+            case "Borrower":
+                Borrower = await Http.GetFromJsonAsync<BorrowerModel>($"api/borrowers/{SelectedId}");
+                break;
+
+            case "Borrowing":
+                Borrowing = await Http.GetFromJsonAsync<BorrowingModel>($"api/borrowings/{SelectedId}");
+                break;
+        }
+    }
+
+    private async Task SaveMaterial()
+    {
+        await Http.PutAsJsonAsync($"api/materials/{Material!.Id}", Material);
+    }
+
+    private async Task SaveBorrower()
+    {
+        await Http.PutAsJsonAsync($"api/borrowers/{Borrower!.Id}", Borrower);
+    }
+
+    private async Task SaveBorrowing()
+    {
+        await Http.PutAsJsonAsync($"api/borrowings/{Borrowing!.Id}", Borrowing);
+    }
+
+    public record UpdateItem(int Id, string DisplayName);
+}
