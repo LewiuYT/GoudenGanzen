@@ -74,7 +74,7 @@ public class BorrowingController : ControllerBase {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
         }
         _borrowings.Add(borrowingModel);
-        return Created($"/api/v1/materials/{borrowingModel.Id}", borrowingModel);
+        return Created($"/api/v1/borrowings/{borrowingModel.Id}", borrowingModel);
     }
 
     [HttpPut()]
