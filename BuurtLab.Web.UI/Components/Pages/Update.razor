@@ -4,6 +4,8 @@
 @using MudBlazor
 
 @inject HttpClient Http
+@inject NavigationManager Nav
+
 
 <PageTitle>Update</PageTitle>
 
@@ -13,7 +15,7 @@
 
     <MudStack Row="true" Spacing="2">
         <MudButton Color="Color.Primary" Variant="Variant.Filled"
-                   OnClick="SelectMaterial">
+                   OnClick="SelectMaterialAsync">
             Materials
         </MudButton>
 
@@ -23,7 +25,7 @@
         </MudButton>
 
         <MudButton Color="Color.Primary" Variant="Variant.Filled"
-                   OnClick="SelectBorrowing">
+                   OnClick="SelectBorrowings">
             Borrowings
         </MudButton>
     </MudStack>
@@ -99,19 +101,22 @@
     BorrowerModel? Borrower;
     BorrowingModel? Borrowing;
 
-    private async Task SelectMaterial()
+    private async Task SelectMaterialAsync()
     {
         await SelectType("Material");
     }
 
-    private async Task SelectBorrower()
+
+
+    private void SelectBorrower()
     {
-        await SelectType("Borrower");
+        Nav.NavigateTo("/borrowers");
     }
 
-    private async Task SelectBorrowing()
+
+    private void SelectBorrowings()
     {
-        await SelectType("Borrowing");
+        Nav.NavigateTo("/borrowings");
     }
 
     private async Task SelectType(string type)
