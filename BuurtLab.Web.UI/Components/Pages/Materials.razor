@@ -8,48 +8,147 @@
 <h3>Materials</h3>
 
 <MudGrid>
-	<MudItem xs="12" md="8">
-		<MudPaper Class="pa-4">
-			<MudText Typo="Typo.h6">Materialen</MudText>
+    <MudItem xs="12" md="8">
+        <MudPaper Class="pa-4">
+            <MudText Typo="Typo.h6">Materialen</MudText>
 
-			@foreach (MaterialModel material in MaterialList) {
-				<MudButton FullWidth="true"
-						   Variant="Variant.Text"
-						   Color="Color.Success"
-						   OnClick="@(() => SelectMaterial(material))">
-					@material.Name
-				</MudButton>
-			}
-			</MudPaper>
-		</MudItem>
+            @foreach (MaterialModel material in MaterialList)
+            {
+                <MudButton FullWidth="true"
+                           Variant="Variant.Text"
+                           Color="Color.Success"
+                           OnClick="@(() => SelectMaterial(material))">
+                    @material.Name
+                </MudButton>
+            }
+        </MudPaper>
+    </MudItem>
 
-		<MudItem xs="12" md="4">
-			<MudPaper Class="pa-4">
-				@if (SelectedMaterial is null) {
-					<MudText>Selecteer een materiaal.</MudText>
-				}
-				else {
-					<MudText Typo="Typo.h6">@SelectedMaterial.Name</MudText>
-					<MudText>@SelectedMaterial.Description</MudText>
-				}
-			</MudPaper>
-		</MudItem>
-	</MudGrid>
+    <MudItem xs="12" md="4">
+        <MudPaper Class="pa-4">
 
+            @if (SelectedMaterial is null)
+            {
+                <MudText>Selecteer een materiaal.</MudText>
+            }
+            else
+            {
+                <MudText Typo="Typo.h6">@SelectedMaterial.Name</MudText>
+                <MudText>@SelectedMaterial.Description</MudText>
+
+                <MudDivider Class="my-2" />
+
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           OnClick="StartEdit">
+                    Bewerken
+                </MudButton>
+
+                @if (isEditing)
+                {
+                    <MudPaper Class="pa-4 mt-4">
+
+                        <MudForm @ref="form" Valid="isValid">
+
+                            <MudTextField Label="Naam"
+                                          @bind-Value="editModel.Name"
+                                          Required="true"
+                                          RequiredError="Naam mag niet leeg zijn" />
+
+                            <MudTextField Label="Beschrijving"
+                                          @bind-Value="editModel.Description" />
+
+                            <MudButton Color="Color.Primary"
+                                       Variant="Variant.Filled"
+                                       OnClick="Save">
+                                Opslaan
+                            </MudButton>
+
+                            <MudButton Color="Color.Secondary"
+                                       Variant="Variant.Text"
+                                       OnClick="CancelEdit">
+                                Annuleren
+                            </MudButton>
+
+                        </MudForm>
+                    </MudPaper>
+                }
+            }
+        </MudPaper>
+    </MudItem>
+</MudGrid>
 
 @code {
-	[Inject]
-	public HttpClient HttpClient { get; set; } = default;
-	protected override async Task OnAfterRenderAsync(bool firstRender) {
-		if (!firstRender) return;
-		List<MaterialModel>? materials =
-		await HttpClient.GetFromJsonAsync<List<MaterialModel>>("api/v1/material");
-		MaterialList = materials ?? new();
-		SelectedMaterial = MaterialList.FirstOrDefault();
-		StateHasChanged();
-	}
-	protected List<MaterialModel> MaterialList { get; set; } = [];
-	protected MaterialModel? SelectedMaterial { get; set; }
-	protected void SelectMaterial(MaterialModel material) { 
-		SelectedMaterial = material; }
+    [Inject]
+    public HttpClient HttpClient { get; set; } = default!;
+
+    protected List<MaterialModel> MaterialList { get; set; } = [];
+    protected MaterialModel? SelectedMaterial { get; set; }
+
+    protected bool isEditing = false;
+    protected MaterialModel? editModel;
+
+    MudForm? form;
+    bool isValid;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        MaterialList =
+            await HttpClient.GetFromJsonAsync<List<MaterialModel>>("api/v1/material")
+            ?? new();
+
+        SelectedMaterial = MaterialList.FirstOrDefault();
+
+        StateHasChanged();
+    }
+
+    protected void SelectMaterial(MaterialModel material)
+    {
+        SelectedMaterial = material;
+        isEditing = false;
+    }
+
+    protected void StartEdit()
+    {
+        if (SelectedMaterial is null) return;
+
+        editModel = new MaterialModel
+        {
+            Id = SelectedMaterial.Id,
+            Name = SelectedMaterial.Name,
+            Description = SelectedMaterial.Description
+        };
+
+        isEditing = true;
+    }
+
+    protected void CancelEdit()
+    {
+        isEditing = false;
+        editModel = null;
+    }
+
+    protected async Task Save()
+    {
+        await form!.Validate();
+
+        if (!isValid)
+            return; 
+
+        await HttpClient.PutAsJsonAsync(
+            $"api/v1/material/{editModel!.Id}",
+            editModel
+        );
+
+        MaterialList =
+            await HttpClient.GetFromJsonAsync<List<MaterialModel>>("api/v1/material")
+            ?? new();
+
+        SelectedMaterial = MaterialList.FirstOrDefault(m => m.Id == editModel.Id);
+
+        isEditing = false;
+        editModel = null;
+    }
 }
