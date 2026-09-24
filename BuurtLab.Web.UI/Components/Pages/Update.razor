@@ -1,11 +1,11 @@
 ﻿@page "/update"
+@rendermode InteractiveServer
 @using BuurtLab.Web.Models
 @using BuurtLab.Web.Models.Models
 @using MudBlazor
 
 @inject HttpClient Http
 @inject NavigationManager Nav
-
 
 <PageTitle>Update</PageTitle>
 
@@ -14,20 +14,9 @@
     <MudText Typo="Typo.h5">Wat wil je aanpassen?</MudText>
 
     <MudStack Row="true" Spacing="2">
-        <MudButton Color="Color.Primary" Variant="Variant.Filled"
-                   OnClick="SelectMaterialAsync">
-            Materials
-        </MudButton>
-
-        <MudButton Color="Color.Primary" Variant="Variant.Filled"
-                   OnClick="SelectBorrower">
-            Borrowers
-        </MudButton>
-
-        <MudButton Color="Color.Primary" Variant="Variant.Filled"
-                   OnClick="SelectBorrowings">
-            Borrowings
-        </MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => SelectType("Material"))">Materials</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => SelectType("Borrower"))">Borrowers</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => SelectType("Borrowing"))">Borrowings</MudButton>
     </MudStack>
 
     @if (SelectedType is not null)
@@ -58,7 +47,9 @@
             <MudTextField T="string" Label="Naam" @bind-Value="Material.Name" />
             <MudTextField T="string" Label="Beschrijving" @bind-Value="Material.Description" />
 
-            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveMaterial">
+            <MudButton Color="Color.Primary"
+					   Variant="Variant.Filled"
+					   OnClick="SaveMaterial">
                 Opslaan
             </MudButton>
         }
@@ -79,9 +70,9 @@
             <MudTextField T="int" Label="Materiaal ID" @bind-Value="Borrowing.MaterialId" />
             <MudTextField T="int" Label="Lener ID" @bind-Value="Borrowing.BorrowerId" />
 
-            <MudDatePicker T="DateTime" Label="Ontleend op" @bind-Value="Borrowing.BorrowedAt" />
-            <MudDatePicker T="DateTime" Label="Terugbrengen tegen" @bind-Value="Borrowing.DueDate" />
-            <MudDatePicker T="DateTime?" Label="Teruggebracht op" @bind-Value="Borrowing.ReturnedAt" />
+            <MudDatePicker Label="Ontleend op" @bind-Date="BorrowedAtDate" />
+            <MudDatePicker Label="Terugbrengen tegen" @bind-Date="DueDateDate" />
+            <MudDatePicker Label="Teruggebracht op" @bind-Date="Borrowing.ReturnedAt" />
 
             <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveBorrowing">
                 Opslaan
@@ -101,23 +92,7 @@
     BorrowerModel? Borrower;
     BorrowingModel? Borrowing;
 
-    private async Task SelectMaterialAsync()
-    {
-        await SelectType("Material");
-    }
 
-
-
-    private void SelectBorrower()
-    {
-        Nav.NavigateTo("/borrowers");
-    }
-
-
-    private void SelectBorrowings()
-    {
-        Nav.NavigateTo("/borrowings");
-    }
 
     private async Task SelectType(string type)
     {
@@ -134,57 +109,75 @@
         StateHasChanged();
     }
 
-    private async Task LoadList()
-    {
-        CurrentList = SelectedType switch
-        {
-            "Material" =>
-                (await Http.GetFromJsonAsync<List<MaterialModel>>("api/materials"))
-                .Select(m => new UpdateItem(m.Id, m.Name)).ToList(),
 
-            "Borrower" =>
-                (await Http.GetFromJsonAsync<List<BorrowerModel>>("api/borrowers"))
-                .Select(b => new UpdateItem(b.Id, $"{b.FirstName} {b.LastName}")).ToList(),
-
-            "Borrowing" =>
-                (await Http.GetFromJsonAsync<List<BorrowingModel>>("api/borrowings"))
-                .Select(o => new UpdateItem(o.Id, $"Ontlening #{o.Id}")).ToList(),
-
-            _ => new()
-        };
+    DateTime? BorrowedAtDate {
+        get => Borrowing?.BorrowedAt;
+        set { if (Borrowing is not null && value.HasValue) Borrowing.BorrowedAt = value.Value; }
     }
+
+    DateTime? DueDateDate {
+        get => Borrowing?.DueDate;
+        set { if (Borrowing is not null && value.HasValue) Borrowing.DueDate = value.Value; }
+    }
+private async Task LoadList()
+{
+    switch (SelectedType)
+    {
+        case "Material":
+            var materials = await Http.GetFromJsonAsync<List<MaterialModel>>("materials") ?? new();
+            CurrentList = materials.Select(m => new UpdateItem(m.Id, m.Name)).ToList();
+            break;
+
+        case "Borrower":
+            var borrowers = await Http.GetFromJsonAsync<List<BorrowerModel>>("borrowers") ?? new();
+            CurrentList = borrowers.Select(b => new UpdateItem(b.Id, $"{b.FirstName} {b.LastName}")).ToList();
+            break;
+
+        case "Borrowing":
+            var borrowings = await Http.GetFromJsonAsync<List<BorrowingModel>>("borrowings") ?? new();
+            CurrentList = borrowings.Select(o => new UpdateItem(o.Id, $"Ontlening #{o.Id}")).ToList();
+            break;
+
+        default:
+            CurrentList = new();
+            break;
+    }
+
+    Console.WriteLine($"Loaded {CurrentList.Count} items for {SelectedType}");
+}
+
 
     private async Task LoadSelectedItem()
     {
         switch (SelectedType)
         {
             case "Material":
-                Material = await Http.GetFromJsonAsync<MaterialModel>($"api/materials/{SelectedId}");
+                Material = await Http.GetFromJsonAsync<MaterialModel>($"materials/{SelectedId}");
                 break;
 
             case "Borrower":
-                Borrower = await Http.GetFromJsonAsync<BorrowerModel>($"api/borrowers/{SelectedId}");
+                Borrower = await Http.GetFromJsonAsync<BorrowerModel>($"borrowers/{SelectedId}");
                 break;
 
             case "Borrowing":
-                Borrowing = await Http.GetFromJsonAsync<BorrowingModel>($"api/borrowings/{SelectedId}");
+                Borrowing = await Http.GetFromJsonAsync<BorrowingModel>($"borrowings/{SelectedId}");
                 break;
         }
     }
 
     private async Task SaveMaterial()
     {
-        await Http.PutAsJsonAsync($"api/materials/{Material!.Id}", Material);
+        await Http.PutAsJsonAsync($"materials/{Material!.Id}", Material);
     }
 
     private async Task SaveBorrower()
     {
-        await Http.PutAsJsonAsync($"api/borrowers/{Borrower!.Id}", Borrower);
+        await Http.PutAsJsonAsync($"borrowers/{Borrower!.Id}", Borrower);
     }
 
     private async Task SaveBorrowing()
     {
-        await Http.PutAsJsonAsync($"api/borrowings/{Borrowing!.Id}", Borrowing);
+        await Http.PutAsJsonAsync($"borrowings/{Borrowing!.Id}", Borrowing);
     }
 
     public record UpdateItem(int Id, string DisplayName);
