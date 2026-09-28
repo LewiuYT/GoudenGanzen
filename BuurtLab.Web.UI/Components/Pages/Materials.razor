@@ -41,7 +41,7 @@
                 <MudButton Variant="Variant.Filled"
                            Color="Color.Primary"
                            OnClick="StartEdit">
-                    Bewerken
+                    Edit
                 </MudButton>
 
                 @if (isEditing)
@@ -50,24 +50,24 @@
 
                         <MudForm @ref="form" Valid="isValid">
 
-                            <MudTextField Label="Naam"
+                            <MudTextField Label="Name"
                                           @bind-Value="editModel.Name"
                                           Required="true"
-                                          RequiredError="Naam mag niet leeg zijn" />
+                                          RequiredError="Name can't me empty!" />
 
-                            <MudTextField Label="Beschrijving"
+                            <MudTextField Label="Description"
                                           @bind-Value="editModel.Description" />
 
                             <MudButton Color="Color.Primary"
                                        Variant="Variant.Filled"
                                        OnClick="Save">
-                                Opslaan
+                                Save
                             </MudButton>
 
                             <MudButton Color="Color.Secondary"
                                        Variant="Variant.Text"
                                        OnClick="CancelEdit">
-                                Annuleren
+                                Cancel
                             </MudButton>
 
                         </MudForm>
@@ -89,7 +89,6 @@
     protected MaterialModel? editModel;
 
     MudForm? form;
-    bool isValid;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -130,22 +129,17 @@
         editModel = null;
     }
 
-    protected async Task Save()
-    {
+    protected async Task Save() {
         await form!.Validate();
 
-        if (!isValid)
-            return; 
+        var response = await HttpClient.PutAsJsonAsync($"api/v1/material/{editModel!.Id}", editModel);
 
-        await HttpClient.PutAsJsonAsync(
-            $"api/v1/material/{editModel!.Id}",
-            editModel
-        );
+        if (!response.IsSuccessStatusCode) {
+            Console.WriteLine($"PUT failed: {(int)response.StatusCode} {response.ReasonPhrase}");
+            return;
+        }
 
-        MaterialList =
-            await HttpClient.GetFromJsonAsync<List<MaterialModel>>("api/v1/material")
-            ?? new();
-
+        MaterialList = await HttpClient.GetFromJsonAsync<List<MaterialModel>>("api/v1/material") ?? new();
         SelectedMaterial = MaterialList.FirstOrDefault(m => m.Id == editModel.Id);
 
         isEditing = false;
