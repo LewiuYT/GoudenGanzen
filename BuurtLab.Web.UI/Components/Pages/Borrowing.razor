@@ -1,78 +1,373 @@
-﻿@page "/borrowing"
-
+﻿
+@page "/borrowing"
+@rendermode InteractiveServer
 @using BuurtLab.Web.Models.Models
 @using MudBlazor
 
-@rendermode InteractiveServer
+<PageTitle>Borrowings</PageTitle>
 
-<PageTitle>lenen</PageTitle>
+<div class="tables-container">
+    <div class="tables-header">
+        <div class="header-top">
+            <div>
+                <h1>Borrowings</h1>
+                <p class="subtitle">Overview of all borrowings</p>
+            </div>
+            <div class="header-actions">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="StartInlineCreateBorrowing" Disabled="_isInlineCreatingBorrowing">New Borrowing</MudButton>
+                @if (_isInlineCreatingBorrowing) {
+                    <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SaveInlineBorrowing">Save</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="CancelInlineBorrowing">Cancel</MudButton>
+                }
+            </div>
+        </div>
+    </div>
 
-<h3>lenen</h3>
+    <MudTable T="BorrowingModel" Items="@_borrowings" Hover="true" SortLabel="Sort By" Loading="@_loading"
+              Class="elegant-table" Striped="false" Bordered="true">
+        <HeaderContent>
+            <MudTh>Borrower</MudTh>
+            <MudTh>Material</MudTh>
+            <MudTh><MudTableSortLabel SortBy="@( (BorrowingModel x) => x.BorrowedAt)">Borrowed At</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@( (BorrowingModel x) => x.ReturnedAt)">Returned</MudTableSortLabel></MudTh>
+            <MudTh>Loan Duration (days)</MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
 
-<MudGrid>
-    <MudItem xs="12" md="8">
-        <MudPaper Class="pa-4">
-            <MudText Typo="Typo.h6">lenen</MudText>
-
-            @foreach (var borrowing in _borrowings)
-            {
-                <MudButton FullWidth="true"
-                           Variant="Variant.Text"
-                           Color="Color.Info"
-                           OnClick="@(() => SelectBorrowing(borrowing))">
-					@_borrowerSelectList.FirstOrDefault(b => b.Id == borrowing.BorrowerId).Name ,
-                    @_materialSelectList.FirstOrDefault(b => b.Id == borrowing.MaterialId).Name
-                </MudButton>
+        <RowTemplate>
+            @if (context != null && context.Id == _inlineBorrowingSentinelId) {
+                <MudTd>
+                    <MudSelect T="int" @bind-Value="_inlineBorrowingModel.BorrowerId" Placeholder="Borrower">
+                        @foreach (var b in _borrowerSelectList) {
+                            <MudSelectItem T="int" Value="@b.Id">@b.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudTd>
+                <MudTd>
+                    <MudSelect T="int" @bind-Value="_inlineBorrowingModel.MaterialId" Placeholder="Material">
+                        @foreach (var m in _materialSelectList) {
+                            <MudSelectItem T="int" Value="@m.Id">@m.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudTd>
+                <MudTd>
+                    <MudDatePicker @bind-Date="_inlineBorrowedAtDate" />
+                </MudTd>
+                <MudTd>
+                    <MudDatePicker @bind-Date="_inlineReturnedAtDate" />
+                </MudTd>
+                <MudTd>@_inlineBorrowingModel.LoanDurationDays</MudTd>
+                <MudTd></MudTd>
             }
-        </MudPaper>
-    </MudItem>
+            else if (context != null && _editingId == context.Id && editModel is not null) {
+                <MudTd>
+                    <MudSelect T="int" @bind-Value="editModel.BorrowerId" Placeholder="Borrower">
+                        @foreach (var b in _borrowerSelectList) {
+                            <MudSelectItem T="int" Value="@b.Id">@b.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudTd>
+                <MudTd>
+                    <MudSelect T="int" @bind-Value="editModel.MaterialId" Placeholder="Material">
+                        @foreach (var m in _materialSelectList) {
+                            <MudSelectItem T="int" Value="@m.Id">@m.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudTd>
+                <MudTd>
+                    <MudDatePicker @bind-Date="_editBorrowedAtDate" />
+                </MudTd>
+                <MudTd>
+                    <MudDatePicker @bind-Date="_editReturnedAtDate" />
+                </MudTd>
+                <MudTd>@editModel.LoanDurationDays</MudTd>
+                <MudTd>
+                    <MudButton Variant="Variant.Filled" Color="Color.Success" Size="Size.Small" OnClick="Save">Save</MudButton>
+                    <MudButton Variant="Variant.Text" Color="Color.Secondary" Size="Size.Small" OnClick="CancelEdit">Cancel</MudButton>
+                </MudTd>
+            }
+            else {
+                <MudTd DataLabel="Borrower">
+                    <span class="product-name">@(_borrowerSelectList.FirstOrDefault(b => b.Id == context.BorrowerId)?.Name)</span>
+                </MudTd>
+                <MudTd DataLabel="Material">
+                    <span class="product-category">@(_materialSelectList.FirstOrDefault(m => m.Id == context.MaterialId)?.Name)</span>
+                </MudTd>
+                <MudTd DataLabel="Borrowed At">
+                    <span class="product-category">@context.BorrowedAt.ToString("d")</span>
+                </MudTd>
+                <MudTd DataLabel="Returned">
+                    <span class="product-category">@(context.ReturnedAt.HasValue ? context.ReturnedAt.Value.ToString("d") : "-")</span>
+                </MudTd>
+                <MudTd DataLabel="Loan Duration">
+                    <span class="product-stock">@context.LoanDurationDays</span>
+                </MudTd>
+                <MudTd DataLabel="Actions">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" OnClick="@(() => StartEdit(context))">Edit</MudButton>
+                </MudTd>
+            }
+        </RowTemplate>
+    </MudTable>
+</div>
 
-    <MudItem xs="12" md="4">
-        <MudPaper Class="pa-4">
-            @if (SelectedBorrowing is null)
-            {
-                <MudText>Informatie uitlening .</MudText>
+<style>
+    .tables-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .tables-header {
+        margin-bottom: 1rem;
+    }
+
+    .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .tables-header h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+        color: #000000;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        color: #444444;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .elegant-table {
+        background: #ffffff;
+        border-radius: 8px;
+        border: 2px solid #000000;
+        overflow: hidden;
+        box-shadow: none;
+        color: #000000;
+    }
+
+        .elegant-table table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #ffffff;
+        }
+
+        .elegant-table thead {
+            background: #fafafa;
+            border-bottom: 3px solid #000000;
+        }
+
+        .elegant-table th,
+        .elegant-table td {
+            padding: 0.9rem 1rem !important;
+            border: 1px solid #000000 !important;
+            color: #000000;
+            font-size: 0.95rem;
+            text-transform: none;
+        }
+
+            .elegant-table th:last-child,
+            .elegant-table td:last-child {
+                border-right: none;
             }
-            else
-            {
-                <MudText Typo="Typo.h6"> 
-                    @_borrowerSelectList.FirstOrDefault(b => b.Id == SelectedBorrowing.BorrowerId).Name ,
-                    @_materialSelectList.FirstOrDefault(b => b.Id == SelectedBorrowing.MaterialId).Name
-                </MudText>
-                <MudText>BorrowedAt: @SelectedBorrowing.BorrowedAt</MudText>
-                <MudText>Returned: @SelectedBorrowing.ReturnedAt</MudText>
-                <MudText>LoandDurationDays: @SelectedBorrowing.LoanDurationDays</MudText>
-            }
-        </MudPaper>
-    </MudItem>
-</MudGrid>
+
+        .elegant-table table tr:first-child th:first-child {
+            border-top-left-radius: 6px;
+        }
+
+        .elegant-table table tr:first-child th:last-child {
+            border-top-right-radius: 6px;
+        }
+
+        .elegant-table tr:last-child td:first-child {
+            border-bottom-left-radius: 6px;
+        }
+
+        .elegant-table tr:last-child td:last-child {
+            border-bottom-right-radius: 6px;
+        }
+
+        .elegant-table tr:hover td {
+            background-color: #fbfbfb;
+            transition: background-color 0.12s ease;
+        }
+</style>
 
 @code {
     [Inject]
-    public HttpClient HttpClient { get; set; } = default;
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        if (!firstRender) return;
-        List<BorrowingModel>? borrowing = await HttpClient.GetFromJsonAsync<List<BorrowingModel>>("api/v1/borrowing");
-        List<SelectListItem>? borrowers = await HttpClient.GetFromJsonAsync<List<SelectListItem>>("api/v1/borrower/SelectList");
-        List<SelectListItem>? materials = await HttpClient.GetFromJsonAsync<List<SelectListItem>>("api/v1/material/SelectList");
-        _borrowings = borrowing ?? new();
-        _borrowerSelectList = borrowers ?? new();
-        _materialSelectList = materials ?? new();
-        SelectedBorrowing = _borrowings.FirstOrDefault();
-        StateHasChanged();
+    private HttpClient HttpClient { get; set; } = default!;
+    [Inject]
+    private IJSRuntime JSRuntime { get; set; } = default!;
+
+    private List<BorrowingModel> _borrowings = new();
+    private List<SelectListItem> _borrowerSelectList = new();
+    private List<SelectListItem> _materialSelectList = new();
+    private bool _loading = false;
+
+    // inline create
+    private bool _isInlineCreatingBorrowing = false;
+    private BorrowingModel _inlineBorrowingModel = new();
+    private int _inlineBorrowingSentinelId = -999;
+    private DateTime? _inlineBorrowedAtDate;
+    private DateTime? _inlineReturnedAtDate;
+
+    // inline edit
+    private int? _editingId;
+    private BorrowingModel? editModel;
+    private DateTime? _editBorrowedAtDate;
+    private DateTime? _editReturnedAtDate;
+
+    protected override async Task OnInitializedAsync() {
+        await LoadBorrowings();
     }
-        
-    protected List<BorrowingModel> _borrowings { get; set; } = [];
 
-    protected List<SelectListItem> _borrowerSelectList { get; set; } = [];
+    private async Task LoadBorrowings() {
+        _loading = true;
+        try {
+            var borrowingResponse = await HttpClient.GetAsync("api/v1/borrowing");
+            _borrowings = borrowingResponse.IsSuccessStatusCode
+                ? await borrowingResponse.Content.ReadFromJsonAsync<List<BorrowingModel>>() ?? new()
+                : new();
 
-    protected List<SelectListItem> _materialSelectList { get; set; } = [];
+            var borrowers = await HttpClient.GetFromJsonAsync<List<SelectListItem>>("api/v1/borrower/SelectList");
+            var materials = await HttpClient.GetFromJsonAsync<List<SelectListItem>>("api/v1/material/SelectList");
+            _borrowerSelectList = borrowers ?? new();
+            _materialSelectList = materials ?? new();
+        }
+        catch (Exception) {
+            _borrowings = new();
+        }
+        finally {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
 
-    protected BorrowingModel? SelectedBorrowing { get; set; }
+    private void StartInlineCreateBorrowing() {
+        if (_isInlineCreatingBorrowing)
+            return;
 
-    protected void SelectBorrowing(BorrowingModel borrowing)
-    {
-        SelectedBorrowing = borrowing;
+        _editingId = null;
+        editModel = null;
+
+        _isInlineCreatingBorrowing = true;
+        _inlineBorrowedAtDate = DateTime.Today;
+        _inlineReturnedAtDate = null;
+        _inlineBorrowingModel = new BorrowingModel {
+            Id = _inlineBorrowingSentinelId,
+            BorrowerId = _borrowerSelectList.FirstOrDefault()?.Id ?? 0,
+            MaterialId = _materialSelectList.FirstOrDefault()?.Id ?? 0,
+            BorrowedAt = DateTime.Today
+        };
+        _borrowings.Insert(0, _inlineBorrowingModel);
+    }
+
+    private void CancelInlineBorrowing() {
+        _isInlineCreatingBorrowing = false;
+        var idx = _borrowings.FindIndex(b => b.Id == _inlineBorrowingSentinelId);
+        if (idx >= 0) _borrowings.RemoveAt(idx);
+        _inlineBorrowingModel = new BorrowingModel();
+    }
+
+    private async Task SaveInlineBorrowing() {
+        if (_inlineBorrowingModel.BorrowerId == 0 || _inlineBorrowingModel.MaterialId == 0) {
+            await JSRuntime.InvokeVoidAsync("alert", "Borrower and material are required.");
+            return;
+        }
+
+        if (_inlineBorrowedAtDate is null) {
+            await JSRuntime.InvokeVoidAsync("alert", "Borrowed date is required.");
+            return;
+        }
+
+        _loading = true;
+        try {
+            var createPayload = new BorrowingModel {
+                BorrowerId = _inlineBorrowingModel.BorrowerId,
+                MaterialId = _inlineBorrowingModel.MaterialId,
+                BorrowedAt = _inlineBorrowedAtDate.Value,
+                ReturnedAt = _inlineReturnedAtDate
+            };
+
+            var response = await HttpClient.PostAsJsonAsync("api/v1/borrowing", createPayload);
+            if (response.IsSuccessStatusCode) {
+                await LoadBorrowings();
+                _isInlineCreatingBorrowing = false;
+            }
+            else {
+                var msg = await response.Content.ReadAsStringAsync();
+                await JSRuntime.InvokeVoidAsync("alert", $"Failed to create borrowing: {msg}");
+            }
+        }
+        catch (Exception ex) {
+            await JSRuntime.InvokeVoidAsync("alert", $"Error: {ex.Message}");
+        }
+        finally {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void StartEdit(BorrowingModel borrowing) {
+        if (_isInlineCreatingBorrowing)
+            CancelInlineBorrowing();
+
+        _editingId = borrowing.Id;
+        _editBorrowedAtDate = borrowing.BorrowedAt;
+        _editReturnedAtDate = borrowing.ReturnedAt;
+        editModel = new BorrowingModel {
+            Id = borrowing.Id,
+            BorrowerId = borrowing.BorrowerId,
+            MaterialId = borrowing.MaterialId,
+            BorrowedAt = borrowing.BorrowedAt,
+            ReturnedAt = borrowing.ReturnedAt,
+            LoanDurationDays = borrowing.LoanDurationDays
+        };
+    }
+
+    private void CancelEdit() {
+        _editingId = null;
+        editModel = null;
+    }
+
+    private async Task Save() {
+        if (editModel is null) return;
+
+        if (_editBorrowedAtDate is null) {
+            await JSRuntime.InvokeVoidAsync("alert", "Borrowed date is required.");
+            return;
+        }
+
+        editModel.BorrowedAt = _editBorrowedAtDate.Value;
+        editModel.ReturnedAt = _editReturnedAtDate;
+
+        _loading = true;
+        try {
+            var response = await HttpClient.PutAsJsonAsync($"api/v1/borrowing/{editModel.Id}", editModel);
+
+            if (!response.IsSuccessStatusCode) {
+                var msg = await response.Content.ReadAsStringAsync();
+                await JSRuntime.InvokeVoidAsync("alert", $"Failed to save borrowing: {msg}");
+                return;
+            }
+
+            await LoadBorrowings();
+            _editingId = null;
+            editModel = null;
+        }
+        finally {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
     }
 }
