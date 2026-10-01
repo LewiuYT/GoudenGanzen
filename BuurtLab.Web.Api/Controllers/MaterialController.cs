@@ -1,17 +1,16 @@
-using BuurtLab.WEB.API.Models;
+using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Xml.Linq;
 
-namespace BuurtLab.WEB.API.Controllers;
+namespace BuurtLab.Web.Api.Controllers;
 
 [ApiController]
 [Route("API/V1/[controller]")]
 public class MaterialController : ControllerBase {
-    private bool _isInitialized = false;
     private static List<MaterialModel> _materialsList { get; set; } = [];
 
     public MaterialController() {
-        if (_isInitialized) {
+        if (_materialsList.Count > 0) {
             return;
         }
         _materialsList.Add(new MaterialModel {
@@ -25,12 +24,17 @@ public class MaterialController : ControllerBase {
             Name = "Wood",
             Description = "Wood is wooden"
         });
-        _isInitialized = true;
     }
 
     [HttpGet(Name = "GetAllMaterials")]
     public IActionResult GetAll() {
         return Ok(_materialsList);
+    }
+    [HttpGet("SelectList" , Name ="MaterialSelectList")]
+    public IActionResult GetMaterialSelectList()
+    {
+        var result = _materialsList.Select(x => new SelectListItem { Id = x.Id , Name = x.Name });
+        return Ok(result);
     }
 
 
@@ -53,12 +57,13 @@ public class MaterialController : ControllerBase {
         return Created($"/api/v1/materials/{materialModel.Id}", materialModel);
     }
 
-    [HttpPut()]
-    public IActionResult UpdateMaterial([FromBody] MaterialModel material) {
-        var existingMaterial = _materialsList.FirstOrDefault(m => m.Id == material.Id);
+    [HttpPut("{id}")]
+    public IActionResult UpdateMaterial(int id, [FromBody] MaterialModel material) {
+        var existingMaterial = _materialsList.FirstOrDefault(m => m.Id == id);
         if (existingMaterial == null) {
             return NotFound();
         }
+
         existingMaterial.Name = material.Name;
         existingMaterial.Description = material.Description;
         return NoContent();

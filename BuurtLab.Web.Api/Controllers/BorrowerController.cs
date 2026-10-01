@@ -1,7 +1,7 @@
-using BuurtLab.WEB.API.Models;
+using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
 
-namespace BuurtLab.WEB.API.Controllers;
+namespace BuurtLab.Web.Api.Controllers;
 
 [ApiController]
 [Route("API/V1/[controller]")]
@@ -18,17 +18,19 @@ public class BorrowerController : Controller
         borrowerList.Add(new BorrowerModel
         {
             Id = 1,
-            LastName = "piet",
-            FirstName = "Piraat",
-            Email = "piet.piraat@gmail.com"
+            LastName = "Piraat",
+            FirstName = "Piet",
+            Email = "piet.piraat@gmail.com",
+            PhoneNumber = "O422 11 33 44"
         });
 
         borrowerList.Add(new BorrowerModel
         {
             Id = 2,
-            LastName = "ik",
-            FirstName = "ben",
-            Email = "ik.ben@gmail.com"
+            LastName = "Ben",
+            FirstName = "Ik",
+            Email = "ik.ben@gmail.com",
+            PhoneNumber = "0488 67 89 00"
         });
     }
 
@@ -37,6 +39,14 @@ public class BorrowerController : Controller
     {
         return Ok(borrowerList);
     }
+    
+    [HttpGet("SelectList",Name = "GetBorrowerSelectList")]
+    public IActionResult GetBorrowerSelectList()
+    {
+        
+        var result = borrowerList.Select(x => new SelectListItem { Id = x.Id, Name = x.FirstName + " " + x.LastName });
+        return Ok(result);
+    } 
 
 
     [HttpGet("{id}", Name = "GetBorrowerById")]
@@ -52,7 +62,7 @@ public class BorrowerController : Controller
 
     [HttpPost(Name = "CreateBorrower")]
     
-    public IActionResult CreateMaterial([FromBody] BorrowerCreateModel borrower)
+    public IActionResult CreateBorrower([FromBody] BorrowerCreateModel borrower)
     {
         if (string.IsNullOrWhiteSpace(borrower.FirstName) || string.IsNullOrWhiteSpace(borrower.LastName) || string.IsNullOrWhiteSpace(borrower.PhoneNumber) || (string.IsNullOrWhiteSpace(borrower.Email)))
         {
@@ -63,27 +73,29 @@ public class BorrowerController : Controller
             Id = borrowerList.Count > 0 ? borrowerList.Max(m => m.Id) + 1 : 1,
             LastName = borrower.LastName,
             FirstName = borrower.FirstName,
-            Email = borrower.Email
+            Email = borrower.Email,
+            PhoneNumber = borrower.PhoneNumber
         };
         borrowerList.Add(borrowModel);
         return Created($"/api/v1/borrower/{borrowModel.Id}", borrowModel);
     }
 
     [HttpPut()]
-    public IActionResult UpdateMaterial([FromBody] BorrowerModel borrower)
+    public IActionResult UpdateBorrower([FromBody] BorrowerModel borrower)
     {
         if (string.IsNullOrWhiteSpace(borrower.FirstName) || string.IsNullOrWhiteSpace(borrower.LastName) || string.IsNullOrWhiteSpace(borrower.PhoneNumber) || (string.IsNullOrWhiteSpace(borrower.Email)))
         {
             return BadRequest();
         }
-        var existingMaterial = borrowerList.FirstOrDefault(m => m.Id == borrower.Id);
-        if (existingMaterial == null)
+        var existingBorrower = borrowerList.FirstOrDefault(m => m.Id == borrower.Id);
+        if (existingBorrower == null)
         {
             return NotFound();
         }
-        existingMaterial.LastName = borrower.LastName;
-        existingMaterial.FirstName = borrower.FirstName;
-        existingMaterial.Email = borrower.Email;
+        existingBorrower.LastName = borrower.LastName;
+        existingBorrower.FirstName = borrower.FirstName;
+        existingBorrower.Email = borrower.Email;
+        existingBorrower.PhoneNumber = borrower.PhoneNumber;
 
         return NoContent();
     }
@@ -99,5 +111,6 @@ public class BorrowerController : Controller
         borrowerList.Remove(borrower);
         return NoContent();
     }
+
 
 }

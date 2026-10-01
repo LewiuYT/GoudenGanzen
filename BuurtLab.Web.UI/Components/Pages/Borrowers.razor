@@ -1,0 +1,331 @@
+﻿@page "/borrowers"
+@rendermode InteractiveServer
+@using BuurtLab.Web.Models.Models
+@using MudBlazor
+
+<PageTitle>Borrowers</PageTitle>
+
+<div class="tables-container">
+    <div class="tables-header">
+        <div class="header-top">
+            <div>
+                <h1>Borrowers</h1>
+                <p class="subtitle">Overview of all borrowers</p>
+            </div>
+            <div class="header-actions">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="StartInlineCreateBorrower" Disabled="_isInlineCreatingBorrower">New Borrower</MudButton>
+                @if (_isInlineCreatingBorrower) {
+                    <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="SaveInlineBorrower">Save</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="CancelInlineBorrower">Cancel</MudButton>
+                }
+            </div>
+        </div>
+    </div>
+
+    <MudTable T="BorrowerModel" Items="@_borrowerList" Hover="true" SortLabel="Sort By" Loading="@_loading"
+              Class="elegant-table" Striped="false" Bordered="true">
+        <HeaderContent>
+            <MudTh><MudTableSortLabel SortBy="@( (BorrowerModel x) => x.FirstName)">First Name</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@( (BorrowerModel x) => x.LastName)">Last Name</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@( (BorrowerModel x) => x.Email)">Email</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="@( (BorrowerModel x) => x.PhoneNumber)">Phone</MudTableSortLabel></MudTh>
+            <MudTh>Actions</MudTh>
+        </HeaderContent>
+
+        <RowTemplate>
+            @if (context != null && context.Id == _inlineBorrowerSentinelId) {
+                <MudTd>
+                    <MudTextField @bind-Value="_inlineBorrowerModel.FirstName" Placeholder="First Name" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudTextField @bind-Value="_inlineBorrowerModel.LastName" Placeholder="Last Name" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudTextField @bind-Value="_inlineBorrowerModel.Email" Placeholder="Email" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudTextField @bind-Value="_inlineBorrowerModel.PhoneNumber" Placeholder="Phone" Immediate="true" />
+                </MudTd>
+                <MudTd></MudTd>
+            }
+            else if (context != null && _editingId == context.Id && editModel is not null) {
+                <MudTd>
+                    <MudTextField @bind-Value="editModel.FirstName" Placeholder="First Name" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudTextField @bind-Value="editModel.LastName" Placeholder="Last Name" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudTextField @bind-Value="editModel.Email" Placeholder="Email" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudTextField @bind-Value="editModel.PhoneNumber" Placeholder="Phone" Immediate="true" />
+                </MudTd>
+                <MudTd>
+                    <MudButton Variant="Variant.Filled" Color="Color.Success" Size="Size.Small" OnClick="Save">Save</MudButton>
+                    <MudButton Variant="Variant.Text" Color="Color.Secondary" Size="Size.Small" OnClick="CancelEdit">Cancel</MudButton>
+                </MudTd>
+            }
+            else {
+                <MudTd DataLabel="First Name">
+                    <span class="product-name">@context.FirstName</span>
+                </MudTd>
+                <MudTd DataLabel="Last Name">
+                    <span class="product-name">@context.LastName</span>
+                </MudTd>
+                <MudTd DataLabel="Email">
+                    <span class="product-category">@context.Email</span>
+                </MudTd>
+                <MudTd DataLabel="Phone">
+                    <span class="product-category">@context.PhoneNumber</span>
+                </MudTd>
+                <MudTd DataLabel="Actions">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" OnClick="@(() => StartEdit(context))">Edit</MudButton>
+                </MudTd>
+            }
+        </RowTemplate>
+    </MudTable>
+</div>
+
+<style>
+    .tables-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+
+    .tables-header {
+        margin-bottom: 1rem;
+    }
+
+    .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .tables-header h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0 0 0.25rem 0;
+        color: #000000;
+    }
+
+    .subtitle {
+        font-size: 0.95rem;
+        color: #444444;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .elegant-table {
+        background: #ffffff;
+        border-radius: 8px;
+        border: 2px solid #000000;
+        overflow: hidden;
+        box-shadow: none;
+        color: #000000;
+    }
+
+        .elegant-table table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #ffffff;
+        }
+
+        .elegant-table thead {
+            background: #fafafa;
+            border-bottom: 3px solid #000000;
+        }
+
+        .elegant-table th,
+        .elegant-table td {
+            padding: 0.9rem 1rem !important;
+            border: 1px solid #000000 !important;
+            color: #000000;
+            font-size: 0.95rem;
+            text-transform: none;
+        }
+
+            .elegant-table th:last-child,
+            .elegant-table td:last-child {
+                border-right: none;
+            }
+
+        .elegant-table table tr:first-child th:first-child {
+            border-top-left-radius: 6px;
+        }
+
+        .elegant-table table tr:first-child th:last-child {
+            border-top-right-radius: 6px;
+        }
+
+        .elegant-table tr:last-child td:first-child {
+            border-bottom-left-radius: 6px;
+        }
+
+        .elegant-table tr:last-child td:last-child {
+            border-bottom-right-radius: 6px;
+        }
+
+        .elegant-table tr:hover td {
+            background-color: #fbfbfb;
+            transition: background-color 0.12s ease;
+        }
+</style>
+
+@code {
+    [Inject]
+    private HttpClient HttpClient { get; set; } = default!;
+    [Inject]
+    private IJSRuntime JSRuntime { get; set; } = default!;
+
+    private List<BorrowerModel> _borrowerList = new();
+    private bool _loading = false;
+
+    // inline create
+    private bool _isInlineCreatingBorrower = false;
+    private BorrowerModel _inlineBorrowerModel = new();
+    private int _inlineBorrowerSentinelId = -999;
+
+    // inline edit
+    private int? _editingId;
+    private BorrowerModel? editModel;
+
+    protected override async Task OnInitializedAsync() {
+        await LoadBorrowers();
+    }
+
+    private async Task LoadBorrowers() {
+        _loading = true;
+        try {
+            var response = await HttpClient.GetAsync("api/v1/borrower");
+            if (response.IsSuccessStatusCode) {
+                var result = await response.Content.ReadFromJsonAsync<List<BorrowerModel>>();
+                _borrowerList = result ?? new();
+            }
+            else {
+                _borrowerList = new();
+            }
+        }
+        catch (Exception) {
+            _borrowerList = new();
+        }
+        finally {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void StartInlineCreateBorrower() {
+        if (_isInlineCreatingBorrower)
+            return;
+
+        _editingId = null;
+        editModel = null;
+
+        _isInlineCreatingBorrower = true;
+        _inlineBorrowerModel = new BorrowerModel {
+            Id = _inlineBorrowerSentinelId,
+            FirstName = string.Empty,
+            LastName = string.Empty,
+            Email = string.Empty,
+            PhoneNumber = string.Empty
+        };
+        _borrowerList.Insert(0, _inlineBorrowerModel);
+    }
+
+    private void CancelInlineBorrower() {
+        _isInlineCreatingBorrower = false;
+        var idx = _borrowerList.FindIndex(b => b.Id == _inlineBorrowerSentinelId);
+        if (idx >= 0) _borrowerList.RemoveAt(idx);
+        _inlineBorrowerModel = new BorrowerModel();
+    }
+
+    private async Task SaveInlineBorrower() {
+        if (string.IsNullOrWhiteSpace(_inlineBorrowerModel.FirstName) || string.IsNullOrWhiteSpace(_inlineBorrowerModel.LastName)) {
+            await JSRuntime.InvokeVoidAsync("alert", "First name and last name are required.");
+            return;
+        }
+
+        _loading = true;
+        try {
+            var createPayload = new BorrowerModel {
+                FirstName = _inlineBorrowerModel.FirstName,
+                LastName = _inlineBorrowerModel.LastName,
+                Email = _inlineBorrowerModel.Email,
+                PhoneNumber = _inlineBorrowerModel.PhoneNumber
+            };
+
+            var response = await HttpClient.PostAsJsonAsync("api/v1/borrower", createPayload);
+            if (response.IsSuccessStatusCode) {
+                await LoadBorrowers();
+                _isInlineCreatingBorrower = false;
+            }
+            else {
+                var msg = await response.Content.ReadAsStringAsync();
+                await JSRuntime.InvokeVoidAsync("alert", $"Failed to create borrower: {msg}");
+            }
+        }
+        catch (Exception ex) {
+            await JSRuntime.InvokeVoidAsync("alert", $"Error: {ex.Message}");
+        }
+        finally {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void StartEdit(BorrowerModel borrower) {
+        if (_isInlineCreatingBorrower)
+            CancelInlineBorrower();
+
+        _editingId = borrower.Id;
+        editModel = new BorrowerModel {
+            Id = borrower.Id,
+            FirstName = borrower.FirstName,
+            LastName = borrower.LastName,
+            Email = borrower.Email,
+            PhoneNumber = borrower.PhoneNumber
+        };
+    }
+
+    private void CancelEdit() {
+        _editingId = null;
+        editModel = null;
+    }
+
+    private async Task Save() {
+        if (editModel is null) return;
+
+        if (string.IsNullOrWhiteSpace(editModel.FirstName) || string.IsNullOrWhiteSpace(editModel.LastName)) {
+            await JSRuntime.InvokeVoidAsync("alert", "First name and last name are required.");
+            return;
+        }
+
+        _loading = true;
+        try {
+            var response = await HttpClient.PutAsJsonAsync($"api/v1/borrower/{editModel.Id}", editModel);
+
+            if (!response.IsSuccessStatusCode) {
+                var msg = await response.Content.ReadAsStringAsync();
+                await JSRuntime.InvokeVoidAsync("alert", $"Failed to save borrower: {msg}");
+                return;
+            }
+
+            await LoadBorrowers();
+            _editingId = null;
+            editModel = null;
+        }
+        finally {
+            _loading = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+}
