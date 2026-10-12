@@ -1,13 +1,17 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37614.0 d17.14
+VisualStudioVersion = 17.14.37614.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Api", "BuurtLab.Web.Api\BuurtLab.Web.Api.csproj", "{76246243-1BA1-47A4-813D-C3E6CDDAFCC2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.UI", "BuurtLab.Web.UI\BuurtLab.Web.UI.csproj", "{0DE8D578-74D0-4B52-A128-A35190F0EA17}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Models", "BuurtLab.Web.Models\BuurtLab.Web.Models.csproj", "{492486B4-9C6D-4557-BE21-61F24A8272E2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Business", "BuurtLab.Web.Business\BuurtLab.Web.Business.csproj", "{756EAAED-2EE9-42D1-8287-432D426131B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Data", "BuurtLab.Web.Data\BuurtLab.Web.Data.csproj", "{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +31,14 @@ Global
 		{492486B4-9C6D-4557-BE21-61F24A8272E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{492486B4-9C6D-4557-BE21-61F24A8272E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{492486B4-9C6D-4557-BE21-61F24A8272E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{756EAAED-2EE9-42D1-8287-432D426131B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{756EAAED-2EE9-42D1-8287-432D426131B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{756EAAED-2EE9-42D1-8287-432D426131B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{756EAAED-2EE9-42D1-8287-432D426131B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
