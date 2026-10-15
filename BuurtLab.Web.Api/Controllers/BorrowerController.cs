@@ -21,7 +21,7 @@ public class BorrowerController : Controller
             LastName = "Piraat",
             FirstName = "Piet",
             Email = "piet.piraat@gmail.com",
-            PhoneNumber = "O422 11 33 44"
+            PhoneNumber = "0422 11 33 44"
         });
 
         borrowerList.Add(new BorrowerModel
