@@ -57,12 +57,13 @@ public class MaterialController : ControllerBase {
         return Created($"/api/v1/materials/{materialModel.Id}", materialModel);
     }
 
-    [HttpPut()]
-    public IActionResult UpdateMaterial([FromBody] MaterialModel material) {
-        var existingMaterial = _materialsList.FirstOrDefault(m => m.Id == material.Id);
+    [HttpPut("{id}")]
+    public IActionResult UpdateMaterial(int id, [FromBody] MaterialModel material) {
+        var existingMaterial = _materialsList.FirstOrDefault(m => m.Id == id);
         if (existingMaterial == null) {
             return NotFound();
         }
+
         existingMaterial.Name = material.Name;
         existingMaterial.Description = material.Description;
         return NoContent();

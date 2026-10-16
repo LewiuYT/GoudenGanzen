@@ -18,8 +18,8 @@ public class BorrowerController : Controller
         borrowerList.Add(new BorrowerModel
         {
             Id = 1,
-            LastName = "piet",
-            FirstName = "Piraat",
+            LastName = "Piraat",
+            FirstName = "Piet",
             Email = "piet.piraat@gmail.com",
             PhoneNumber = "0422 11 33 44"
         });
@@ -27,8 +27,8 @@ public class BorrowerController : Controller
         borrowerList.Add(new BorrowerModel
         {
             Id = 2,
-            LastName = "ik",
-            FirstName = "ben",
+            LastName = "Ben",
+            FirstName = "Ik",
             Email = "ik.ben@gmail.com",
             PhoneNumber = "0488 67 89 00"
         });
