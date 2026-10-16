@@ -5,6 +5,6 @@
         public int Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public ICollection<BorrowingsEntity> Borrowings { get; set; }
+        public virtual ICollection<BorrowingsEntity> Borrowings { get; set; }
     }
 }

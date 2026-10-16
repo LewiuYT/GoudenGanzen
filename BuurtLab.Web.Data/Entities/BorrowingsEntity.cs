@@ -15,6 +15,6 @@ public class BorrowingsEntity {
     public DateTime BorrowedAt { get; set; }
     public DateTime? ReturnedAt { get; set; }
 
-    public virtual BorrowerEntity Borrower { get; set; }
+    public virtual BorrowerEntity? Borrower { get; set; }
     public virtual ICollection<MaterialEntity> Materials { get; set; }
 }
