@@ -1,4 +1,4 @@
-﻿namespace BuurtLab.Web.Business
+﻿namespace BuurtLab.Web.Business.Services
 {
     public class BorrowerService
     {
