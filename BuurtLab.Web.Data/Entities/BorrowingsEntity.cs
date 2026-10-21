@@ -1,20 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace BuurtLab.Web.Data.Entities;
 
-public class BorrowingsEntity
-{
+public class BorrowingsEntity {
     public int Id { get; set; }
-
     public int BorrowerId { get; set; }
-    public BorrowerEntity Borrower { get; set; } = null!;
+    public int LoanDurationDays { get; set; }
+    public DateTime DueDate { get; set; }
+    public DateTime BorrowedAt { get; set; }
+    public DateTime? ReturnedAt { get; set; }
 
-    public int MaterialId { get; set; }
-    public MaterialEntity Material { get; set; } = null!;
-
-    public DateTime BorrowedDate { get; set; }
+    public virtual BorrowerEntity Borrower { get; set; }
+    public virtual ICollection<MaterialEntity> Materials { get; set; }
 }

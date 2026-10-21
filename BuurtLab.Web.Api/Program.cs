@@ -1,10 +1,13 @@
-internal class Program {
-    private static void Main(string[] args) {
+using BuurtLab.Web.Data.Seeders;
+public class Program {
+    public static void Main(string[] args) {
 
         var builder = WebApplication.CreateBuilder(args);
-        // Add services to the container.
         builder.Services.AddControllers();
         builder.Services.AddSwaggerGen();
+        
+        var seeder = new MaterialSeeder();
+        seeder.Seed();
 
         var app = builder.Build();
 

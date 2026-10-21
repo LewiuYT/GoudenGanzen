@@ -7,11 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.20" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\BuurtLab.Web.Data\BuurtLab.Web.Data.csproj" />
+    <ProjectReference Include="..\BuurtLab.Web.Models\BuurtLab.Web.Models.csproj" />
   </ItemGroup>
 
 </Project>
