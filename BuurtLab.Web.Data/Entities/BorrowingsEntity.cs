@@ -16,5 +16,5 @@ public class BorrowingsEntity {
     public DateTime? ReturnedAt { get; set; }
 
     public virtual BorrowerEntity Borrower { get; set; }
-    public virtual ICollection<MaterialEntity> Materials { get; set; }
+    public virtual ICollection<MaterialEntity> Materials { get; set; } = new List<MaterialEntity>();
 }
