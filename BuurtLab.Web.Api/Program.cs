@@ -1,3 +1,4 @@
+using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.Data.Seeders;
 public class Program {
     public static void Main(string[] args) {
@@ -5,7 +6,7 @@ public class Program {
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers();
         builder.Services.AddSwaggerGen();
-        
+        builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
         var seeder = new MaterialSeeder();
         seeder.Seed();
 
@@ -13,6 +14,7 @@ public class Program {
 
         app.UseSwagger();
         app.UseSwaggerUI();
+
 
         app.UseHttpsRedirection();
         app.MapControllers();

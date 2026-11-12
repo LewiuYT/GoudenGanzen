@@ -1,6 +1,6 @@
-﻿using BuurtLab.Web.Data.Repositories;
-using BuurtLab.Web.Models.Models;
+﻿using BuurtLab.Web.Models.Models;
 using BuurtLab.Web.Business.Mappers;
+using BuurtLab.Web.Data.Repositories;
 
 namespace BuurtLab.Web.Business.Services;
 
