@@ -11,10 +11,15 @@ namespace BuurtLab.Web.Api.Controllers;
 [ApiController]
 [Route("API/V1/[controller]")]
 public class MaterialController : ControllerBase {
+    private readonly MaterialRepository _repository;
+    private readonly MaterialMapper _mapper;
     private readonly MaterialService _service;
 
+
     public MaterialController() {
-        _service = new MaterialService();
+        _repository = new MaterialRepository();
+        _mapper = new MaterialMapper();
+        _service = new MaterialService(_repository, _mapper);
     }
 
     [HttpGet(Name = "GetAllMaterials")]
