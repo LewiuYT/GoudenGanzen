@@ -1,3 +1,5 @@
+using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.Data.Seeders;
 public class Program {
     public static void Main(string[] args) {
@@ -18,5 +20,8 @@ public class Program {
         app.MapControllers();
 
         app.Run();
+
+        builder.Services.AddScoped<IBorrowingService, BorrowingService>();
+        builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
     }
 }
