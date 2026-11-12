@@ -1,3 +1,4 @@
+using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.Data.Seeders;
 public class Program {
