@@ -8,13 +8,13 @@ using BuurtLab.Web.Data.Entities;
 
 namespace BuurtLab.Web.Data.Repositories;
 
-public class MaterialRepository {
+public class MaterialRepository : IMaterialRepository {
     private readonly BuurtLabContext _ctx;
     public MaterialRepository() {
         _ctx = new BuurtLabContext();  
     }
 
-    public IList<MaterialEntity> GetAll() {
+    public IReadOnlyList<MaterialEntity> GetAll() {
         return _ctx.Material.ToList();
     }
 
@@ -22,7 +22,7 @@ public class MaterialRepository {
         return _ctx.Material.FirstOrDefault(m => m.Id == id);
     }
 
-    public MaterialEntity Create(MaterialEntity material) {
+    public MaterialEntity Add(MaterialEntity material) {
         _ctx.Material.Add(material);
         _ctx.SaveChanges();
         return material;

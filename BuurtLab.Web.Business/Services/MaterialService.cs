@@ -4,11 +4,11 @@ using BuurtLab.Web.Business.Mappers;
 
 namespace BuurtLab.Web.Business.Services;
 
-public class MaterialService {
-    private readonly MaterialRepository _repository;
+public class MaterialService : IMaterialSevice {
+    private readonly IMaterialRepository _repository;
     private readonly MaterialMapper _mapper;
 
-    public MaterialService(MaterialRepository repository, MaterialMapper mapper) {
+    public MaterialService(IMaterialRepository repository, MaterialMapper mapper) {
         _repository = repository;
         _mapper = mapper;
     }
@@ -21,18 +21,18 @@ public class MaterialService {
         return _mapper.ToModel(material);
     }
 
-    public IList<MaterialModel> GetAll() {
+    public IReadOnlyList<MaterialModel> GetAll() {
         var materials = _repository.GetAll();
         return materials.Select(_mapper.ToModel).ToList();
     }
 
-    public IList<MaterialModel> GetMaterialSelectList() {
+    public IReadOnlyList<MaterialModel> GetMaterialSelectList() {
         return GetAll();
     }
 
-    public MaterialModel Create(MaterialModel material) {
+    public MaterialModel Add(MaterialModel material) {
         var materialEntity = _mapper.ToEntity(material);
-        var createdMaterial = _repository.Create(materialEntity);
+        var createdMaterial = _repository.Add(materialEntity);
         return _mapper.ToModel(createdMaterial);
     }
 

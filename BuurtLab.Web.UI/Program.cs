@@ -1,3 +1,5 @@
+using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.UI.Components;
 using MudBlazor.Services;
 
@@ -15,6 +17,14 @@ internal class Program {
             BaseAddress = new Uri("https://localhost:7224")
 
         });
+
+        builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
+        //builder.Services.AddScoped<IBorrowerRepository, BorrowerRepository>();
+        //builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
+
+        builder.Services.AddScoped<IMaterialSevice, MaterialService>();
+        //builder.Services.AddScoped<IBorrowerService, BorrowerService>();
+        //builder.Services.AddScoped<IBorrowingService, BorrowingService>();
 
         var app = builder.Build();
 
