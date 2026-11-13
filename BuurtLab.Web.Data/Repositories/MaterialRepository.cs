@@ -11,33 +11,33 @@ namespace BuurtLab.Web.Data.Repositories;
 public class MaterialRepository : IMaterialRepository {
     private readonly BuurtLabContext _ctx;
     public MaterialRepository() {
-        _ctx = new BuurtLabContext();  
+        _ctx = new BuurtLabContext();
     }
 
     public IReadOnlyList<MaterialEntity> GetAll() {
-        return _ctx.Material.ToList();
+        return _ctx.MaterialEntities.ToList();
     }
 
     public MaterialEntity? GetById(int id) {
-        return _ctx.Material.FirstOrDefault(m => m.Id == id);
+        return _ctx.MaterialEntities.FirstOrDefault(m => m.Id == id);
     }
 
     public MaterialEntity Add(MaterialEntity material) {
-        _ctx.Material.Add(material);
+        _ctx.MaterialEntities.Add(material);
         _ctx.SaveChanges();
         return material;
     }
 
     public MaterialEntity Update(MaterialEntity material) {
-        _ctx.Material.Update(material);
+        _ctx.MaterialEntities.Update(material);
         _ctx.SaveChanges();
         return material;
     }
 
     public bool Delete(int id) {
-        var material = _ctx.Material.SingleOrDefault(m => m.Id == id);
+        var material = _ctx.MaterialEntities.SingleOrDefault(m => m.Id == id);
         if (material != null) {
-            _ctx.Material.Remove(material);
+            _ctx.MaterialEntities.Remove(material);
             _ctx.SaveChanges();
             return true;
         }

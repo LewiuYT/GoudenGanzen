@@ -2,8 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data;
 
-public class BuurtLabContext : DbContext {
-    public BuurtLabContext () : base() {
+public class BuurtLabContext : DbContext, IBuurtLabContext {
+    public BuurtLabContext() : base() {
         //Database.SetInitializer<BuurtLabContext>(new CreateDatabaseIfNotExists<BuurtLabContext>());
     }
     public DbSet<MaterialEntity> MaterialEntities { get; set; }

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BuurtLab.Web.Business.Services;
 
-public interface IMaterialSevice {
+public interface IMaterialService {
     IReadOnlyList<MaterialModel> GetAll();
     MaterialModel? GetById(int id);
     MaterialModel Add(MaterialModel material);

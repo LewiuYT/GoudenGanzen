@@ -18,14 +18,6 @@ internal class Program {
 
         });
 
-        builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
-        //builder.Services.AddScoped<IBorrowerRepository, BorrowerRepository>();
-        //builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
-
-        builder.Services.AddScoped<IMaterialSevice, MaterialService>();
-        //builder.Services.AddScoped<IBorrowerService, BorrowerService>();
-        //builder.Services.AddScoped<IBorrowingService, BorrowingService>();
-
         var app = builder.Build();
 
         // Configure the HTTP request pipeline.
