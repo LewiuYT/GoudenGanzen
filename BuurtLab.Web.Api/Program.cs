@@ -1,5 +1,6 @@
 using BuurtLab.Web.Business;
 using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Data;
 using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.Data.Seeders;
@@ -14,7 +15,7 @@ public class Program {
         builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
         builder.Services.AddScoped<IMaterialService, MaterialService>();
 
-        var seeder = new MaterialSeeder();
+        var seeder = new MaterialSeeder(BuurtLabContext);
         seeder.Seed();
 
         var app = builder.Build();
