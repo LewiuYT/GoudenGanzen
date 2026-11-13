@@ -1,5 +1,4 @@
-﻿using BuurtLab.Web.Data.Repositories;
-using BuurtLab.Web.Models.Models;
+﻿using BuurtLab.Web.Models.Models;
 using AutoMapper;
 using BuurtLab.Web.Data.Entities;
 

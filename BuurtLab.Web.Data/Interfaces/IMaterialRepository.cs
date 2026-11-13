@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BuurtLab.Web.Data.Repositories;
+namespace BuurtLab.Web.Data.Interfaces;
 
 public interface IMaterialRepository {
     IReadOnlyList<MaterialEntity> GetAll();
