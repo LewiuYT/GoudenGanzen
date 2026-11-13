@@ -71,4 +71,4 @@ public class BorrowerSeeder
         _ctx.SaveChanges();
     }
 }
-}
+
