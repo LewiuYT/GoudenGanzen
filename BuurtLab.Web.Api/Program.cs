@@ -15,7 +15,7 @@ public class Program {
         builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
         builder.Services.AddScoped<IMaterialService, MaterialService>();
 
-        var seeder = new MaterialSeeder(BuurtLabContext);
+        var seeder = new MaterialSeeder(builder.Services.BuildServiceProvider().GetRequiredService<BuurtLabContext>());
         seeder.Seed();
 
         var app = builder.Build();

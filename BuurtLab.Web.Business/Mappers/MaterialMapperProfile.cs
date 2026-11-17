@@ -4,7 +4,7 @@ using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Business.Mappers;
 
-public sealed class MaterialMapperProfile : Profile {
+public  class MaterialMapperProfile : Profile {
     public MaterialMapperProfile() {
         CreateMap<MaterialEntity, MaterialModel>()
             .ForMember(dest => dest.Id, x => x.MapFrom(src => src.Id))
