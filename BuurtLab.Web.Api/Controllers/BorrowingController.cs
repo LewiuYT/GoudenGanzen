@@ -12,26 +12,6 @@ public class BorrowingController : ControllerBase {
     {
         if (_borrowings.Count > 0)
             return;
-
-        _borrowings.Add(new BorrowingModel  
-        {
-            Id = 1,
-            BorrowerId = 1,
-            MaterialId = 1,
-            LoanDurationDays = 7,
-            BorrowedAt = DateTime.Now,
-            ReturnedAt = null
-        });
-
-        _borrowings.Add(new BorrowingModel
-        {
-            Id = 2,
-            BorrowerId = 2,
-            MaterialId = 2,
-            LoanDurationDays = 7,
-            BorrowedAt = DateTime.Now,
-            ReturnedAt = null
-        });
     }
   
 
