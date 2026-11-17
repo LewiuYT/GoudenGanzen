@@ -11,7 +11,7 @@ public class BorrowingSeeder
     }
     public void Seed()
     {
-        if (_ctx.Borrowing.Any())
+        if (_ctx.BorrowingEntities.Any())
         {
             return;
         }
@@ -29,8 +29,8 @@ public class BorrowingSeeder
             DueDate = DateTime.Now.AddDays(14),
             BorrowedAt = DateTime.Now
         };
-        _ctx.Borrowing.Add(borrowing1);
-        _ctx.Borrowing.Add(borrowing2);
+        _ctx.BorrowingEntities.Add(borrowing1);
+        _ctx.BorrowingEntities.Add(borrowing2);
         _ctx.SaveChanges();
     }
 }

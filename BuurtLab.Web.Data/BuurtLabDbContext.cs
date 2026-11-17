@@ -8,7 +8,7 @@ public class BuurtLabDbContext : DbContext
     {
     }
 
-    public DbSet<MaterialEntity> Material => Set<MaterialEntity>();
-    public DbSet<BorrowerEntity> Borrower => Set<BorrowerEntity>();
-    public DbSet<BorrowingEntity> Borrowing => Set<BorrowingEntity>();
+    public DbSet<MaterialEntity> MaterialEntities => Set<MaterialEntity>();
+    public DbSet<BorrowerEntity> BorrowerEntities => Set<BorrowerEntity>();
+    public DbSet<BorrowingEntity> BorrowingEntities => Set<BorrowingEntity>();
 }

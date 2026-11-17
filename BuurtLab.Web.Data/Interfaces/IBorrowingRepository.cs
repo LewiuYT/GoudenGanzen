@@ -1,6 +1,6 @@
 ﻿using BuurtLab.Web.Data.Entities;
 
-namespace BuurtLab.Web.Data.Repositories;
+namespace BuurtLab.Web.Data.Interfaces;
 
 public interface IBorrowingRepository
 {

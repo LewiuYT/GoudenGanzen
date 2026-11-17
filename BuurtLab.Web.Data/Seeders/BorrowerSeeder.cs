@@ -1,14 +1,15 @@
 ﻿using BuurtLab.Web.Data.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Seeders;
 
 public class BorrowerSeeder
 {
-    private readonly BuurtLabContext _ctx;
+    private readonly BuurtLabDbContext _ctx;
 
-    public BorrowerSeeder()
+    public BorrowerSeeder(DbContextOptions<BuurtLabDbContext> options)
     {
-        _ctx = new BuurtLabContext();
+        _ctx = new BuurtLabDbContext(options);
     }
     public void Seed()
     {

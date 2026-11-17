@@ -1,25 +1,37 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AwesomeAssertions;
+using BuurtLab.Web.Data.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Tests.Repositories
 {
-    internal class MaterialRepositoryTests
+    public class MaterialRepositoryTests
     {
+        private readonly BuurtLabDbContext _ctx;
+        private readonly MaterialRepository _repository;
 
         public MaterialRepositoryTests()
         {
             var options = new DbContextOptionsBuilder<BuurtLabDbContext>()
                 .UseInMemoryDatabase($"tests-{Guid.NewGuid()}")
                 .Options;
+            _ctx = new BuurtLabDbContext(options);
 
-
-
+            _repository = new MaterialRepository(options);
         }
 
+        [Fact]
+        public void MaterialRepository_GetById_ReturnsNull()
+        {
+            // Arrange
 
+            // Act
+            var result = _repository.GetById(1);
+
+            // Assert
+            Assert.Equal(null, result);
+
+            // Assert
+            result.Should().BeNull();
+        }
     }
 }

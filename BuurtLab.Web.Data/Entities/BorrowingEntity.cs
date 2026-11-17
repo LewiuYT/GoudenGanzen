@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BuurtLab.Web.Data.Entities;
+﻿namespace BuurtLab.Web.Data.Entities;
 
 public class BorrowingEntity {
     public int Id { get; set; }
