@@ -14,14 +14,14 @@ public class BorrowingSeeder
         {
             return;
         }
-        var borrowing1 = new BorrowingsEntity()
+        var borrowing1 = new BorrowingEntity()
         {
             BorrowerId = 1,
             LoanDurationDays = 7,
             DueDate = DateTime.Now.AddDays(7),
             BorrowedAt = DateTime.Now
         };
-        var borrowing2 = new BorrowingsEntity()
+        var borrowing2 = new BorrowingEntity()
         {
             BorrowerId = 2,
             LoanDurationDays = 14,

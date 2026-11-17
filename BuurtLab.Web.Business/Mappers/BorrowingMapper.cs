@@ -5,7 +5,7 @@ namespace BuurtLab.Web.Business.Mappers;
 
 public sealed class BorrowingMapper
 {
-    public BorrowingModel ToModel(BorrowingsEntity entity)
+    public BorrowingModel ToModel(BorrowingEntity entity)
     {
         if (entity == null) return null;
 
@@ -20,11 +20,11 @@ public sealed class BorrowingMapper
         };
     }
 
-    public BorrowingsEntity ToEntity(BorrowingModel model)
+    public BorrowingEntity ToEntity(BorrowingModel model)
     {
         if (model == null) return null;
 
-        return new BorrowingsEntity
+        return new BorrowingEntity
         {
             Id = model.Id,
             BorrowerId = model.BorrowerId,
@@ -35,7 +35,7 @@ public sealed class BorrowingMapper
         };
     }
 
-    public void UpdateEntity(BorrowingsEntity entity, BorrowingModel model)
+    public void UpdateEntity(BorrowingEntity entity, BorrowingModel model)
     {
         if (entity == null || model == null) return;
 
