@@ -4,12 +4,12 @@ namespace BuurtLab.Web.Data.Seeders;
 public class MaterialSeeder {
     private readonly BuurtLabContext _ctx;
 
-    public MaterialSeeder() {
-        _ctx = new BuurtLabContext();
+    public MaterialSeeder(BuurtLabContext ctx) {
+        _ctx = ctx;
     }
     public void Seed() {
 
-        if (_ctx.Material.Any()) {
+        if (_ctx.MaterialEntities.Any()) {
             return;
         }
 
@@ -30,10 +30,10 @@ public class MaterialSeeder {
             Description = "A fictional material that is extremely rare and valuable"
         };
 
-        _ctx.Material.Add(Material1);
-        _ctx.Material.Add(Material2);
-        _ctx.Material.Add(Material3);
-        _ctx.Material.Add(Material4);
+        _ctx.MaterialEntities.Add(Material1);
+        _ctx.MaterialEntities.Add(Material2);
+        _ctx.MaterialEntities.Add(Material3);
+        _ctx.MaterialEntities.Add(Material4);
         _ctx.SaveChanges();
     }
 }

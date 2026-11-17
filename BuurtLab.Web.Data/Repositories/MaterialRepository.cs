@@ -5,39 +5,40 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Data.Interfaces;
 
 namespace BuurtLab.Web.Data.Repositories;
 
-public class MaterialRepository {
+public class MaterialRepository : IMaterialRepository {
     private readonly BuurtLabContext _ctx;
-    public MaterialRepository() {
-        _ctx = new BuurtLabContext();  
+    public MaterialRepository(BuurtLabContext ctx) {
+        _ctx = ctx;  
     }
 
-    public IList<MaterialEntity> GetAll() {
-        return _ctx.Material.ToList();
+    public IReadOnlyList<MaterialEntity> GetAll() {
+        return _ctx.MaterialEntities.ToList();
     }
 
     public MaterialEntity? GetById(int id) {
-        return _ctx.Material.FirstOrDefault(m => m.Id == id);
+        return _ctx.MaterialEntities.FirstOrDefault(m => m.Id == id);
     }
 
-    public MaterialEntity Create(MaterialEntity material) {
-        _ctx.Material.Add(material);
+    public MaterialEntity Add(MaterialEntity material) {
+        _ctx.MaterialEntities.Add(material);
         _ctx.SaveChanges();
         return material;
     }
 
     public MaterialEntity Update(MaterialEntity material) {
-        _ctx.Material.Update(material);
+        _ctx.MaterialEntities.Update(material);
         _ctx.SaveChanges();
         return material;
     }
 
     public bool Delete(int id) {
-        var material = _ctx.Material.SingleOrDefault(m => m.Id == id);
+        var material = _ctx.MaterialEntities.SingleOrDefault(m => m.Id == id);
         if (material != null) {
-            _ctx.Material.Remove(material);
+            _ctx.MaterialEntities.Remove(material);
             _ctx.SaveChanges();
             return true;
         }

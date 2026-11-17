@@ -1,16 +1,17 @@
-﻿using BuurtLab.Web.Data.Repositories;
-using BuurtLab.Web.Models.Models;
-using BuurtLab.Web.Business.Mappers;
+﻿using BuurtLab.Web.Models.Models;
+using AutoMapper;
+using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Data.Interfaces;
 
 namespace BuurtLab.Web.Business.Services;
 
-public class MaterialService {
-    private readonly MaterialRepository _repository;
-    private readonly MaterialMapper _mapper;
+public class MaterialService : IMaterialService {
+    private readonly IMaterialRepository _repository;
+    private readonly IMapper _mapper;
 
-    public MaterialService(MaterialRepository repository, MaterialMapper mapper) {
-        _repository = repository;
-        _mapper = mapper;
+    public MaterialService(IMaterialRepository repository, IMapper mapper) {
+        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
     }
 
     public MaterialModel? GetById(int id) {
@@ -18,28 +19,33 @@ public class MaterialService {
         if (material == null) {
             return null;
         }
-        return _mapper.ToModel(material);
+
+        var model = _mapper.Map<MaterialModel>(material);
+
+        return model;
     }
 
-    public IList<MaterialModel> GetAll() {
+    public IReadOnlyList<MaterialModel> GetAll() {
         var materials = _repository.GetAll();
-        return materials.Select(_mapper.ToModel).ToList();
+        return materials.Select(_mapper.Map<MaterialModel>).ToList();
     }
 
-    public IList<MaterialModel> GetMaterialSelectList() {
+    public IReadOnlyList<MaterialModel> GetMaterialSelectList() {
         return GetAll();
     }
 
-    public MaterialModel Create(MaterialModel material) {
-        var materialEntity = _mapper.ToEntity(material);
-        var createdMaterial = _repository.Create(materialEntity);
-        return _mapper.ToModel(createdMaterial);
+    public MaterialModel Add(MaterialModel material) {
+
+        var entity = _mapper.Map<MaterialEntity>(material);
+
+        var createdMaterial = _repository.Add(entity);
+        return _mapper.Map<MaterialModel>(createdMaterial);
     }
 
     public MaterialModel Update(MaterialModel material) {
-        var materialEntity = _mapper.ToEntity(material);
+        var materialEntity = _mapper.Map<MaterialEntity>(material);
         var updatedMaterial = _repository.Update(materialEntity);
-        return _mapper.ToModel(updatedMaterial);
+        return _mapper.Map<MaterialModel>(updatedMaterial);
     }
 
     public bool Delete(int id) {
