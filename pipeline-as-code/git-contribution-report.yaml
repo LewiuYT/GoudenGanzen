@@ -1,0 +1,97 @@
+# One pipeline for export, an optional report and optional Markdown publication.
+# Register it as ContributionReport (or use a unique name per repository).
+trigger:
+  branches:
+    include:
+      - '*'
+    exclude:
+      - contribution-reports
+pr: none
+
+parameters:
+  - name: generateReport
+    displayName: Genereer ook een vast Markdown-rapport en CSV-bestanden
+    type: boolean
+    default: true
+  - name: period
+    displayName: Periode voor het vaste rapport (de widget kiest zelf een periode)
+    type: string
+    default: all
+    values: [all, last7days, last30days, custom]
+  - name: fromDate
+    displayName: Begindatum bij custom (dd/MM/yyyy of yyyy-MM-dd)
+    type: string
+    default: ' '
+  - name: toDate
+    displayName: Einddatum bij custom (inbegrepen)
+    type: string
+    default: ' '
+  - name: publishDashboard
+    displayName: Publiceer ook naar de optionele Markdown-rapportbranch
+    type: boolean
+    default: false
+
+pool:
+  vmImage: windows-latest
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+    fetchTags: false
+
+  - task: PowerShell@2
+    displayName: Exporteer bijdragen en bestandsstructuur
+    inputs:
+      pwsh: true
+      targetType: filePath
+      filePath: '$(Build.SourcesDirectory)/pipeline-as-code/scripts/Export-ContributionData.ps1'
+      workingDirectory: '$(Build.SourcesDirectory)'
+      arguments: '-OutputDirectory "$(Build.ArtifactStagingDirectory)/git-export"'
+
+  - publish: $(Build.ArtifactStagingDirectory)/git-export
+    artifact: git-export
+    displayName: Bewaar export voor ContributionReport
+
+  # Publishing Markdown also needs a generated report, even if generateReport is off.
+  - ${{ if or(eq(parameters.generateReport, true), eq(parameters.publishDashboard, true)) }}:
+    - task: PowerShell@2
+      displayName: Genereer ContributionReport
+      inputs:
+        pwsh: true
+        targetType: inline
+        workingDirectory: '$(Build.SourcesDirectory)'
+        script: |
+          & "$(Build.SourcesDirectory)/pipeline-as-code/scripts/New-ContributionReport.ps1" `
+            -InputLog "$(Build.ArtifactStagingDirectory)/git-export/bijdragen.txt" `
+            -InputFileList "$(Build.ArtifactStagingDirectory)/git-export/bestanden.txt" `
+            -InputMetadata "$(Build.ArtifactStagingDirectory)/git-export/metadata.json" `
+            -OutputDirectory "$(Build.ArtifactStagingDirectory)/contribution-report" `
+            -Period $env:REPORT_PERIOD -FromDate $env:REPORT_FROM -ToDate $env:REPORT_TO
+      env:
+        REPORT_PERIOD: ${{ parameters.period }}
+        REPORT_FROM: ${{ parameters.fromDate }}
+        REPORT_TO: ${{ parameters.toDate }}
+
+    - task: PowerShell@2
+      displayName: Voeg ContributionReport toe aan het pipeline-overzicht
+      inputs:
+        pwsh: true
+        targetType: inline
+        script: |
+          Write-Host "##vso[task.uploadsummary]$(Build.ArtifactStagingDirectory)/contribution-report/rapport.md"
+
+    - publish: $(Build.ArtifactStagingDirectory)/contribution-report
+      artifact: contribution-report
+      displayName: Bewaar rapport en CSV-bestanden
+
+  - ${{ if eq(parameters.publishDashboard, true) }}:
+    - task: PowerShell@2
+      displayName: Publiceer optionele Markdown-weergave
+      inputs:
+        pwsh: true
+        targetType: filePath
+        filePath: '$(Build.SourcesDirectory)/pipeline-as-code/scripts/Publish-ContributionReport.ps1'
+        workingDirectory: '$(Build.SourcesDirectory)'
+        arguments: '-ReportDirectory "$(Build.ArtifactStagingDirectory)/contribution-report"'
+      env:
+        SYSTEM_ACCESSTOKEN: $(System.AccessToken)

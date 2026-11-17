@@ -7,10 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.21" />
+    <PackageReference Include="FluentValidation" Version="12.2.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.20" />
     <PackageReference Include="MudBlazor" Version="9.10.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\BuurtLab.Web.Business\BuurtLab.Web.Business.csproj" />
+    <ProjectReference Include="..\BuurtLab.Web.Data\BuurtLab.Web.Data.csproj" />
     <ProjectReference Include="..\BuurtLab.Web.Models\BuurtLab.Web.Models.csproj" />
   </ItemGroup>
 
