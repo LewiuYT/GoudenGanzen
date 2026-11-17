@@ -4,15 +4,17 @@ using BuurtLab.Web.Models.Models;
 using BuurtLab.Web.Data.Interfaces;
 
 using BuurtLab.Web.Data.Interfaces;
+using AutoMapper;
+using BuurtLab.Web.Data.Entities;
 
 namespace BuurtLab.Web.Business.Services
 {
     public class BorrowerService : IBorrowerService
     {
         private readonly IBorrowerRepository _repository;
-        private readonly BorrowerMapper _mapper;
+        private readonly IMapper _mapper;
 
-        public BorrowerService(IBorrowerRepository repository, BorrowerMapper mapper)
+        public BorrowerService(IBorrowerRepository repository, IMapper mapper)
         {
             _repository = repository;
             _mapper = mapper;
@@ -25,13 +27,13 @@ namespace BuurtLab.Web.Business.Services
             {
                 return null;
             }
-            return _mapper.ToModel(borrower);
+            return _mapper.Map<BorrowerModel>(borrower);
         }
 
         public IReadOnlyList<BorrowerModel> GetAll()
         {
             var borrowers = _repository.GetAll();
-            return borrowers.Select(_mapper.ToModel).ToList();
+            return borrowers.Select(_mapper.Map<BorrowerModel>).ToList();
         }
 
         public IReadOnlyList<BorrowerModel> GetBorrowerSelectList()
@@ -41,16 +43,16 @@ namespace BuurtLab.Web.Business.Services
 
         public BorrowerModel Add(BorrowerModel borrower)
         {
-            var borrowerEntity = _mapper.ToEntity(borrower);
+            var borrowerEntity = _mapper.Map<BorrowerEntity>(borrower);
             var createdBorrower = _repository.Add(borrowerEntity);
-            return _mapper.ToModel(createdBorrower);
+            return _mapper.Map<BorrowerModel>(createdBorrower);
         }
 
         public BorrowerModel Update(BorrowerModel borrower)
         {
-            var borrowerEntity = _mapper.ToEntity(borrower);
+            var borrowerEntity = _mapper.Map<BorrowerEntity>(borrower);
             var updatedBorrower = _repository.Update(borrowerEntity);
-            return _mapper.ToModel(updatedBorrower);
+            return _mapper.Map<BorrowerModel>(updatedBorrower);
         }
 
         public bool Delete(int id)
