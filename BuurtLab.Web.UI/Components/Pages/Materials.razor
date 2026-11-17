@@ -1,8 +1,8 @@
 ﻿@page "/materials"
 @rendermode InteractiveServer
-@using BuurtLab.Web.Business.Services
 @using BuurtLab.Web.Models.Models
 @using MudBlazor
+
 <PageTitle>Materials</PageTitle>
 
 <div class="tables-container">
@@ -161,7 +161,6 @@
 </style>
 
 @code {
-
     [Inject]
     private HttpClient HttpClient { get; set; } = default!;
     [Inject]
