@@ -5,13 +5,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BuurtLab.Web.Data.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
 public class MaterialRepository {
-    private readonly BuurtLabContext _ctx;
-    public MaterialRepository() {
-        _ctx = new BuurtLabContext();  
+    private readonly BuurtLabDbContext _ctx;
+    public MaterialRepository(DbContextOptions<BuurtLabDbContext> options) {
+        _ctx = new BuurtLabDbContext(options);  
     }
 
     public IList<MaterialEntity> GetAll() {

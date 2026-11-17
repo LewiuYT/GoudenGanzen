@@ -1,11 +1,12 @@
 ﻿using BuurtLab.Web.Data.Entities;
+using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data.Seeders;
 
 public class MaterialSeeder {
-    private readonly BuurtLabContext _ctx;
+    private readonly BuurtLabDbContext _ctx;
 
-    public MaterialSeeder() {
-        _ctx = new BuurtLabContext();
+    public MaterialSeeder(DbContextOptions<BuurtLabDbContext> options) {
+        _ctx = new BuurtLabDbContext(options);
     }
     public void Seed() {
 

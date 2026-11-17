@@ -5,11 +5,11 @@ namespace BuurtLab.Web.Data.Repositories;
 
 public class BorrowingRepository : IBorrowingRepository
 {
-    private readonly BuurtLabContext _ctx;
+    private readonly BuurtLabDbContext _ctx;
 
-    public BorrowingRepository()
+    public BorrowingRepository(DbContextOptions<BuurtLabDbContext> options)
     {
-        _ctx = new BuurtLabContext();
+        _ctx = new BuurtLabDbContext(options);
     }
 
     public IList<BorrowingsEntity> GetAll()
