@@ -4,7 +4,7 @@ using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Business.Services;
 
-public class BorrowingService
+public class BorrowingService : IBorrowingService
 {
     private readonly BorrowingRepository _repository;
     private readonly BorrowingMapper _mapper;

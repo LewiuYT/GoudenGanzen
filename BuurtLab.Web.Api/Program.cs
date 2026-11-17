@@ -28,5 +28,8 @@ public class Program {
         app.MapControllers();
 
         app.Run();
+
+        builder.Services.AddScoped<IBorrowingService, BorrowingService>();
+        builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
     }
 }

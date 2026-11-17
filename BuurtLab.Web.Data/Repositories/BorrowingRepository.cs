@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
-public class BorrowingRepository
+public class BorrowingRepository : IBorrowingRepository
 {
     private readonly BuurtLabContext _ctx;
 
