@@ -35,7 +35,7 @@ public class BorrowerSeeder
         };
         var Borrower2 = new BorrowerEntity()
         {
-            LastName = "Vibranium",
+            LastName = "goud",
             FirstName = "Smith",
             PhoneNumber = "0987654321",
             Email = "smith@example.com",
@@ -45,7 +45,7 @@ public class BorrowerSeeder
         };
         var Borrower3 = new BorrowerEntity()
         {
-            LastName = "Adamantium",
+            LastName = "dieder",
             FirstName = "Johnson",
             PhoneNumber = "1122334455",
             Email = "johnson@example.com",
@@ -55,8 +55,8 @@ public class BorrowerSeeder
         };
         var Borrower4 = new BorrowerEntity()
         {
-            LastName = "Unobtainium",
-            FirstName = "Brown",
+            LastName = "pieter",
+            FirstName = "pieter",
             PhoneNumber = "5566778899",
             Email = "brown@example.com",
             Street = "101 Pine St",
