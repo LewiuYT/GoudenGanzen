@@ -13,8 +13,8 @@ namespace BuurtLab.Web.Api.Controllers;
 public class MaterialController : ControllerBase {
     private readonly MaterialService _service;
 
-    public MaterialController() {
-        _service = new MaterialService();
+    public MaterialController(MaterialService service) {
+        _service = service;
     }
 
     [HttpGet(Name = "GetAllMaterials")]
