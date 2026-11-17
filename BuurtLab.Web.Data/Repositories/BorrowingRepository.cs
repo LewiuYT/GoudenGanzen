@@ -1,4 +1,5 @@
 ﻿using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;

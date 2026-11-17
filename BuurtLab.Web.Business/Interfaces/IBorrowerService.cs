@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BuurtLab.Web.Business.Services;
+namespace BuurtLab.Web.Business.Interfaces;
 
 internal interface IBorrowerService
 {
