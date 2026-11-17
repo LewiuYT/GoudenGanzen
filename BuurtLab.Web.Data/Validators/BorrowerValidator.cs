@@ -49,4 +49,3 @@ public class BorrowerValidator : AbstractValidator<BorrowerEntity>
             .WithMessage("A Belgian postal code must contain exactly 4 digits.");
     }
 }
-```
