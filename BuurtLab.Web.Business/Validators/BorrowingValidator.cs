@@ -7,9 +7,9 @@ using System.Threading.Tasks;
 using FluentValidation;
 using BuurtLab.Web.Data.Entities;
 
-namespace BuurtLab.Web.Data.Validators;
+namespace BuurtLab.Web.Models.Models;
 
-public class BorrowingValidator : AbstractValidator<BorrowingEntity>
+public class BorrowingValidator : AbstractValidator<BorrowingModel>
 {
     public BorrowingValidator()
     {
@@ -35,9 +35,5 @@ public class BorrowingValidator : AbstractValidator<BorrowingEntity>
             .Must((borrowing, returnedAt) =>
                 returnedAt == null || returnedAt >= borrowing.BorrowedAt)
             .WithMessage("The return date cannot be before the borrowing date.");
-
-        RuleFor(x => x.Materials)
-            .NotEmpty()
-            .WithMessage("A borrowing must contain at least one material.");
     }
 }

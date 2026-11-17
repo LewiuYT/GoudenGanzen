@@ -5,11 +5,11 @@ using System.Text;
 using System.Threading.Tasks;
 
 using FluentValidation;
-using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Data.Validators;
 
-public class MaterialValidator : AbstractValidator<MaterialEntity>
+public class MaterialValidator : AbstractValidator<MaterialModel>
 {
     public MaterialValidator()
     {
