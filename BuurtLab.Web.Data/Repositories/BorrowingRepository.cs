@@ -14,7 +14,7 @@ public class BorrowingRepository : IBorrowingRepository
 
     public IList<BorrowingsEntity> GetAll()
     {
-        return _ctx.Borrowing
+        return _ctx.BorrowingEntities
             .Include(b => b.Borrower)
             .Include(b => b.Materials)
             .ToList();
@@ -22,7 +22,7 @@ public class BorrowingRepository : IBorrowingRepository
 
     public BorrowingsEntity? GetById(int id)
     {
-        return _ctx.Borrowing
+        return _ctx.BorrowingEntities
             .Include(b => b.Borrower)
             .Include(b => b.Materials)
             .FirstOrDefault(b => b.Id == id);
@@ -30,7 +30,7 @@ public class BorrowingRepository : IBorrowingRepository
 
     public BorrowingsEntity Create(BorrowingsEntity borrowing)
     {
-        _ctx.Borrowing.Add(borrowing);
+        _ctx.BorrowingEntities.Add(borrowing);
         _ctx.SaveChanges();
 
         return borrowing;
@@ -38,7 +38,7 @@ public class BorrowingRepository : IBorrowingRepository
 
     public BorrowingsEntity Update(BorrowingsEntity borrowing)
     {
-        _ctx.Borrowing.Update(borrowing);
+        _ctx.BorrowingEntities.Update(borrowing);
         _ctx.SaveChanges();
 
         return borrowing;
@@ -46,7 +46,7 @@ public class BorrowingRepository : IBorrowingRepository
 
     public bool Delete(int id)
     {
-        var borrowing = _ctx.Borrowing
+        var borrowing = _ctx.BorrowingEntities
             .FirstOrDefault(b => b.Id == id);
 
         if (borrowing == null)
@@ -54,7 +54,7 @@ public class BorrowingRepository : IBorrowingRepository
             return false;
         }
 
-        _ctx.Borrowing.Remove(borrowing);
+        _ctx.BorrowingEntities.Remove(borrowing);
         _ctx.SaveChanges();
 
         return true;
