@@ -18,5 +18,5 @@ public class BorrowerEntity {
     public string City { get; set; }
     public string PostalCode { get; set; }
 
-    public ICollection<BorrowingsEntity> Borrowings { get; set; }
+    public ICollection<BorrowingEntity> Borrowings { get; set; }
 }

@@ -4,9 +4,9 @@ namespace BuurtLab.Web.Data.Repositories;
 
 public interface IBorrowingRepository
 {
-    BorrowingsEntity Create(BorrowingsEntity borrowing);
+    BorrowingEntity Create(BorrowingEntity borrowing);
     bool Delete(int id);
-    IList<BorrowingsEntity> GetAll();
-    BorrowingsEntity? GetById(int id);
-    BorrowingsEntity Update(BorrowingsEntity borrowing);
+    IList<BorrowingEntity> GetAll();
+    BorrowingEntity? GetById(int id);
+    BorrowingEntity Update(BorrowingEntity borrowing);
 }

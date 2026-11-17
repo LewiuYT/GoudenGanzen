@@ -17,6 +17,6 @@ namespace BuurtLab.Web.Data.Entities
         [StringLength(250)]
         public string Description { get; set; }
 
-        public ICollection<BorrowingsEntity> Borrowings { get; set; }
+        public ICollection<BorrowingEntity> Borrowings { get; set; }
     }
 }

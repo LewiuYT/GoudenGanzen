@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BuurtLab.Web.Data.Entities;
 
-public class BorrowingsEntity {
+public class BorrowingEntity {
     public int Id { get; set; }
     public int BorrowerId { get; set; }
     public int LoanDurationDays { get; set; }
