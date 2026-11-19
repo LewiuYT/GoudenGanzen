@@ -39,14 +39,14 @@
                 <MudTd>
                     <MudSelect T="int" @bind-Value="_inlineBorrowingModel.BorrowerId" Placeholder="Borrower">
                         @foreach (var b in _borrowerSelectList) {
-                            <MudSelectItem T="int" Value="@b.Id">@b.Name</MudSelectItem>
+                            <MudSelectItem T="int" Value="@b.Id">@b.DisplayText</MudSelectItem>
                         }
                     </MudSelect>
                 </MudTd>
                 <MudTd>
                     <MudSelect T="int" @bind-Value="_inlineBorrowingModel.MaterialId" Placeholder="Material">
                         @foreach (var m in _materialSelectList) {
-                            <MudSelectItem T="int" Value="@m.Id">@m.Name</MudSelectItem>
+                            <MudSelectItem T="int" Value="@m.Id">@m.DisplayText</MudSelectItem>
                         }
                     </MudSelect>
                 </MudTd>
@@ -63,14 +63,14 @@
                 <MudTd>
                     <MudSelect T="int" @bind-Value="editModel.BorrowerId" Placeholder="Borrower">
                         @foreach (var b in _borrowerSelectList) {
-                            <MudSelectItem T="int" Value="@b.Id">@b.Name</MudSelectItem>
+                            <MudSelectItem T="int" Value="@b.Id">@b.DisplayText</MudSelectItem>
                         }
                     </MudSelect>
                 </MudTd>
                 <MudTd>
                     <MudSelect T="int" @bind-Value="editModel.MaterialId" Placeholder="Material">
                         @foreach (var m in _materialSelectList) {
-                            <MudSelectItem T="int" Value="@m.Id">@m.Name</MudSelectItem>
+                            <MudSelectItem T="int" Value="@m.Id">@m.DisplayText</MudSelectItem>
                         }
                     </MudSelect>
                 </MudTd>
@@ -88,10 +88,10 @@
             }
             else {
                 <MudTd DataLabel="Borrower">
-                    <span class="product-name">@(_borrowerSelectList.FirstOrDefault(b => b.Id == context.BorrowerId)?.Name)</span>
+                    <span class="product-name">@(_borrowerSelectList.FirstOrDefault(b => b.Id == context.BorrowerId)?.DisplayText)</span>
                 </MudTd>
                 <MudTd DataLabel="Material">
-                    <span class="product-category">@(_materialSelectList.FirstOrDefault(m => m.Id == context.MaterialId)?.Name)</span>
+                    <span class="product-category">@(_materialSelectList.FirstOrDefault(m => m.Id == context.MaterialId)?.DisplayText)</span>
                 </MudTd>
                 <MudTd DataLabel="Borrowed At">
                     <span class="product-category">@context.BorrowedAt.ToString("d")</span>
