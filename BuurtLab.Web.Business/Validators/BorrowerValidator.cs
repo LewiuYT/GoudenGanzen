@@ -8,7 +8,7 @@ using BuurtLab.Web.Data.Entities;
 
 namespace BuurtLab.Web.Data.Validators;
 
-public class BorrowerValidator : AbstractValidator<BorrowerEntity>
+public class BorrowerValidator : AbstractValidator<>
 {
     public BorrowerValidator()
     {
