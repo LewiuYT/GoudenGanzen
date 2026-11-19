@@ -29,7 +29,7 @@ public class BorrowingRepository : IBorrowingRepository
             .FirstOrDefault(b => b.Id == id);
     }
 
-    public BorrowingEntity Create(BorrowingEntity borrowing)
+    public BorrowingEntity Add(BorrowingEntity borrowing)
     {
         _ctx.BorrowingEntities.Add(borrowing);
         _ctx.SaveChanges();

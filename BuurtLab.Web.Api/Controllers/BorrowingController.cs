@@ -1,3 +1,4 @@
+using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,23 +7,20 @@ namespace BuurtLab.Web.Api.Controllers;
 [ApiController]
 [Route("API/V1/[controller]")]
 public class BorrowingController : ControllerBase {
-    private static List<BorrowingModel> _borrowings = new List<BorrowingModel>();
+    private readonly IBorrowingService _service;
 
-    public BorrowingController()
-    {
-        if (_borrowings.Count > 0)
-            return;
+    public BorrowingController(IBorrowingService service) {
+        _service = service ?? throw new ArgumentNullException(nameof(service));
     }
-  
 
     [HttpGet]
     public ActionResult<IEnumerable<BorrowingModel>> GetAll() {
-        return Ok(_borrowings);
+        return Ok(_service.GetAll());
     }
 
     [HttpGet("{id}")]
     public ActionResult<BorrowingModel> GetById(int id) {
-        var borrowing = _borrowings.FirstOrDefault(b => b.Id == id);
+        var borrowing = _service.GetById(id);
         if (borrowing == null) {
             return NotFound();
         }
@@ -33,7 +31,7 @@ public class BorrowingController : ControllerBase {
     public IActionResult CreateBorrowing([FromBody] BorrowingCreateModel borrowing) {
 
         var borrowingModel = new BorrowingModel {
-            Id = _borrowings.Count > 0 ? _borrowings.Max(m => m.Id) + 1 : 1,
+            Id = _service.GetAll().Count() > 0 ? _service.GetAll().Max(m => m.Id) + 1 : 1,
             BorrowerId = borrowing.BorrowerId,
             MaterialId = borrowing.MaterialId,
             BorrowedAt = borrowing.BorrowedAt,
@@ -53,13 +51,13 @@ public class BorrowingController : ControllerBase {
         if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt) {
             return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
         }
-        _borrowings.Add(borrowingModel);
+        _service.Add(borrowingModel);
         return Created($"/api/v1/borrowings/{borrowingModel.Id}", borrowingModel);
     }
 
     [HttpPut()]
     public IActionResult UpdateBorrowing([FromBody] BorrowingModel borrowing) {
-        var existingBorrowing = _borrowings.FirstOrDefault(b => b.Id == borrowing.Id);
+        var existingBorrowing = _service.GetById(borrowing.Id);
         if (existingBorrowing == null) {
             return NotFound();
         }
@@ -85,12 +83,12 @@ public class BorrowingController : ControllerBase {
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id) {
-        var borrowing = _borrowings.FirstOrDefault(b => b.Id == id);
+        var borrowing = _service.GetById(id);
         if (borrowing == null) {
             return NotFound();
         }
 
-        _borrowings.Remove(borrowing);
+        _service.Delete(id);
         return NoContent();
     }
 

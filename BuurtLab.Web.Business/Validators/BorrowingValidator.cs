@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using FluentValidation;
+﻿using FluentValidation;
 using BuurtLab.Web.Data.Entities;
 
 namespace BuurtLab.Web.Data.Validators;
@@ -24,6 +18,7 @@ public class BorrowingValidator : AbstractValidator<BorrowingEntity>
             .WithMessage("The loan duration cannot exceed 365 days.");
 
         RuleFor(x => x.BorrowedAt)
+            .LessThanOrEqualTo(DateTime.Now)
             .NotEmpty()
             .WithMessage("The borrowing date is required.");
 

@@ -1,23 +1,16 @@
-using BuurtLab.Web.Business.Services;
 using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
-using AutoMapper;
-using BuurtLab.Web.Data.Interfaces;
+using BuurtLab.Web.Business.Interfaces;
 
 namespace BuurtLab.Web.Api.Controllers;
 
 [ApiController]
 [Route("API/V1/[controller]")]
 public class MaterialController : ControllerBase {
-    private readonly IMaterialRepository _repository;
-    private readonly IMapper _mapper;
-    private readonly MaterialService _service;
+    private readonly IMaterialService _service;
 
-
-    public MaterialController(IMaterialRepository repository, IMapper mapper) {
-        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
-        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-        _service = new MaterialService(_repository, _mapper);
+    public MaterialController(IMaterialService service) {
+        _service = service ?? throw new ArgumentNullException(nameof(service));
     }
 
     [HttpGet(Name = "GetAllMaterials")]

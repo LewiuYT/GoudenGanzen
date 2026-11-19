@@ -8,7 +8,7 @@ public class BorrowingMapperProfile : Profile
 {
     public BorrowingMapperProfile()
     {
-        CreateMap<BorrowingsEntity, BorrowingModel>()
+        CreateMap<BorrowingEntity, BorrowingModel>()
             .ForMember(dest => dest.Id, x => x.MapFrom(src => src.Id))
             .ForMember(dest => dest.BorrowerId, x => x.MapFrom(src => src.BorrowerId))
             .ForMember(dest => dest.LoanDurationDays, x => x.MapFrom(src => src.LoanDurationDays))
@@ -16,7 +16,7 @@ public class BorrowingMapperProfile : Profile
             .ForMember(dest => dest.BorrowedAt, x => x.MapFrom(src => src.BorrowedAt))
             .ForMember(dest => dest.ReturnedAt, x => x.MapFrom(src => src.ReturnedAt));
 
-        CreateMap<BorrowingModel, BorrowingsEntity>()
+        CreateMap<BorrowingModel, BorrowingEntity>()
             .ForMember(dest => dest.Id, x => x.MapFrom(src => src.Id))
             .ForMember(dest => dest.BorrowerId, x => x.MapFrom(src => src.BorrowerId))
             .ForMember(dest => dest.LoanDurationDays, x => x.MapFrom(src => src.LoanDurationDays))
