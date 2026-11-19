@@ -14,12 +14,22 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Data", "BuurtLab.Web.Data\BuurtLab.Web.Data.csproj", "{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pipeline-as-code", "pipeline-as-code", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		pipeline-as-code\git-contribution-report.yaml = pipeline-as-code\git-contribution-report.yaml
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{5136916D-90CD-4BF8-829F-01819B5C9002}"
+	ProjectSection(SolutionItems) = preProject
+		pipeline-as-code\scripts\Export-ContributionData.ps1 = pipeline-as-code\scripts\Export-ContributionData.ps1
+		pipeline-as-code\scripts\New-ContributionReport.ps1 = pipeline-as-code\scripts\New-ContributionReport.ps1
+		pipeline-as-code\scripts\Publish-ContributionReport.ps1 = pipeline-as-code\scripts\Publish-ContributionReport.ps1
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CE0AD5F4-CF8B-4DA4-B8AC-3527769DB325}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Data.Tests", "Tests\BuurtLab.Web.Data.Tests\BuurtLab.Web.Data.Tests.csproj", "{15650A2D-9C8D-A53E-C597-328380372BAE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Business.Tests", "Tests\BuurtLab.Web.Business.Tests\BuurtLab.Web.Business.Tests.csproj", "{45056BB0-024C-43F8-9E76-E788B67D8553}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -51,6 +61,10 @@ Global
 		{15650A2D-9C8D-A53E-C597-328380372BAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{15650A2D-9C8D-A53E-C597-328380372BAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{15650A2D-9C8D-A53E-C597-328380372BAE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45056BB0-024C-43F8-9E76-E788B67D8553}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45056BB0-024C-43F8-9E76-E788B67D8553}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45056BB0-024C-43F8-9E76-E788B67D8553}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45056BB0-024C-43F8-9E76-E788B67D8553}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -58,6 +72,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{5136916D-90CD-4BF8-829F-01819B5C9002} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{15650A2D-9C8D-A53E-C597-328380372BAE} = {CE0AD5F4-CF8B-4DA4-B8AC-3527769DB325}
+		{45056BB0-024C-43F8-9E76-E788B67D8553} = {CE0AD5F4-CF8B-4DA4-B8AC-3527769DB325}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3B686A8C-962F-4ACE-8D6A-FFF53DB80C65}
