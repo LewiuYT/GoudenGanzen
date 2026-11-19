@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using FluentValidation;
+﻿using FluentValidation;
 using BuurtLab.Web.Data.Entities;
 
-namespace BuurtLab.Web.Data.Validators;
+namespace BuurtLab.Web.Business.Validators;
 
 public class BorrowingValidator : AbstractValidator<BorrowingEntity>
 {

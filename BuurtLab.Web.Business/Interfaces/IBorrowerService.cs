@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BuurtLab.Web.Business.Interfaces;
 
-internal interface IBorrowerService
+public interface IBorrowerService
 {
     IReadOnlyList<BorrowerModel> GetAll();
     BorrowerModel? GetById(int id);

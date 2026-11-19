@@ -10,20 +10,20 @@ using FluentValidation;
 public class Program {
     public static void Main(string[] args) {
 
-
-
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers();
         builder.Services.AddSwaggerGen();
-        builder.Services.AddScoped<IBorrowingService, BorrowingService>();
-        builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
-        builder.Services.AddValidatorsFromAssemblyContaining<BorrowingValidator>();
-
-        var seeder = new MaterialSeeder();
-
         builder.Services.AddBusinessServices();
         builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
-        builder.Services.AddScoped<IMaterialService, MaterialService>();
+        builder.Services.AddScoped<IBorrowerRepository, BorrowerRepository>();
+        builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
+
+        builder.Services.AddValidatorsFromAssemblyContaining<BorrowerValidator>();
+        builder.Services.AddValidatorsFromAssemblyContaining<BorrowingValidator>();
+
+        // var seeder = new MaterialSeeder();
+
+
 
         var seeder = new MaterialSeeder(builder.Services.BuildServiceProvider().GetRequiredService<BuurtLabContext>());
         seeder.Seed();
