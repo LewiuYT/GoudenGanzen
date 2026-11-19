@@ -36,8 +36,8 @@ public class BorrowingValidator : AbstractValidator<BorrowingModel>
                 returnedAt == null || returnedAt >= borrowing.BorrowedAt)
             .WithMessage("The return date cannot be before the borrowing date.");
 
-        RuleFor(x => x.Materials)
-            .NotEmpty()
-            .WithMessage("A borrowing must contain at least one material.");
+        RuleFor(x => x.MaterialId)
+            .GreaterThan(0)
+            .WithMessage("A material is required.");
     }
 }

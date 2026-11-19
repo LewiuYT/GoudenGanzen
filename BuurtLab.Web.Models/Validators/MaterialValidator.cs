@@ -24,5 +24,10 @@ public class MaterialValidator : AbstractValidator<MaterialModel>
             .WithMessage("The description is required.")
             .MaximumLength(250)
             .WithMessage("The description cannot exceed 250 characters.");
+
+        RuleFor(x => x.Id)
+            .GreaterThan(0)
+            .WithMessage("The material ID must be greater than 0.");
+
     }
 }

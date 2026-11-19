@@ -12,6 +12,10 @@ public class BorrowerValidator : AbstractValidator<BorrowerModel>
 {
     public BorrowerValidator()
     {
+        RuleFor(x => x.Id)
+            .GreaterThan(0)
+            .WithMessage("The borrower ID must be greater than 0.");
+
         RuleFor(x => x.LastName)
             .NotEmpty()
             .WithMessage("The last name is required.")
