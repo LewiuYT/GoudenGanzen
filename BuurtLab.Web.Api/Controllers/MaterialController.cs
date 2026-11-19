@@ -28,7 +28,7 @@ public class MaterialController : ControllerBase {
     [HttpGet("SelectList" , Name ="MaterialSelectList")]
     public IActionResult GetMaterialSelectList()
     {
-        var result = _service.GetMaterialSelectList().Select(x => new SelectListItem { Id = x.Id , Name = x.Name });
+        var result = _service.GetMaterialSelectList().Select(x => new SelectListItem { Id = x.Id , DisplayText = x.Name });
         return Ok(result);
     }
 

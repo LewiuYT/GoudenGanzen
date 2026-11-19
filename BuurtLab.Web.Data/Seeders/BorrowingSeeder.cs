@@ -10,26 +10,26 @@ public class BorrowingSeeder
     }
     public void Seed()
     {
-        if (_ctx.Borrowing.Any())
+        if (_ctx.BorrowingEntities.Any())
         {
             return;
         }
-        var borrowing1 = new BorrowingsEntity()
+        var borrowing1 = new BorrowingEntity()
         {
             BorrowerId = 1,
             LoanDurationDays = 7,
             DueDate = DateTime.Now.AddDays(7),
             BorrowedAt = DateTime.Now
         };
-        var borrowing2 = new BorrowingsEntity()
+        var borrowing2 = new BorrowingEntity()
         {
             BorrowerId = 2,
             LoanDurationDays = 14,
             DueDate = DateTime.Now.AddDays(14),
             BorrowedAt = DateTime.Now
         };
-        _ctx.Borrowing.Add(borrowing1);
-        _ctx.Borrowing.Add(borrowing2);
+        _ctx.BorrowingEntities.Add(borrowing1);
+        _ctx.BorrowingEntities.Add(borrowing2);
         _ctx.SaveChanges();
     }
 }
