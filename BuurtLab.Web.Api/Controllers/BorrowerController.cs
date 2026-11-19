@@ -31,7 +31,7 @@ public class BorrowerController : ControllerBase
     [HttpGet("SelectList", Name = "BorrowerSelectList")]
     public IActionResult GetBorrowerSelectList()
     {
-        var result = _service.GetBorrowerSelectList().Select(x => new SelectListItem { Id = x.Id, Name = $"{x.FirstName} {x.LastName}", Address = $"{x.Street} {x.PostalCode} {x.City}"  });
+        var result = _service.GetBorrowerSelectList().Select(x => new SelectListItem { Id = x.Id, DisplayText = $"{x.FirstName} {x.LastName} { x.Street } { x.PostalCode } { x.City }", });
         return Ok(result);
     }
 
