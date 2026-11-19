@@ -16,8 +16,7 @@ public sealed class BorrowerMapperProfile : Profile
             .ForMember(dest => dest.Street, x => x.MapFrom(src => src.Street))
             .ForMember(dest => dest.City, x => x.MapFrom(src => src.City))
             .ForMember(dest => dest.PostalCode, x => x.MapFrom(src => src.PostalCode));
-        
-        
+            
        CreateMap<BorrowerModel, BorrowerEntity>()
             .ForMember(dest => dest.Id, x => x.MapFrom(src => src.Id))
             .ForMember(dest => dest.FirstName, x => x.MapFrom(src => src.FirstName))
@@ -26,6 +25,8 @@ public sealed class BorrowerMapperProfile : Profile
             .ForMember(dest => dest.Email, x => x.MapFrom(src => src.Email))
             .ForMember(dest => dest.Street, x => x.MapFrom(src => src.Street))
             .ForMember(dest => dest.City, x => x.MapFrom(src => src.City))
-            .ForMember(dest => dest.PostalCode, x => x.MapFrom(src => src.PostalCode));
+            .ForMember(dest => dest.PostalCode, x => x.MapFrom(src => src.PostalCode))
+            
+            .ForMember(dest => dest.Borrowings, x => x.Ignore());
     }
 }
