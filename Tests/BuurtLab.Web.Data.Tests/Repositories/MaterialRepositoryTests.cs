@@ -17,6 +17,14 @@ namespace BuurtLab.Web.Data.Tests.Repositories
             _ctx = new BuurtLabDbContext(options);
 
             _repository = new MaterialRepository(options);
+
+            _ctx.MaterialEntities.Add(new Entities.MaterialEntity
+            {
+                Id = 1,
+                Description = "Some Description",
+                Name = "Dummy Name"
+            });
+            _ctx.SaveChanges();
         }
 
         [Fact]
