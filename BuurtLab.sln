@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37614.0 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.11.12402.416 oobstable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuurtLab.Web.Api", "BuurtLab.Web.Api\BuurtLab.Web.Api.csproj", "{76246243-1BA1-47A4-813D-C3E6CDDAFCC2}"
 EndProject
@@ -24,6 +24,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{5136
 		pipeline-as-code\scripts\New-ContributionReport.ps1 = pipeline-as-code\scripts\New-ContributionReport.ps1
 		pipeline-as-code\scripts\Publish-ContributionReport.ps1 = pipeline-as-code\scripts\Publish-ContributionReport.ps1
 	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{5E08FDAF-8315-4606-B793-809EC591AEE7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buurtlab.Web.Data.Tests", "Tests\Buurtlab.Web.Data.Tests\Buurtlab.Web.Data.Tests.csproj", "{0CF9B7A2-EB32-452B-8B47-400C4DC30E34}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -51,12 +55,17 @@ Global
 		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C29EA93F-E5FC-40E9-999F-3BEAD0FC5034}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0CF9B7A2-EB32-452B-8B47-400C4DC30E34}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0CF9B7A2-EB32-452B-8B47-400C4DC30E34}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0CF9B7A2-EB32-452B-8B47-400C4DC30E34}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0CF9B7A2-EB32-452B-8B47-400C4DC30E34}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{5136916D-90CD-4BF8-829F-01819B5C9002} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0CF9B7A2-EB32-452B-8B47-400C4DC30E34} = {5E08FDAF-8315-4606-B793-809EC591AEE7}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3B686A8C-962F-4ACE-8D6A-FFF53DB80C65}
