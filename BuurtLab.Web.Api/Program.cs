@@ -4,6 +4,7 @@ using BuurtLab.Web.Data;
 using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.Data.Seeders;
+using Microsoft.EntityFrameworkCore;
 public class Program {
     public static void Main(string[] args) {
 
@@ -15,8 +16,8 @@ public class Program {
         builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
         builder.Services.AddScoped<IMaterialService, MaterialService>();
 
-        var seeder = new MaterialSeeder(builder.Services.BuildServiceProvider().GetRequiredService<BuurtLabContext>());
-        seeder.Seed();
+        //var seeder = new MaterialSeeder(builder.Services.BuildServiceProvider().GetRequiredService<DbContextOptions<BuurtLabDbContext>>());
+        //seeder.Seed();
 
         var app = builder.Build();
 

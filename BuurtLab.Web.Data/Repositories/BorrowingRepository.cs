@@ -5,14 +5,14 @@ namespace BuurtLab.Web.Data.Repositories;
 
 public class BorrowingRepository : IBorrowingRepository
 {
-    private readonly BuurtLabContext _ctx;
+    private readonly BuurtLabDbContext _ctx;
 
-    public BorrowingRepository()
+    public BorrowingRepository(DbContextOptions<BuurtLabDbContext> options)
     {
-        _ctx = new BuurtLabContext();
+        _ctx = new BuurtLabDbContext(options);
     }
 
-    public IList<BorrowingsEntity> GetAll()
+    public IList<BorrowingEntity> GetAll()
     {
         return _ctx.BorrowingEntities
             .Include(b => b.Borrower)
@@ -20,7 +20,7 @@ public class BorrowingRepository : IBorrowingRepository
             .ToList();
     }
 
-    public BorrowingsEntity? GetById(int id)
+    public BorrowingEntity? GetById(int id)
     {
         return _ctx.BorrowingEntities
             .Include(b => b.Borrower)
@@ -28,7 +28,7 @@ public class BorrowingRepository : IBorrowingRepository
             .FirstOrDefault(b => b.Id == id);
     }
 
-    public BorrowingsEntity Create(BorrowingsEntity borrowing)
+    public BorrowingEntity Create(BorrowingEntity borrowing)
     {
         _ctx.BorrowingEntities.Add(borrowing);
         _ctx.SaveChanges();
@@ -36,7 +36,7 @@ public class BorrowingRepository : IBorrowingRepository
         return borrowing;
     }
 
-    public BorrowingsEntity Update(BorrowingsEntity borrowing)
+    public BorrowingEntity Update(BorrowingEntity borrowing)
     {
         _ctx.BorrowingEntities.Update(borrowing);
         _ctx.SaveChanges();

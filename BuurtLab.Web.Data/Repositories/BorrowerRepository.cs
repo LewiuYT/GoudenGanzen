@@ -1,19 +1,15 @@
 ﻿using BuurtLab.Web.Data.Entities;
 using BuurtLab.Web.Data.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
 public class BorrowerRepository : IBorrowerRepository
 {   
-    private readonly BuurtLabContext _ctx;
-    public BorrowerRepository(BuurtLabContext ctx)
+    private readonly BuurtLabDbContext _ctx;
+    public BorrowerRepository(DbContextOptions<BuurtLabDbContext> options)
     {
-        _ctx = ctx;
+        _ctx = new BuurtLabDbContext(options);
     }
 
     public IReadOnlyList<BorrowerEntity> GetAll()

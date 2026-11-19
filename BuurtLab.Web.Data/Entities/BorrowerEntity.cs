@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BuurtLab.Web.Data.Entities;
+﻿namespace BuurtLab.Web.Data.Entities;
 
 public class BorrowerEntity {
     public int Id { get; set; }
@@ -17,5 +11,5 @@ public class BorrowerEntity {
     public string City { get; set; }
     public string PostalCode { get; set; }
 
-    public ICollection<BorrowingsEntity> Borrowings { get; set; }
+    public ICollection<BorrowingEntity> Borrowings { get; set; }
 }
