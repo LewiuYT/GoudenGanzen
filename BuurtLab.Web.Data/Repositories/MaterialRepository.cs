@@ -1,12 +1,13 @@
 ﻿using BuurtLab.Web.Data.Entities;
 using BuurtLab.Web.Data.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
 public class MaterialRepository : IMaterialRepository {
     private readonly BuurtLabDbContext _ctx;
-    public MaterialRepository(BuurtLabDbContext ctx) {
-        _ctx = ctx;  
+    public MaterialRepository(DbContextOptions<BuurtLabDbContext> options) {
+        _ctx = new BuurtLabDbContext(options);
     }
 
     public IReadOnlyList<MaterialEntity> GetAll() {
