@@ -1,4 +1,5 @@
 using BuurtLab.Web.Business;
+using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Business.Services;
 using BuurtLab.Web.Data;
 using BuurtLab.Web.Data.Interfaces;
@@ -8,9 +9,16 @@ using Microsoft.EntityFrameworkCore;
 public class Program {
     public static void Main(string[] args) {
 
+
+
         var builder = WebApplication.CreateBuilder(args);
         builder.Services.AddControllers();
         builder.Services.AddSwaggerGen();
+        builder.Services.AddScoped<IBorrowingService, BorrowingService>();
+        builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
+        builder.Services.AddValidatorsFromAssemblyContaining<BorrowingValidator>();
+
+        var seeder = new MaterialSeeder();
 
         builder.Services.AddBusinessServices();
         builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
@@ -30,7 +38,6 @@ public class Program {
 
         app.Run();
 
-        builder.Services.AddScoped<IBorrowingService, BorrowingService>();
-        builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
+        
     }
 }

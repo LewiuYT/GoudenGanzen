@@ -1,8 +1,6 @@
-using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
-using AutoMapper;
-using BuurtLab.Web.Data.Interfaces;
 
 namespace BuurtLab.Web.Api.Controllers;
 
@@ -10,16 +8,10 @@ namespace BuurtLab.Web.Api.Controllers;
 [Route("API/V1/[controller]")]
 public class BorrowerController : ControllerBase
 {
-    private readonly IBorrowerRepository _repository;
-    private readonly IMapper _mapper;
-    private readonly BorrowerService _service;
+    private readonly IBorrowerService _service;
 
-
-    public BorrowerController(IBorrowerRepository repository, IMapper mapper)
-    {
-        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
-        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-        _service = new BorrowerService(_repository, _mapper);
+    public BorrowerController(IBorrowerService service) {
+        _service = service ?? throw new ArgumentNullException(nameof(service));
     }
 
     [HttpGet(Name = "GetAllBorrowers")]
@@ -31,7 +23,7 @@ public class BorrowerController : ControllerBase
     [HttpGet("SelectList", Name = "BorrowerSelectList")]
     public IActionResult GetBorrowerSelectList()
     {
-        var result = _service.GetBorrowerSelectList().Select(x => new SelectListItem { Id = x.Id, DisplayText = $"{x.FirstName} {x.LastName} { x.Street } { x.PostalCode } { x.City }", });
+        var result = _service.GetAll().Select(x => new SelectListItem { Id = x.Id, DisplayText = $"{x.FirstName} {x.LastName} { x.Street } { x.PostalCode } { x.City }", });
         return Ok(result);
     }
 

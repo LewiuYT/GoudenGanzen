@@ -1,6 +1,6 @@
 ﻿using BuurtLab.Web.Models.Models;
 
-namespace BuurtLab.Web.Business.Services;
+namespace BuurtLab.Web.Business.Interfaces;
 
 public interface IMaterialService {
     IReadOnlyList<MaterialModel> GetAll();

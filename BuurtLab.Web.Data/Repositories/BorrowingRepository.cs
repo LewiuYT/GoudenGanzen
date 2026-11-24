@@ -1,4 +1,5 @@
 ﻿using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Data.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
@@ -28,7 +29,7 @@ public class BorrowingRepository : IBorrowingRepository
             .FirstOrDefault(b => b.Id == id);
     }
 
-    public BorrowingEntity Create(BorrowingEntity borrowing)
+    public BorrowingEntity Add(BorrowingEntity borrowing)
     {
         _ctx.BorrowingEntities.Add(borrowing);
         _ctx.SaveChanges();
