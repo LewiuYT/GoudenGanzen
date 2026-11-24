@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BuurtLab.Web.Data.Migrations
 {
-    [DbContext(typeof(BuurtLabContext))]
+    [DbContext(typeof(BuurtLabDbContext))]
     [Migration("20261019123648_InitialBuurtLabDB")]
     partial class InitialBuurtLabDB
     {

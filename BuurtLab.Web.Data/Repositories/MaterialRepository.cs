@@ -1,18 +1,13 @@
-﻿using BuurtLab.Web.Data.Migrations;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BuurtLab.Web.Data.Entities;
+﻿using BuurtLab.Web.Data.Entities;
 using BuurtLab.Web.Data.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
 public class MaterialRepository : IMaterialRepository {
-    private readonly BuurtLabContext _ctx;
-    public MaterialRepository(BuurtLabContext ctx) {
-        _ctx = ctx;  
+    private readonly BuurtLabDbContext _ctx;
+    public MaterialRepository(DbContextOptions<BuurtLabDbContext> options) {
+        _ctx = new BuurtLabDbContext(options);
     }
 
     public IReadOnlyList<MaterialEntity> GetAll() {

@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using BuurtLab.Web.Data.Entities;
 
 namespace BuurtLab.Web.Data.Validators;
 
