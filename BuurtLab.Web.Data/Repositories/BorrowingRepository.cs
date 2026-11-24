@@ -24,8 +24,6 @@ public class BorrowingRepository : IBorrowingRepository
     public BorrowingEntity? GetById(int id)
     {
         return _ctx.BorrowingEntities
-            .Include(b => b.Borrower)
-            .Include(b => b.Materials)
             .FirstOrDefault(b => b.Id == id);
     }
 

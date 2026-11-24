@@ -65,8 +65,8 @@ namespace BuurtLab.Web.Data.Tests.Repositories
             var material = new Entities.MaterialEntity
             {
                 Id = 2,
-                Description = "Another Description",
-                Name = "Another Name"
+                Description = "Some Description",
+                Name = "Dummy Name"
             };
 
             // Act
@@ -76,28 +76,61 @@ namespace BuurtLab.Web.Data.Tests.Repositories
             // Assert
             result.Should().NotBeNull();
             result.Count.Should().Be(2);
+
         }
 
         [Fact]
-        public void MaterialRepository_GetById_ReturnsNotNull()
+        public void MaterialRepository_Update_UpdatesMaterial()
         {
             // Arrange
-            _ctx.MaterialEntities.Add(new Entities.MaterialEntity
+            var material = new Entities.MaterialEntity
             {
                 Id = 2,
-                Description = "Another Description",
-                Name = "Another Name"
-            });
-            _ctx.SaveChanges();
+                Description = "Updated Description",
+                Name = "Updated Name"
+            };
+
+            _repository.Add(material);
 
             // Act
-            var result = _repository.GetById(2);
+
+            material.Description = "Fake Description";
+            material.Name = "Fake Name";    
+
+
+            var result = _repository.Update(material);
 
             // Assert
             result.Should().NotBeNull();
+            result!.Id.Should().Be(2);
+            result.Name.Should().Be("Fake Name");
+            result.Description.Should().Be("Fake Description");
+            _repository.GetById(2).Should().NotBeNull();
         }
 
-      
+        [Fact]
+        public void MaterialRepository_Delete_DeletesMaterial()
+        {
+            // Arrange
+            var material = new Entities.MaterialEntity
+            {
+                Id = 2,
+                Description = "Updated Description",
+                Name = "Updated Name"
+            };
+
+            _ctx.MaterialEntities.Add(material);
+            _ctx.SaveChanges();
+
+            // Act
+            var result = _repository.Delete(2);
+
+            // Assert
+            result.Should().BeTrue();
+            _repository.GetById(2).Should().BeNull();
+        }
+
+              
 
     }
-}
+ }

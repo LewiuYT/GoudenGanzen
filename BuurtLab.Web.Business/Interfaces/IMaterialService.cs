@@ -1,4 +1,6 @@
-﻿namespace BuurtLab.Web.Business.Interfaces;
+﻿using BuurtLab.Web.Models.Models;
+
+namespace BuurtLab.Web.Business.Interfaces;
 
 public interface IMaterialService {
     IReadOnlyList<MaterialModel> GetAll();

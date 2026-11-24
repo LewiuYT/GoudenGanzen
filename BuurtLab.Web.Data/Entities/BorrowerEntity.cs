@@ -1,4 +1,6 @@
-﻿namespace BuurtLab.Web.Data.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace BuurtLab.Web.Data.Entities;
 
 public class BorrowerEntity {
 

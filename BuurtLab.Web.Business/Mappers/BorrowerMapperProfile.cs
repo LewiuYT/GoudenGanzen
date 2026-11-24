@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Business.Mappers;
 
