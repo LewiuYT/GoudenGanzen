@@ -1,6 +1,5 @@
 ﻿using BuurtLab.Web.Data.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace BuurtLab.Web.Data.Seeders;
 

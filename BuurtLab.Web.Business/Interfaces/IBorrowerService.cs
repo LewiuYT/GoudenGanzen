@@ -1,6 +1,4 @@
-﻿using BuurtLab.Web.Models.Models;
-
-namespace BuurtLab.Web.Business.Interfaces;
+﻿namespace BuurtLab.Web.Business.Interfaces;
 
 public interface IBorrowerService
 {

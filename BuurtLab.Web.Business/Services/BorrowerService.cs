@@ -1,7 +1,4 @@
-﻿using BuurtLab.Web.Models.Models;
-using BuurtLab.Web.Data.Interfaces;
-using AutoMapper;
-using BuurtLab.Web.Data.Entities;
+﻿using AutoMapper;
 using BuurtLab.Web.Business.Interfaces;
 
 namespace BuurtLab.Web.Business.Services

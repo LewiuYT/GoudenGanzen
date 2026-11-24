@@ -1,6 +1,4 @@
-using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
-using BuurtLab.Web.Business.Interfaces;
 
 namespace BuurtLab.Web.Api.Controllers;
 
