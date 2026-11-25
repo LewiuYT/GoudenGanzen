@@ -16,8 +16,6 @@ public class BorrowingRepository : IBorrowingRepository
     public IList<BorrowingEntity> GetAll()
     {
         return _ctx.BorrowingEntities
-            .Include(b => b.Borrower)
-            .Include(b => b.Materials)
             .ToList();
     }
 
