@@ -106,8 +106,8 @@ namespace BuurtLab.Web.Data.Tests.Repositories
             // Act
             borrowing.BorrowerId = 2;
             borrowing.BorrowedAt = DateTime.Now.Date.AddDays(1);
-            borrowing.DueDate = DateTime.Now.AddDays(8);
-            borrowing.ReturnedAt = DateTime.Now.AddDays(10);
+            borrowing.DueDate = DateTime.Now.Date.AddDays(8);
+            borrowing.ReturnedAt = DateTime.Now.Date.AddDays(10);
             borrowing.LoanDurationDays = 10;
             var result = _repository.Update(borrowing);
             // Assert
