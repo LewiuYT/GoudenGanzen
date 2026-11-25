@@ -1,3 +1,12 @@
+using BuurtLab.Web.Business;
+using BuurtLab.Web.Business.Interfaces;
+using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Data.Interfaces;
+using BuurtLab.Web.Data.Repositories;
+using BuurtLab.Web.Data.Seeders;
+using BuurtLab.Web.Data.Validators;
+using FluentValidation;
+
 public class Program {
     public static void Main(string[] args) {
 
@@ -10,7 +19,7 @@ public class Program {
         builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
         builder.Services.AddValidatorsFromAssemblyContaining<BorrowingValidator>();
 
-        var seeder = new MaterialSeeder();
+       // var seeder = new MaterialSeeder();
 
         builder.Services.AddBusinessServices();
         builder.Services.AddScoped<IMaterialRepository, MaterialRepository>();
