@@ -78,7 +78,7 @@ public class BorrowerServiceTests
     }
 
     [Fact]
-    public void Add_InvalidBorrower_ThrowsValidationException_AndDoesNotCallRepository()
+    public void Add_InvalidBorrower_ThrowsValidationException()
     {
         // Arrange
         var model = _fixture.Build<BorrowerModel>()

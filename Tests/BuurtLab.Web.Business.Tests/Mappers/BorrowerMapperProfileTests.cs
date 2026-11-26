@@ -36,7 +36,7 @@ public class BorrowerMapperProfileTests
     }
 
     [Fact]
-    public void BorrowerMapperProfile_MapsBorrowerToBorrowerDto()
+    public void BorrowerMapperProfile_MapsBorrowerToBorrowerModel()
     {
         // Arrange
         var borrower = _fixture.Build<BorrowerEntity>()

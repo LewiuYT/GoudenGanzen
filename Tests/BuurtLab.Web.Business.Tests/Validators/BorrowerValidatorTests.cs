@@ -2,6 +2,7 @@
 using AwesomeAssertions;
 using BuurtLab.Web.Business.Validators;
 using BuurtLab.Web.Models.Models;
+using FluentValidation.Results;
 using FluentValidation.TestHelper;
 using System;
 
@@ -30,7 +31,7 @@ public class BorrowingValidatorTests
             .Create();
 
         // Act
-        var result = _validator.Validate(model);
+        ValidationResult  result = _validator.Validate(model);
 
         // Assert
         result.IsValid.Should().BeTrue();
