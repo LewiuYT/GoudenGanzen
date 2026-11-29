@@ -1,12 +1,12 @@
 using BuurtLab.Web.Business;
-using BuurtLab.Web.Business.Interfaces;
-using BuurtLab.Web.Business.Services;
 using BuurtLab.Web.Data;
 using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.Data.Seeders;
 using BuurtLab.Web.Data.Validators;
 using FluentValidation;
+using Microsoft.EntityFrameworkCore;
+
 public class Program {
     public static void Main(string[] args) {
 
@@ -21,12 +21,47 @@ public class Program {
         builder.Services.AddValidatorsFromAssemblyContaining<BorrowerValidator>();
         builder.Services.AddValidatorsFromAssemblyContaining<BorrowingValidator>();
 
-        // var seeder = new MaterialSeeder();
+        // Initialize and seed database
+        var serviceProvider = builder.Services.BuildServiceProvider();
+        var context = serviceProvider.GetRequiredService<BuurtLabContext>();
 
+        try {
+            // First, ensure the database exists
+            context.Database.EnsureCreated();
 
+            // Try to apply pending migrations
+            var pendingMigrations = context.Database.GetPendingMigrations().ToList();
+            if (pendingMigrations.Any()) {
+                try {
+                    context.Database.Migrate();
+                } catch (Exception migrationEx) {
+                    Console.WriteLine($"Migration failed, using EnsureCreated: {migrationEx.Message}");
+                }
+            }
 
-        var seeder = new MaterialSeeder(builder.Services.BuildServiceProvider().GetRequiredService<BuurtLabContext>());
-        seeder.Seed();
+            // Verify tables exist by querying the Materials table
+            try {
+                context.Database.ExecuteSqlRaw("SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N''Materials''");
+            } catch {
+                // If the table doesn''t exist even after EnsureCreated, force a full recreation
+                Console.WriteLine("Materials table not found, recreating database...");
+                context.Database.EnsureDeleted();
+                context.Database.EnsureCreated();
+            }
+        } catch (Exception ex) {
+            Console.WriteLine($"Database initialization error: {ex.Message}");
+            throw;
+        }
+
+        // Seed initial data
+        var materialSeeder = new MaterialSeeder(context);
+        materialSeeder.Seed();
+
+        var borrowerSeeder = new BorrowerSeeder();
+        borrowerSeeder.Seed();
+
+        var borrowingSeeder = new BorrowingSeeder();
+        borrowingSeeder.Seed();
 
         var app = builder.Build();
 

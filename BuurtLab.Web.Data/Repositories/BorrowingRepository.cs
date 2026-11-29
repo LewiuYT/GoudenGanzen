@@ -8,9 +8,8 @@ public class BorrowingRepository : IBorrowingRepository
 {
     private readonly BuurtLabContext _ctx;
 
-    public BorrowingRepository()
-    {
-        _ctx = new BuurtLabContext();
+    public BorrowingRepository(BuurtLabContext ctx) {
+        _ctx = ctx;
     }
 
     public IList<BorrowingEntity> GetAll()

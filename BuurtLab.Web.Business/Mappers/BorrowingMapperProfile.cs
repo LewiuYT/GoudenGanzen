@@ -3,7 +3,7 @@ using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Business.Mappers;
 
-public sealed class BorrowingMapper
+public sealed class BorrowingMapperProfile
 {
     public BorrowingModel ToModel(BorrowingEntity entity)
     {

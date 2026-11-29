@@ -10,6 +10,9 @@ public static class ServiceCollectionExtensions {
 
     public static IServiceCollection AddBusinessServices(this IServiceCollection services) {
         services.AddScoped<BuurtLabContext>();
+        services.AddScoped<MaterialMapperProfile>();
+        services.AddScoped<BorrowerMapperProfile>();
+        services.AddScoped<BorrowingMapperProfile>();
         services.AddScoped<IMaterialService, MaterialService>();
         services.AddScoped<IBorrowerService, BorrowerService>();
         services.AddScoped<IBorrowingService, BorrowingService>();

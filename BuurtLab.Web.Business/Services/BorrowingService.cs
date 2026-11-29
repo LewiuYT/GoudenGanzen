@@ -1,19 +1,18 @@
 ﻿using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Business.Mappers;
-using BuurtLab.Web.Data.Repositories;
+using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Business.Services;
 
 public class BorrowingService : IBorrowingService
 {
-    private readonly BorrowingRepository _repository;
-    private readonly BorrowingMapper _mapper;
+    private readonly IBorrowingRepository _repository;
+    private readonly BorrowingMapperProfile _mapper;
 
     public BorrowingService(
-        BorrowingRepository repository,
-        BorrowingMapper mapper)
-    {
+        IBorrowingRepository repository,
+        BorrowingMapperProfile mapper) {
         _repository = repository;
         _mapper = mapper;
     }
@@ -36,7 +35,7 @@ public class BorrowingService : IBorrowingService
         return borrowings.Select(_mapper.ToModel).ToList();
     }
 
-    public BorrowingModel Create(BorrowingModel borrowing)
+    public BorrowingModel Add(BorrowingModel borrowing)
     {
         var borrowingEntity = _mapper.ToEntity(borrowing);
         var createdBorrowing = _repository.Create(borrowingEntity);

@@ -1,4 +1,3 @@
-﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -6,37 +5,18 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace BuurtLab.Web.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialBuurtLabDB : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.CreateTable(
-                name: "Borrower",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Street = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    City = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    PostalCode = table.Column<string>(type: "nvarchar(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Borrower", x => x.Id);
-                });
-
             migrationBuilder.CreateTable(
                 name: "Materials",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false)
                 },
                 constraints: table =>
@@ -45,7 +25,26 @@ namespace BuurtLab.Web.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Borrowing",
+                name: "Borrowers",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    FirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Street = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    City = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    PostalCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Borrowers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "BorrowingEntities",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -58,33 +57,33 @@ namespace BuurtLab.Web.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Borrowing", x => x.Id);
+                    table.PrimaryKey("PK_BorrowingEntities", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Borrowing_Borrower_BorrowerId",
+                        name: "FK_BorrowingEntities_Borrowers_BorrowerId",
                         column: x => x.BorrowerId,
-                        principalTable: "Borrower",
+                        principalTable: "Borrowers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "BorrowingsEntityMaterialEntity",
+                name: "MaterialEntityBorrowingEntity",
                 columns: table => new
                 {
-                    BorrowingsId = table.Column<int>(type: "int", nullable: false),
+                    MaterialsBId = table.Column<int>(type: "int", nullable: false),
                     MaterialsId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_BorrowingsEntityMaterialEntity", x => new { x.BorrowingsId, x.MaterialsId });
+                    table.PrimaryKey("PK_MaterialEntityBorrowingEntity", x => new { x.MaterialsBId, x.MaterialsId });
                     table.ForeignKey(
-                        name: "FK_BorrowingsEntityMaterialEntity_Borrowing_BorrowingsId",
-                        column: x => x.BorrowingsId,
-                        principalTable: "Borrowing",
+                        name: "FK_MaterialEntityBorrowingEntity_BorrowingEntities_MaterialsBId",
+                        column: x => x.MaterialsBId,
+                        principalTable: "BorrowingEntities",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_BorrowingsEntityMaterialEntity_Materials_MaterialsId",
+                        name: "FK_MaterialEntityBorrowingEntity_Materials_MaterialsId",
                         column: x => x.MaterialsId,
                         principalTable: "Materials",
                         principalColumn: "Id",
@@ -92,13 +91,13 @@ namespace BuurtLab.Web.Data.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Borrowing_BorrowerId",
-                table: "Borrowing",
+                name: "IX_BorrowingEntities_BorrowerId",
+                table: "BorrowingEntities",
                 column: "BorrowerId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_BorrowingsEntityMaterialEntity_MaterialsId",
-                table: "BorrowingsEntityMaterialEntity",
+                name: "IX_MaterialEntityBorrowingEntity_MaterialsId",
+                table: "MaterialEntityBorrowingEntity",
                 column: "MaterialsId");
         }
 
@@ -106,16 +105,16 @@ namespace BuurtLab.Web.Data.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "BorrowingsEntityMaterialEntity");
+                name: "MaterialEntityBorrowingEntity");
 
             migrationBuilder.DropTable(
-                name: "Borrowing");
+                name: "BorrowingEntities");
+
+            migrationBuilder.DropTable(
+                name: "Borrowers");
 
             migrationBuilder.DropTable(
                 name: "Materials");
-
-            migrationBuilder.DropTable(
-                name: "Borrower");
         }
     }
 }
