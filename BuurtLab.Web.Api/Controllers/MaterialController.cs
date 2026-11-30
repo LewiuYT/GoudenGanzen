@@ -1,8 +1,8 @@
+using AutoMapper;
 using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
-using AutoMapper;
-using BuurtLab.Web.Data.Interfaces;
 
 namespace BuurtLab.Web.Api.Controllers;
 
@@ -25,10 +25,9 @@ public class MaterialController : ControllerBase {
         return Ok(_service.GetAll());
     }
 
-    [HttpGet("SelectList" , Name ="MaterialSelectList")]
-    public IActionResult GetMaterialSelectList()
-    {
-        var result = _service.GetMaterialSelectList().Select(x => new SelectListItem { Id = x.Id , DisplayText = x.Name });
+    [HttpGet("SelectList", Name = "MaterialSelectList")]
+    public IActionResult GetMaterialSelectList() {
+        var result = _service.GetMaterialSelectList().Select(x => new SelectListItem { Id = x.Id, DisplayText = x.Name });
         return Ok(result);
     }
 

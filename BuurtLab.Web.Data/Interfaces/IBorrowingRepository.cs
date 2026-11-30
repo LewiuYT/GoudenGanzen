@@ -2,8 +2,7 @@
 
 namespace BuurtLab.Web.Data.Interfaces;
 
-public interface IBorrowingRepository
-{
+public interface IBorrowingRepository {
     BorrowingEntity Create(BorrowingEntity borrowing);
     bool Delete(int id);
     IList<BorrowingEntity> GetAll();

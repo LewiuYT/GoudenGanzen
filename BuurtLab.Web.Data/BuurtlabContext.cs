@@ -25,7 +25,7 @@ public class BuurtLabContext : DbContext {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
             entity.Property(e => e.Description).IsRequired().HasMaxLength(250);
-            
+
             // Configure many-to-many relationship with Borrowing
             entity.HasMany(e => e.Borrowings)
                 .WithMany(b => b.Materials)

@@ -2,32 +2,26 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace BuurtLab.Web.Data.Migrations
-{
+namespace BuurtLab.Web.Data.Migrations {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
-    {
+    public partial class InitialCreate : Migration {
         /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
-        {
+        protected override void Up(MigrationBuilder migrationBuilder) {
             migrationBuilder.CreateTable(
                 name: "Materials",
-                columns: table => new
-                {
+                columns: table => new {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false)
                 },
-                constraints: table =>
-                {
+                constraints: table => {
                     table.PrimaryKey("PK_Materials", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Borrowers",
-                columns: table => new
-                {
+                columns: table => new {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
@@ -38,15 +32,13 @@ namespace BuurtLab.Web.Data.Migrations
                     City = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
                     PostalCode = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false)
                 },
-                constraints: table =>
-                {
+                constraints: table => {
                     table.PrimaryKey("PK_Borrowers", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
                 name: "BorrowingEntities",
-                columns: table => new
-                {
+                columns: table => new {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     BorrowerId = table.Column<int>(type: "int", nullable: false),
@@ -55,8 +47,7 @@ namespace BuurtLab.Web.Data.Migrations
                     BorrowedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ReturnedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
-                constraints: table =>
-                {
+                constraints: table => {
                     table.PrimaryKey("PK_BorrowingEntities", x => x.Id);
                     table.ForeignKey(
                         name: "FK_BorrowingEntities_Borrowers_BorrowerId",
@@ -68,13 +59,11 @@ namespace BuurtLab.Web.Data.Migrations
 
             migrationBuilder.CreateTable(
                 name: "MaterialEntityBorrowingEntity",
-                columns: table => new
-                {
+                columns: table => new {
                     MaterialsBId = table.Column<int>(type: "int", nullable: false),
                     MaterialsId = table.Column<int>(type: "int", nullable: false)
                 },
-                constraints: table =>
-                {
+                constraints: table => {
                     table.PrimaryKey("PK_MaterialEntityBorrowingEntity", x => new { x.MaterialsBId, x.MaterialsId });
                     table.ForeignKey(
                         name: "FK_MaterialEntityBorrowingEntity_BorrowingEntities_MaterialsBId",
@@ -102,8 +91,7 @@ namespace BuurtLab.Web.Data.Migrations
         }
 
         /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
-        {
+        protected override void Down(MigrationBuilder migrationBuilder) {
             migrationBuilder.DropTable(
                 name: "MaterialEntityBorrowingEntity");
 

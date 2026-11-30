@@ -1,11 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace BuurtLab.Web.Data.Entities
-{
+namespace BuurtLab.Web.Data.Entities {
     [Table("Materials")]
-    public class MaterialEntity
-    {
+    public class MaterialEntity {
         [Key]
         public int Id { get; set; }
         [Required]

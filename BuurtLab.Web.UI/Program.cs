@@ -1,6 +1,3 @@
-using BuurtLab.Web.Business.Services;
-using BuurtLab.Web.Data.Interfaces;
-using BuurtLab.Web.Data.Repositories;
 using BuurtLab.Web.UI.Components;
 using MudBlazor.Services;
 

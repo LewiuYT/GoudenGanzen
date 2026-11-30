@@ -1,28 +1,22 @@
 ﻿using BuurtLab.Web.Data.Entities;
 namespace BuurtLab.Web.Data.Seeders;
 
-public class BorrowingSeeder
-{
+public class BorrowingSeeder {
     private readonly BuurtLabContext _ctx;
-    public BorrowingSeeder()
-    {
+    public BorrowingSeeder() {
         _ctx = new BuurtLabContext();
     }
-    public void Seed()
-    {
-        if (_ctx.BorrowingEntities.Any())
-        {
+    public void Seed() {
+        if (_ctx.BorrowingEntities.Any()) {
             return;
         }
-        var borrowing1 = new BorrowingEntity()
-        {
+        var borrowing1 = new BorrowingEntity() {
             BorrowerId = 1,
             LoanDurationDays = 7,
             DueDate = DateTime.Now.AddDays(7),
             BorrowedAt = DateTime.Now
         };
-        var borrowing2 = new BorrowingEntity()
-        {
+        var borrowing2 = new BorrowingEntity() {
             BorrowerId = 2,
             LoanDurationDays = 14,
             DueDate = DateTime.Now.AddDays(14),

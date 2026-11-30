@@ -1,56 +1,48 @@
+using AutoMapper;
 using BuurtLab.Web.Business.Services;
+using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Models.Models;
 using Microsoft.AspNetCore.Mvc;
-using AutoMapper;
-using BuurtLab.Web.Data.Interfaces;
 
 namespace BuurtLab.Web.Api.Controllers;
 
 [ApiController]
 [Route("API/V1/[controller]")]
-public class BorrowerController : ControllerBase
-{
+public class BorrowerController : ControllerBase {
     private readonly IBorrowerRepository _repository;
     private readonly IMapper _mapper;
     private readonly BorrowerService _service;
 
 
-    public BorrowerController(IBorrowerRepository repository, IMapper mapper)
-    {
+    public BorrowerController(IBorrowerRepository repository, IMapper mapper) {
         _repository = repository ?? throw new ArgumentNullException(nameof(repository));
         _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
         _service = new BorrowerService(_repository, _mapper);
     }
 
     [HttpGet(Name = "GetAllBorrowers")]
-    public IActionResult GetAll()
-    {
+    public IActionResult GetAll() {
         return Ok(_service.GetAll());
     }
 
     [HttpGet("SelectList", Name = "BorrowerSelectList")]
-    public IActionResult GetBorrowerSelectList()
-    {
-        var result = _service.GetBorrowerSelectList().Select(x => new SelectListItem { Id = x.Id, DisplayText = $"{x.FirstName} {x.LastName} { x.Street } { x.PostalCode } { x.City }", });
+    public IActionResult GetBorrowerSelectList() {
+        var result = _service.GetBorrowerSelectList().Select(x => new SelectListItem { Id = x.Id, DisplayText = $"{x.FirstName} {x.LastName} {x.Street} {x.PostalCode} {x.City}", });
         return Ok(result);
     }
 
     [HttpGet("{id}", Name = "GetBorrowerById")]
-    public IActionResult GetById(int id)
-    {
+    public IActionResult GetById(int id) {
         var responseModel = _service.GetById(id);
-        if (responseModel == null)
-        {
+        if (responseModel == null) {
             return NotFound();
         }
         return Ok(responseModel);
     }
 
     [HttpPost(Name = "CreateBorrower")]
-    public IActionResult CreateBorrower([FromBody] BorrowerCreateModel borrower)
-    {
-        var borrowerModel = new BorrowerModel
-        {
+    public IActionResult CreateBorrower([FromBody] BorrowerCreateModel borrower) {
+        var borrowerModel = new BorrowerModel {
             Id = _service.GetAll().Count > 0 ? _service.GetAll().Max(b => b.Id) + 1 : 1,
             FirstName = borrower.FirstName,
             LastName = borrower.LastName,
@@ -65,11 +57,9 @@ public class BorrowerController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public IActionResult UpdateBorrower(int id, [FromBody] BorrowerModel borrower)
-    {
+    public IActionResult UpdateBorrower(int id, [FromBody] BorrowerModel borrower) {
         var existingBorrower = _service.GetById(id);
-        if (existingBorrower == null)
-        {
+        if (existingBorrower == null) {
             return NotFound();
         }
 
@@ -84,8 +74,7 @@ public class BorrowerController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public IActionResult Delete(int id)
-    {
+    public IActionResult Delete(int id) {
         return Ok(_service.Delete(id));
     }
 }

@@ -1,6 +1,6 @@
-﻿using BuurtLab.Web.Data.Repositories;
+﻿using BuurtLab.Web.Data.Interfaces;
+using BuurtLab.Web.Data.Repositories;
 using Microsoft.Extensions.DependencyInjection;
-using BuurtLab.Web.Data.Interfaces;
 
 namespace BuurtLab.Web.Data;
 

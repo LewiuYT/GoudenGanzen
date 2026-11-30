@@ -1,12 +1,10 @@
-﻿using FluentValidation;
-using BuurtLab.Web.Data.Entities;
+﻿using BuurtLab.Web.Data.Entities;
+using FluentValidation;
 
 namespace BuurtLab.Web.Business.Validators;
 
-public class BorrowingValidator : AbstractValidator<BorrowingEntity>
-{
-    public BorrowingValidator()
-    {
+public class BorrowingValidator : AbstractValidator<BorrowingEntity> {
+    public BorrowingValidator() {
         RuleFor(x => x.BorrowerId)
             .GreaterThan(0)
             .WithMessage("A borrower is required.");

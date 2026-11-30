@@ -1,12 +1,10 @@
-﻿using FluentValidation;
-using BuurtLab.Web.Data.Entities;
+﻿using BuurtLab.Web.Data.Entities;
+using FluentValidation;
 
 namespace BuurtLab.Web.Businnes.Validators;
 
-public class MaterialValidator : AbstractValidator<MaterialEntity>
-{
-    public MaterialValidator()
-    {
+public class MaterialValidator : AbstractValidator<MaterialEntity> {
+    public MaterialValidator() {
         RuleFor(x => x.Name)
             .NotEmpty()
             .WithMessage("The name is required.")

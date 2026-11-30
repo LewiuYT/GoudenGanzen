@@ -4,53 +4,46 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
-public class BorrowingRepository : IBorrowingRepository
-{
+public class BorrowingRepository : IBorrowingRepository {
     private readonly BuurtLabContext _ctx;
 
     public BorrowingRepository(BuurtLabContext ctx) {
         _ctx = ctx;
     }
 
-    public IList<BorrowingEntity> GetAll()
-    {
+    public IList<BorrowingEntity> GetAll() {
         return _ctx.BorrowingEntities
             .Include(b => b.Borrower)
             .Include(b => b.Materials)
             .ToList();
     }
 
-    public BorrowingEntity? GetById(int id)
-    {
+    public BorrowingEntity? GetById(int id) {
         return _ctx.BorrowingEntities
             .Include(b => b.Borrower)
             .Include(b => b.Materials)
             .FirstOrDefault(b => b.Id == id);
     }
 
-    public BorrowingEntity Create(BorrowingEntity borrowing)
-    {
+    public BorrowingEntity Create(BorrowingEntity borrowing) {
         _ctx.BorrowingEntities.Add(borrowing);
         _ctx.SaveChanges();
 
         return borrowing;
     }
 
-    public BorrowingEntity Update(BorrowingEntity borrowing)
-    {
+    public BorrowingEntity Update(BorrowingEntity borrowing) {
         _ctx.BorrowingEntities.Update(borrowing);
         _ctx.SaveChanges();
 
         return borrowing;
     }
 
-    public bool Delete(int id)
-    {
+    public bool Delete(int id) {
         var borrowing = _ctx.BorrowingEntities
             .FirstOrDefault(b => b.Id == id);
 
-        if (borrowing == null)
-        {
+        if (borrowing == null) {
             return false;
         }
 

@@ -1,12 +1,10 @@
-﻿using FluentValidation;
-using BuurtLab.Web.Data.Entities;
+﻿using BuurtLab.Web.Data.Entities;
+using FluentValidation;
 
 namespace BuurtLab.Web.Business.Validators;
 
-public class BorrowerValidator : AbstractValidator<BorrowerEntity>
-{
-    public BorrowerValidator()
-    {
+public class BorrowerValidator : AbstractValidator<BorrowerEntity> {
+    public BorrowerValidator() {
         RuleFor(x => x.LastName)
             .NotEmpty()
             .WithMessage("The last name is required.")

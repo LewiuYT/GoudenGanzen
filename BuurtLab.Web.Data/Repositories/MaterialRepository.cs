@@ -6,7 +6,7 @@ namespace BuurtLab.Web.Data.Repositories;
 public class MaterialRepository : IMaterialRepository {
     private readonly BuurtLabContext _ctx;
     public MaterialRepository(BuurtLabContext ctx) {
-        _ctx = ctx;  
+        _ctx = ctx;
     }
 
     public IReadOnlyList<MaterialEntity> GetAll() {

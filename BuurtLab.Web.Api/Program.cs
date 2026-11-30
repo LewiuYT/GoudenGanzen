@@ -34,7 +34,8 @@ public class Program {
             if (pendingMigrations.Any()) {
                 try {
                     context.Database.Migrate();
-                } catch (Exception migrationEx) {
+                }
+                catch (Exception migrationEx) {
                     Console.WriteLine($"Migration failed, using EnsureCreated: {migrationEx.Message}");
                 }
             }
@@ -42,13 +43,15 @@ public class Program {
             // Verify tables exist by querying the Materials table
             try {
                 context.Database.ExecuteSqlRaw("SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N''Materials''");
-            } catch {
+            }
+            catch {
                 // If the table doesn''t exist even after EnsureCreated, force a full recreation
                 Console.WriteLine("Materials table not found, recreating database...");
                 context.Database.EnsureDeleted();
                 context.Database.EnsureCreated();
             }
-        } catch (Exception ex) {
+        }
+        catch (Exception ex) {
             Console.WriteLine($"Database initialization error: {ex.Message}");
             throw;
         }
@@ -74,6 +77,6 @@ public class Program {
 
         app.Run();
 
-        
+
     }
 }
