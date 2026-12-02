@@ -1,5 +1,6 @@
 ﻿using BuurtLab.Web.Data.Entities;
 using BuurtLab.Web.Data.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
@@ -10,11 +11,11 @@ public class BorrowerRepository : IBorrowerRepository {
     }
 
     public IReadOnlyList<BorrowerEntity> GetAll() {
-        return _ctx.BorrowerEntities.ToList();
+        return _ctx.BorrowerEntities.AsNoTracking().ToList();
     }
 
     public BorrowerEntity? GetById(int id) {
-        return _ctx.BorrowerEntities.FirstOrDefault(m => m.Id == id);
+        return _ctx.BorrowerEntities.AsNoTracking().FirstOrDefault(m => m.Id == id);
     }
 
     public BorrowerEntity Add(BorrowerEntity borrower) {

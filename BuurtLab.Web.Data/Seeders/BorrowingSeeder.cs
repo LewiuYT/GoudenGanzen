@@ -3,21 +3,32 @@ namespace BuurtLab.Web.Data.Seeders;
 
 public class BorrowingSeeder {
     private readonly BuurtLabContext _ctx;
-    public BorrowingSeeder() {
-        _ctx = new BuurtLabContext();
+    public BorrowingSeeder(BuurtLabContext ctx) {
+        _ctx = ctx;
     }
     public void Seed() {
         if (_ctx.BorrowingEntities.Any()) {
             return;
         }
+
+        var borrowerIds = _ctx.BorrowerEntities
+            .OrderBy(b => b.Id)
+            .Select(b => b.Id)
+            .Take(2)
+            .ToList();
+
+        if (borrowerIds.Count < 2) {
+            return;
+        }
+
         var borrowing1 = new BorrowingEntity() {
-            BorrowerId = 1,
+            BorrowerId = borrowerIds[0],
             LoanDurationDays = 7,
             DueDate = DateTime.Now.AddDays(7),
             BorrowedAt = DateTime.Now
         };
         var borrowing2 = new BorrowingEntity() {
-            BorrowerId = 2,
+            BorrowerId = borrowerIds[1],
             LoanDurationDays = 14,
             DueDate = DateTime.Now.AddDays(14),
             BorrowedAt = DateTime.Now

@@ -56,7 +56,9 @@
                 <MudTd>
                     <MudDatePicker @bind-Date="_inlineReturnedAtDate" />
                 </MudTd>
-                <MudTd>@_inlineBorrowingModel.LoanDurationDays</MudTd>
+                <MudTd>
+                    <MudNumericField T="int" @bind-Value="_inlineBorrowingModel.LoanDurationDays" Min="1" Max="365" />
+                </MudTd>
                 <MudTd></MudTd>
             }
             else if (context != null && _editingId == context.Id && editModel is not null) {
@@ -79,9 +81,9 @@
                 </MudTd>
                 <MudTd>
                     <MudDatePicker @bind-Date="_editReturnedAtDate" />
-                </MudTd>
-                <MudTd>@editModel.LoanDurationDays</MudTd>
-                <MudTd>
+                    <MudTd>
+                        <MudNumericField T="int" @bind-Value="editModel.LoanDurationDays" Min="1" Max="365" />
+                    </MudTd>>
                     <MudButton Variant="Variant.Filled" Color="Color.Success" Size="Size.Small" OnClick="Save">Save</MudButton>
                     <MudButton Variant="Variant.Text" Color="Color.Secondary" Size="Size.Small" OnClick="CancelEdit">Cancel</MudButton>
                 </MudTd>

@@ -23,8 +23,8 @@ public class BuurtLabContext : DbContext {
         modelBuilder.Entity<MaterialEntity>(entity => {
             entity.ToTable("Materials");
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Description).IsRequired().HasMaxLength(250);
+            entity.Property(e => e.Name);
+            entity.Property(e => e.Description);
 
             // Configure many-to-many relationship with Borrowing
             entity.HasMany(e => e.Borrowings)
@@ -46,13 +46,13 @@ public class BuurtLabContext : DbContext {
         modelBuilder.Entity<BorrowerEntity>(entity => {
             entity.ToTable("Borrowers");
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.LastName).IsRequired().HasMaxLength(50);
-            entity.Property(e => e.FirstName).IsRequired().HasMaxLength(50);
-            entity.Property(e => e.PhoneNumber).IsRequired().HasMaxLength(20);
-            entity.Property(e => e.Email).IsRequired();
-            entity.Property(e => e.Street).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.City).IsRequired().HasMaxLength(50);
-            entity.Property(e => e.PostalCode).IsRequired().HasMaxLength(10);
+            entity.Property(e => e.LastName);
+            entity.Property(e => e.FirstName);
+            entity.Property(e => e.PhoneNumber);
+            entity.Property(e => e.Email);
+            entity.Property(e => e.Street);
+            entity.Property(e => e.City);
+            entity.Property(e => e.PostalCode);
         });
 
         // Configure Borrowing entity

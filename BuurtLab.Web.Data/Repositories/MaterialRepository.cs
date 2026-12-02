@@ -1,5 +1,6 @@
 ﻿using BuurtLab.Web.Data.Entities;
 using BuurtLab.Web.Data.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
@@ -10,11 +11,11 @@ public class MaterialRepository : IMaterialRepository {
     }
 
     public IReadOnlyList<MaterialEntity> GetAll() {
-        return _ctx.MaterialEntities.ToList();
+        return _ctx.MaterialEntities.AsNoTracking().ToList();
     }
 
     public MaterialEntity? GetById(int id) {
-        return _ctx.MaterialEntities.FirstOrDefault(m => m.Id == id);
+        return _ctx.MaterialEntities.AsNoTracking().FirstOrDefault(m => m.Id == id);
     }
 
     public MaterialEntity Add(MaterialEntity material) {

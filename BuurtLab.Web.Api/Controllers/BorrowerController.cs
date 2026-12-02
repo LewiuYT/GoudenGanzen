@@ -1,7 +1,6 @@
-using AutoMapper;
-using BuurtLab.Web.Business.Services;
-using BuurtLab.Web.Data.Interfaces;
+using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Models.Models;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuurtLab.Web.Api.Controllers;
@@ -9,15 +8,12 @@ namespace BuurtLab.Web.Api.Controllers;
 [ApiController]
 [Route("API/V1/[controller]")]
 public class BorrowerController : ControllerBase {
-    private readonly IBorrowerRepository _repository;
-    private readonly IMapper _mapper;
-    private readonly BorrowerService _service;
+    private readonly IBorrowerService _service;
+    private readonly IValidator<BorrowerCreateModel> _validator;
 
-
-    public BorrowerController(IBorrowerRepository repository, IMapper mapper) {
-        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
-        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
-        _service = new BorrowerService(_repository, _mapper);
+    public BorrowerController(IBorrowerService service, IValidator<BorrowerCreateModel> validator) {
+        _service = service ?? throw new ArgumentNullException(nameof(service));
+        _validator = validator ?? throw new ArgumentNullException(nameof(validator));
     }
 
     [HttpGet(Name = "GetAllBorrowers")]
@@ -27,7 +23,10 @@ public class BorrowerController : ControllerBase {
 
     [HttpGet("SelectList", Name = "BorrowerSelectList")]
     public IActionResult GetBorrowerSelectList() {
-        var result = _service.GetBorrowerSelectList().Select(x => new SelectListItem { Id = x.Id, DisplayText = $"{x.FirstName} {x.LastName} {x.Street} {x.PostalCode} {x.City}", });
+        var result = _service.GetAll().Select(x => new SelectListItem {
+            Id = x.Id,
+            DisplayText = $"{x.FirstName} {x.LastName} {x.Street} {x.PostalCode} {x.City}"
+        });
         return Ok(result);
     }
 
@@ -42,8 +41,12 @@ public class BorrowerController : ControllerBase {
 
     [HttpPost(Name = "CreateBorrower")]
     public IActionResult CreateBorrower([FromBody] BorrowerCreateModel borrower) {
-        var borrowerModel = new BorrowerModel {
-            Id = _service.GetAll().Count > 0 ? _service.GetAll().Max(b => b.Id) + 1 : 1,
+        var validation = _validator.Validate(borrower);
+        if (!validation.IsValid) {
+            return BadRequest(string.Join(" ", validation.Errors.Select(e => e.ErrorMessage)));
+        }
+
+        var created = _service.Add(new BorrowerModel {
             FirstName = borrower.FirstName,
             LastName = borrower.LastName,
             PhoneNumber = borrower.PhoneNumber,
@@ -51,25 +54,29 @@ public class BorrowerController : ControllerBase {
             Street = borrower.Street,
             PostalCode = borrower.PostalCode,
             City = borrower.City
-        };
-        _service.Add(borrowerModel);
-        return Created($"/api/v1/borrowers/{borrowerModel.Id}", borrowerModel);
+        });
+
+        return CreatedAtRoute("GetBorrowerById", new { id = created.Id }, created);
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{id}", Name = "UpdateBorrower")]
     public IActionResult UpdateBorrower(int id, [FromBody] BorrowerModel borrower) {
-        var existingBorrower = _service.GetById(id);
-        if (existingBorrower == null) {
+        var existing = _service.GetById(id);
+        if (existing == null) {
             return NotFound();
         }
 
-        existingBorrower.FirstName = borrower.FirstName;
-        existingBorrower.LastName = borrower.LastName;
-        existingBorrower.PhoneNumber = borrower.PhoneNumber;
-        existingBorrower.Email = borrower.Email;
-        existingBorrower.Street = borrower.Street;
-        existingBorrower.PostalCode = borrower.PostalCode;
-        existingBorrower.City = borrower.City;
+        var validation = _validator.Validate(borrower);
+        if (!validation.IsValid) {
+            return BadRequest(string.Join(" ", validation.Errors.Select(e => e.ErrorMessage)));
+        }
+
+        existing.FirstName = borrower.FirstName;
+        existing.LastName = borrower.LastName;
+        existing.Email = borrower.Email;
+        existing.PhoneNumber = borrower.PhoneNumber;
+        _service.Update(existing);
+
         return NoContent();
     }
 

@@ -19,64 +19,28 @@ public class Program {
         builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
 
         builder.Services.AddValidatorsFromAssemblyContaining<BorrowerValidator>();
-        builder.Services.AddValidatorsFromAssemblyContaining<BorrowingValidator>();
-
-        // Initialize and seed database
-        var serviceProvider = builder.Services.BuildServiceProvider();
-        var context = serviceProvider.GetRequiredService<BuurtLabContext>();
-
-        try {
-            // First, ensure the database exists
-            context.Database.EnsureCreated();
-
-            // Try to apply pending migrations
-            var pendingMigrations = context.Database.GetPendingMigrations().ToList();
-            if (pendingMigrations.Any()) {
-                try {
-                    context.Database.Migrate();
-                }
-                catch (Exception migrationEx) {
-                    Console.WriteLine($"Migration failed, using EnsureCreated: {migrationEx.Message}");
-                }
-            }
-
-            // Verify tables exist by querying the Materials table
-            try {
-                context.Database.ExecuteSqlRaw("SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N''Materials''");
-            }
-            catch {
-                // If the table doesn''t exist even after EnsureCreated, force a full recreation
-                Console.WriteLine("Materials table not found, recreating database...");
-                context.Database.EnsureDeleted();
-                context.Database.EnsureCreated();
-            }
-        }
-        catch (Exception ex) {
-            Console.WriteLine($"Database initialization error: {ex.Message}");
-            throw;
-        }
-
-        // Seed initial data
-        var materialSeeder = new MaterialSeeder(context);
-        materialSeeder.Seed();
-
-        var borrowerSeeder = new BorrowerSeeder();
-        borrowerSeeder.Seed();
-
-        var borrowingSeeder = new BorrowingSeeder();
-        borrowingSeeder.Seed();
 
         var app = builder.Build();
 
+        // Create/update the database from the migrations, then seed it.
+        // Runs after Build() so it uses the real DI container (and does not run
+        // when the EF tools, e.g. Add-Migration, only build the host).
+        using (var scope = app.Services.CreateScope()) {
+            var context = scope.ServiceProvider.GetRequiredService<BuurtLabContext>();
+
+            context.Database.Migrate();
+
+            new MaterialSeeder(context).Seed();
+            new BorrowerSeeder(context).Seed();
+            new BorrowingSeeder(context).Seed();
+        }
+
         app.UseSwagger();
         app.UseSwaggerUI();
-
 
         app.UseHttpsRedirection();
         app.MapControllers();
 
         app.Run();
-
-
     }
 }

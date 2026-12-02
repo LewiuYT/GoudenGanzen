@@ -1,5 +1,6 @@
 using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Models.Models;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuurtLab.Web.Api.Controllers;
@@ -8,9 +9,11 @@ namespace BuurtLab.Web.Api.Controllers;
 [Route("API/V1/[controller]")]
 public class BorrowingController : ControllerBase {
     private readonly IBorrowingService _service;
+    private readonly IValidator<BorrowingCreateModel> _validator;
 
-    public BorrowingController(IBorrowingService service) {
+    public BorrowingController(IBorrowingService service, IValidator<BorrowingCreateModel> validator) {
         _service = service ?? throw new ArgumentNullException(nameof(service));
+        _validator = validator ?? throw new ArgumentNullException(nameof(validator));
     }
 
     [HttpGet]
@@ -18,7 +21,7 @@ public class BorrowingController : ControllerBase {
         return Ok(_service.GetAll());
     }
 
-    [HttpGet("{id}")]
+    [HttpGet("{id}", Name = "GetBorrowingById")]
     public ActionResult<BorrowingModel> GetById(int id) {
         var borrowing = _service.GetById(id);
         if (borrowing == null) {
@@ -29,55 +32,43 @@ public class BorrowingController : ControllerBase {
 
     [HttpPost(Name = "CreateBorrowing")]
     public IActionResult CreateBorrowing([FromBody] BorrowingCreateModel borrowing) {
+        var validation = _validator.Validate(borrowing);
+        if (!validation.IsValid) {
+            return BadRequest(string.Join(" ", validation.Errors.Select(e => e.ErrorMessage)));
+        }
 
-        var borrowingModel = new BorrowingModel {
-            Id = _service.GetAll().Count > 0 ? _service.GetAll().Max(m => m.Id) + 1 : 1,
+        var created = _service.Add(new BorrowingModel {
             BorrowerId = borrowing.BorrowerId,
             MaterialId = borrowing.MaterialId,
             BorrowedAt = borrowing.BorrowedAt,
             LoanDurationDays = borrowing.LoanDurationDays,
             ReturnedAt = borrowing.ReturnedAt,
-            DueDate = borrowing.BorrowedAt.AddDays(borrowing.LoanDurationDays),
-        };
-        if (borrowing.BorrowerId < 0 || borrowing.MaterialId < 0) {
-            return BadRequest("Your Id must be greater than 0.");
-        }
-        if (borrowing.BorrowedAt > DateTime.Now) {
-            return BadRequest("BorrowedAt cannot be in the future.");
-        }
-        if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value > DateTime.Now) {
-            return BadRequest("ReturnedAt cannot be in the future.");
-        }
-        if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt) {
-            return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
-        }
-        _service.Add(borrowingModel);
-        return Created($"/api/v1/borrowings/{borrowingModel.Id}", borrowingModel);
+            DueDate = borrowing.BorrowedAt.AddDays(borrowing.LoanDurationDays)
+        });
+
+        return CreatedAtRoute("GetBorrowingById", new { id = created.Id }, created);
     }
 
-    [HttpPut()]
-    public IActionResult UpdateBorrowing([FromBody] BorrowingModel borrowing) {
-        var existingBorrowing = _service.GetById(borrowing.Id);
-        if (existingBorrowing == null) {
+    [HttpPut("{id}", Name = "UpdateBorrowing")]
+    public IActionResult UpdateBorrowing(int id, [FromBody] BorrowingModel borrowing) {
+        var existing = _service.GetById(id);
+        if (existing == null) {
             return NotFound();
         }
-        existingBorrowing.BorrowerId = borrowing.BorrowerId;
-        existingBorrowing.MaterialId = borrowing.MaterialId;
-        existingBorrowing.BorrowedAt = borrowing.BorrowedAt;
-        existingBorrowing.ReturnedAt = borrowing.ReturnedAt;
 
-        if (borrowing.BorrowerId < 0 || borrowing.MaterialId < 0) {
-            return BadRequest("Your Id must be greater than 0.");
+        var validation = _validator.Validate(borrowing);
+        if (!validation.IsValid) {
+            return BadRequest(string.Join(" ", validation.Errors.Select(e => e.ErrorMessage)));
         }
-        if (borrowing.BorrowedAt > DateTime.Now) {
-            return BadRequest("BorrowedAt cannot be in the future.");
-        }
-        if (borrowing.ReturnedAt.HasValue && borrowing.ReturnedAt.Value < borrowing.BorrowedAt) {
-            return BadRequest("ReturnedAt cannot be earlier than BorrowedAt.");
-        }
-        if (string.IsNullOrWhiteSpace(borrowing.BorrowedAt.ToString()) || string.IsNullOrWhiteSpace(borrowing.ReturnedAt?.ToString())) {
-            return BadRequest();
-        }
+
+        existing.BorrowerId = borrowing.BorrowerId;
+        existing.MaterialId = borrowing.MaterialId;
+        existing.BorrowedAt = borrowing.BorrowedAt;
+        existing.ReturnedAt = borrowing.ReturnedAt;
+        existing.LoanDurationDays = borrowing.LoanDurationDays;
+        existing.DueDate = existing.BorrowedAt.AddDays(existing.LoanDurationDays);
+        _service.Update(existing);
+
         return NoContent();
     }
 
@@ -91,5 +82,4 @@ public class BorrowingController : ControllerBase {
         _service.Delete(id);
         return NoContent();
     }
-
 }
