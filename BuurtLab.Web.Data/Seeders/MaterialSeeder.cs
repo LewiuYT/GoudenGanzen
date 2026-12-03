@@ -2,9 +2,9 @@
 namespace BuurtLab.Web.Data.Seeders;
 
 public class MaterialSeeder {
-    private readonly BuurtLabDbContext _ctx;
+    private readonly BuurtLabDBContext _ctx;
 
-    public MaterialSeeder(BuurtLabDbContext ctx) {
+    public MaterialSeeder(BuurtLabDBContext ctx) {
         _ctx = ctx;
     }
     public void Seed() {

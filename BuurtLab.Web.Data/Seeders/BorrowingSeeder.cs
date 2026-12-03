@@ -3,8 +3,8 @@ using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data.Seeders;
 
 public class BorrowingSeeder {
-    private readonly BuurtLabContext _ctx;
-    public BorrowingSeeder(BuurtLabContext ctx) {
+    private readonly BuurtLabDBContext _ctx;
+    public BorrowingSeeder(BuurtLabDBContext ctx) {
         _ctx = ctx;
     }
     public void Seed() {

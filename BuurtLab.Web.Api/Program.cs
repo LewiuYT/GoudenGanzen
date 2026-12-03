@@ -18,15 +18,14 @@ public class Program {
         builder.Services.AddScoped<IBorrowerRepository, BorrowerRepository>();
         builder.Services.AddScoped<IBorrowingRepository, BorrowingRepository>();
 
+        builder.Services.AddDbContext<BuurtLabDBContext>(options =>
+            options.UseSqlServer(builder.Configuration.GetConnectionString("BuurtLab")));
+
         builder.Services.AddValidatorsFromAssemblyContaining<BorrowerValidator>();
 
         var app = builder.Build();
-
-        // Create/update the database from the migrations, then seed it.
-        // Runs after Build() so it uses the real DI container (and does not run
-        // when the EF tools, e.g. Add-Migration, only build the host).
         using (var scope = app.Services.CreateScope()) {
-            var context = scope.ServiceProvider.GetRequiredService<BuurtLabContext>();
+            var context = scope.ServiceProvider.GetRequiredService<BuurtLabDBContext>();
 
             context.Database.Migrate();
 
@@ -34,7 +33,6 @@ public class Program {
             new BorrowerSeeder(context).Seed();
             new BorrowingSeeder(context).Seed();
         }
-
         app.UseSwagger();
         app.UseSwaggerUI();
 
@@ -43,4 +41,6 @@ public class Program {
 
         app.Run();
     }
+
+
 }

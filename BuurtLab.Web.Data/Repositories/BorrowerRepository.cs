@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data.Repositories;
 
 public class BorrowerRepository : IBorrowerRepository {
-    private readonly BuurtLabContext _ctx;
-    public BorrowerRepository(BuurtLabContext ctx) {
+    private readonly BuurtLabDBContext _ctx;
+    public BorrowerRepository(BuurtLabDBContext ctx) {
         _ctx = ctx;
     }
 

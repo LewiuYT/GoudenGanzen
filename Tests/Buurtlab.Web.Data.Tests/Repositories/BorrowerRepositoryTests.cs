@@ -1,22 +1,23 @@
 ﻿using AwesomeAssertions;
 using BuurtLab.Web.Data.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace BuurtLab.Web.Data.Tests.Repositories
 {
     public class BorrowerRepositoryTests
     {
-        private readonly BuurtLabDbContext _ctx;
+        private readonly BuurtLabDBContext _ctx;
         private readonly BorrowerRepository _repository;
 
         public BorrowerRepositoryTests()
         {
-            var options = new DbContextOptionsBuilder<BuurtLabDbContext>()
+            var options = new DbContextOptionsBuilder<BuurtLabDBContext>() 
                 .UseInMemoryDatabase($"tests-{Guid.NewGuid()}")
                 .Options;
-            _ctx = new BuurtLabDbContext(options);
+            _ctx = new BuurtLabDBContext(options);
 
-            _repository = new BorrowerRepository(options);
+            _repository = new BorrowerRepository(_ctx);
 
         }
 

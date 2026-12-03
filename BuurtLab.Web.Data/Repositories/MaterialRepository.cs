@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data.Repositories;
 
 public class MaterialRepository : IMaterialRepository {
-    private readonly BuurtLabContext _ctx;
-    public MaterialRepository(BuurtLabContext ctx) {
+    private readonly BuurtLabDBContext _ctx;
+    public MaterialRepository(BuurtLabDBContext ctx) {
         _ctx = ctx;
     }
 

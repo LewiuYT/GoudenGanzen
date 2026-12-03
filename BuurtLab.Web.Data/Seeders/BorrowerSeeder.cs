@@ -3,9 +3,9 @@
 namespace BuurtLab.Web.Data.Seeders;
 
 public class BorrowerSeeder {
-    private readonly BuurtLabContext _ctx;
+    private readonly BuurtLabDBContext _ctx;
 
-    public BorrowerSeeder(BuurtLabContext ctx) {
+    public BorrowerSeeder(BuurtLabDBContext ctx) {
         _ctx = ctx;
     }
     public void Seed() {

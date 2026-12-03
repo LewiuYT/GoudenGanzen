@@ -7,17 +7,17 @@ namespace BuurtLab.Web.Data.Tests.Repositories
 {
     public class MaterialRepositoryTests
     {
-        private readonly BuurtLabDbContext _ctx;
+        private readonly BuurtLabDBContext _ctx;
         private readonly MaterialRepository _repository;
 
         public MaterialRepositoryTests()
         {
-            var options = new DbContextOptionsBuilder<BuurtLabDbContext>()
+            var options = new DbContextOptionsBuilder<BuurtLabDBContext>()
                 .UseInMemoryDatabase($"tests-{Guid.NewGuid()}")
                 .Options;
-            _ctx = new BuurtLabDbContext(options);
+            _ctx = new BuurtLabDBContext(options);
 
-            _repository = new MaterialRepository(options);
+            _repository = new MaterialRepository(_ctx);
 
             _ctx.MaterialEntities.Add(new Entities.MaterialEntity
             {
