@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace BuurtLab.Web.Data.Migrations
 {
-    [DbContext(typeof(BuurtLabContext))]
+    [DbContext(typeof(BuurtLabDbContext))]
     partial class BuurtLabContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

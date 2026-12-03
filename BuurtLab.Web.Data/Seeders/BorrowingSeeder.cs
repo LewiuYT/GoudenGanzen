@@ -1,4 +1,5 @@
 ﻿using BuurtLab.Web.Data.Entities;
+using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data.Seeders;
 
 public class BorrowingSeeder {

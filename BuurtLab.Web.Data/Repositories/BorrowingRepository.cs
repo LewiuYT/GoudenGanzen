@@ -13,21 +13,16 @@ public class BorrowingRepository : IBorrowingRepository {
 
     public IList<BorrowingEntity> GetAll() {
         return _ctx.BorrowingEntities
-            .AsNoTracking()
-            .Include(b => b.Borrower)
-            .Include(b => b.Materials)
             .ToList();
     }
 
     public BorrowingEntity? GetById(int id) {
         return _ctx.BorrowingEntities
-            .AsNoTracking()
-            .Include(b => b.Borrower)
-            .Include(b => b.Materials)
             .FirstOrDefault(b => b.Id == id);
     }
 
-    public BorrowingEntity Create(BorrowingEntity borrowing) {
+    public BorrowingEntity Add(BorrowingEntity borrowing)
+    {
         _ctx.BorrowingEntities.Add(borrowing);
         _ctx.SaveChanges();
 

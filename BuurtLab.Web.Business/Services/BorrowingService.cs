@@ -33,7 +33,7 @@ public class BorrowingService : IBorrowingService {
 
     public BorrowingModel Add(BorrowingModel borrowing) {
         var borrowingEntity = _mapper.ToEntity(borrowing);
-        var createdBorrowing = _repository.Create(borrowingEntity);
+        var createdBorrowing = _repository.Add(borrowingEntity);
 
         return _mapper.ToModel(createdBorrowing);
     }
