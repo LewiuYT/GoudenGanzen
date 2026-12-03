@@ -1,26 +1,20 @@
 ﻿using BuurtLab.Web.Data.Entities;
-using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Seeders;
 
-public class BorrowerSeeder
-{
-    private readonly BuurtLabDbContext _ctx;
+public class BorrowerSeeder {
+    private readonly BuurtLabDBContext _ctx;
 
-    public BorrowerSeeder(DbContextOptions<BuurtLabDbContext> options)
-    {
-        _ctx = new BuurtLabDbContext(options);
+    public BorrowerSeeder(BuurtLabDBContext ctx) {
+        _ctx = ctx;
     }
-    public void Seed()
-    {
+    public void Seed() {
 
-        if (_ctx.BorrowerEntities.Any())
-        {
+        if (_ctx.BorrowerEntities.Any()) {
             return;
         }
 
-        var Borrower1 = new BorrowerEntity()
-        {
+        var Borrower1 = new BorrowerEntity() {
             LastName = "Jan",
             FirstName = "jones",
             PhoneNumber = "1234567890",
@@ -29,8 +23,7 @@ public class BorrowerSeeder
             City = "Anytown",
             PostalCode = "12345",
         };
-        var Borrower2 = new BorrowerEntity()
-        {
+        var Borrower2 = new BorrowerEntity() {
             LastName = "goud",
             FirstName = "Smith",
             PhoneNumber = "0987654321",
@@ -39,8 +32,7 @@ public class BorrowerSeeder
             City = "Othertown",
             PostalCode = "67890",
         };
-        var Borrower3 = new BorrowerEntity()
-        {
+        var Borrower3 = new BorrowerEntity() {
             LastName = "dieder",
             FirstName = "Johnson",
             PhoneNumber = "1122334455",
@@ -49,8 +41,7 @@ public class BorrowerSeeder
             City = "Sometown",
             PostalCode = "54321",
         };
-        var Borrower4 = new BorrowerEntity()
-        {
+        var Borrower4 = new BorrowerEntity() {
             LastName = "pieter",
             FirstName = "pieter",
             PhoneNumber = "5566778899",

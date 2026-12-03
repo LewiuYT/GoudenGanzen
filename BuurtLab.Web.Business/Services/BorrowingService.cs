@@ -1,59 +1,50 @@
-﻿using BuurtLab.Web.Business.Interfaces;
-using BuurtLab.Web.Business.Mappers;
-using BuurtLab.Web.Data.Repositories;
+﻿using AutoMapper;
+using BuurtLab.Web.Business.Interfaces;
+using BuurtLab.Web.Data.Entities;
+using BuurtLab.Web.Data.Interfaces;
 using BuurtLab.Web.Models.Models;
 
 namespace BuurtLab.Web.Business.Services;
 
-public class BorrowingService : IBorrowingService
-{
-    private readonly BorrowingRepository _repository;
-    private readonly BorrowingMapper _mapper;
+public class BorrowingService : IBorrowingService {
+    private readonly IBorrowingRepository _repository;
+    private readonly IMapper _mapper;
 
-    public BorrowingService(
-        BorrowingRepository repository,
-        BorrowingMapper mapper)
-    {
-        _repository = repository;
-        _mapper = mapper;
+    public BorrowingService(IBorrowingRepository repository, IMapper mapper) {
+        _repository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
     }
 
-    public BorrowingModel? GetById(int id)
-    {
+    public BorrowingModel? GetById(int id) {
         var borrowing = _repository.GetById(id);
 
-        if (borrowing == null)
-        {
+        if (borrowing == null) {
             return null;
         }
 
-        return _mapper.ToModel(borrowing);
+        return _mapper.Map<BorrowingModel>(borrowing);
     }
 
-    public IList<BorrowingModel> GetAll()
-    {
+    public IList<BorrowingModel> GetAll() {
         var borrowings = _repository.GetAll();
-        return borrowings.Select(_mapper.ToModel).ToList();
+        return borrowings.Select(_mapper.Map<BorrowingModel>).ToList();
     }
 
-    public BorrowingModel Add(BorrowingModel borrowing)
-    {
-        var borrowingEntity = _mapper.ToEntity(borrowing);
+    public BorrowingModel Add(BorrowingModel borrowing) {
+        var borrowingEntity = _mapper.Map<BorrowingEntity>(borrowing);
         var createdBorrowing = _repository.Add(borrowingEntity);
 
-        return _mapper.ToModel(createdBorrowing);
+        return _mapper.Map<BorrowingModel>(createdBorrowing);
     }
 
-    public BorrowingModel Update(BorrowingModel borrowing)
-    {
-        var borrowingEntity = _mapper.ToEntity(borrowing);
+    public BorrowingModel Update(BorrowingModel borrowing) {
+        var borrowingEntity = _mapper.Map<BorrowingEntity>(borrowing);
         var updatedBorrowing = _repository.Update(borrowingEntity);
 
-        return _mapper.ToModel(updatedBorrowing);
+        return _mapper.Map<BorrowingModel>(updatedBorrowing);
     }
 
-    public bool Delete(int id)
-    {
+    public bool Delete(int id) {
         return _repository.Delete(id);
     }
 }

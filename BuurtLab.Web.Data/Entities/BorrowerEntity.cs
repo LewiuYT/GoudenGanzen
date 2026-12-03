@@ -4,7 +4,7 @@ namespace BuurtLab.Web.Data.Entities;
 
 public class BorrowerEntity {
 
-    [ Key ]
+    [Key]
     public int Id { get; set; }
     [Required]
     [StringLength(50)]
@@ -18,7 +18,7 @@ public class BorrowerEntity {
     [Required]
     [EmailAddress]
     public string Email { get; set; }
-    
+
     [Required]
     [StringLength(100)]
     public string Street { get; set; }

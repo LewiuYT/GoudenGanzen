@@ -2,8 +2,7 @@
 
 namespace BuurtLab.Web.Business.Interfaces;
 
-public interface IBorrowerService
-{
+public interface IBorrowerService {
     IReadOnlyList<BorrowerModel> GetAll();
     BorrowerModel? GetById(int id);
     BorrowerModel Add(BorrowerModel borrower);

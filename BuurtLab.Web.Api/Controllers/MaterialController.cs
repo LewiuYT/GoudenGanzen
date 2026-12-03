@@ -1,5 +1,6 @@
 using BuurtLab.Web.Business.Interfaces;
 using BuurtLab.Web.Models.Models;
+using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuurtLab.Web.Api.Controllers;
@@ -8,9 +9,11 @@ namespace BuurtLab.Web.Api.Controllers;
 [Route("API/V1/[controller]")]
 public class MaterialController : ControllerBase {
     private readonly IMaterialService _service;
+    private readonly IValidator<MaterialCreateModel> _validator;
 
-    public MaterialController(IMaterialService service) {
+    public MaterialController(IMaterialService service, IValidator<MaterialCreateModel> validator) {
         _service = service ?? throw new ArgumentNullException(nameof(service));
+        _validator = validator ?? throw new ArgumentNullException(nameof(validator));
     }
 
     [HttpGet(Name = "GetAllMaterials")]
@@ -18,10 +21,10 @@ public class MaterialController : ControllerBase {
         return Ok(_service.GetAll());
     }
 
-    [HttpGet("SelectList" , Name ="MaterialSelectList")]
-    public IActionResult GetMaterialSelectList()
-    {
-        var result = _service.GetAll().Select(x => new SelectListItem { Id = x.Id , DisplayText = x.Name });
+    [HttpGet("SelectList", Name = "MaterialSelectList")]
+    public IActionResult GetMaterialSelectList() {
+        var result = _service.GetAll()
+            .Select(x => new SelectListItem { Id = x.Id, DisplayText = x.Name });
         return Ok(result);
     }
 
@@ -36,24 +39,35 @@ public class MaterialController : ControllerBase {
 
     [HttpPost(Name = "CreateMaterial")]
     public IActionResult CreateMaterial([FromBody] MaterialCreateModel material) {
-        var materialModel = new MaterialModel {
-            Id = _service.GetAll().Count > 0 ? _service.GetAll().Max(m => m.Id) + 1 : 1,
+        var validation = _validator.Validate(material);
+        if (!validation.IsValid) {
+            return BadRequest(string.Join(" ", validation.Errors.Select(e => e.ErrorMessage)));
+        }
+
+        var created = _service.Add(new MaterialModel {
             Name = material.Name,
             Description = material.Description
-        };
-        _service.Add(materialModel);
-        return Created($"/api/v1/materials/{materialModel.Id}", materialModel);
+        });
+
+        return CreatedAtRoute("GetMaterialById", new { id = created.Id }, created);
     }
 
-    [HttpPut("{id}")]
+    [HttpPut("{id}", Name = "UpdateMaterial")]
     public IActionResult UpdateMaterial(int id, [FromBody] MaterialModel material) {
-        var existingMaterial = _service.GetById(id);
-        if (existingMaterial == null) {
+        var existing = _service.GetById(id);
+        if (existing == null) {
             return NotFound();
         }
 
-        existingMaterial.Name = material.Name;
-        existingMaterial.Description = material.Description;
+        var validation = _validator.Validate(material);
+        if (!validation.IsValid) {
+            return BadRequest(string.Join(" ", validation.Errors.Select(e => e.ErrorMessage)));
+        }
+
+        existing.Name = material.Name;
+        existing.Description = material.Description;
+        _service.Update(existing);
+
         return NoContent();
     }
 

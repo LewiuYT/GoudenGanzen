@@ -9,8 +9,12 @@ namespace BuurtLab.Web.Business;
 public static class ServiceCollectionExtensions {
 
     public static IServiceCollection AddBusinessServices(this IServiceCollection services) {
-        services.AddScoped<BuurtLabDbContext>();
+        services.AddScoped<MaterialMapperProfile>();
+        services.AddScoped<BorrowerMapperProfile>();
+        services.AddScoped<BorrowingMapperProfile>();
         services.AddScoped<IMaterialService, MaterialService>();
+        services.AddScoped<IBorrowerService, BorrowerService>();
+        services.AddScoped<IBorrowingService, BorrowingService>();
 
         services.AddAutoMapper(cfg => { }, typeof(MaterialMapperProfile));
 

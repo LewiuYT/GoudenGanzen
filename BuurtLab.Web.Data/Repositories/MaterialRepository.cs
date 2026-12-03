@@ -5,17 +5,17 @@ using Microsoft.EntityFrameworkCore;
 namespace BuurtLab.Web.Data.Repositories;
 
 public class MaterialRepository : IMaterialRepository {
-    private readonly BuurtLabDbContext _ctx;
-    public MaterialRepository(DbContextOptions<BuurtLabDbContext> options) {
-        _ctx = new BuurtLabDbContext(options);
+    private readonly BuurtLabDBContext _ctx;
+    public MaterialRepository(BuurtLabDBContext ctx) {
+        _ctx = ctx;
     }
 
     public IReadOnlyList<MaterialEntity> GetAll() {
-        return _ctx.MaterialEntities.ToList();
+        return _ctx.MaterialEntities.AsNoTracking().ToList();
     }
 
     public MaterialEntity? GetById(int id) {
-        return _ctx.MaterialEntities.FirstOrDefault(m => m.Id == id);
+        return _ctx.MaterialEntities.AsNoTracking().FirstOrDefault(m => m.Id == id);
     }
 
     public MaterialEntity Add(MaterialEntity material) {

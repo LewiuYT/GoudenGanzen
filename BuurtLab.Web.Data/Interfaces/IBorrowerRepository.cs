@@ -2,8 +2,7 @@
 
 namespace BuurtLab.Web.Data.Interfaces;
 
-public interface IBorrowerRepository
-{
+public interface IBorrowerRepository {
     IReadOnlyList<BorrowerEntity> GetAll();
     BorrowerEntity? GetById(int id);
     BorrowerEntity Add(BorrowerEntity borrower);

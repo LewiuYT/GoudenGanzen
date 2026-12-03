@@ -4,23 +4,19 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BuurtLab.Web.Data.Repositories;
 
-public class BorrowingRepository : IBorrowingRepository
-{
-    private readonly BuurtLabDbContext _ctx;
+public class BorrowingRepository : IBorrowingRepository {
+    private readonly BuurtLabDBContext _ctx;
 
-    public BorrowingRepository(DbContextOptions<BuurtLabDbContext> options)
-    {
-        _ctx = new BuurtLabDbContext(options);
+    public BorrowingRepository(BuurtLabDBContext ctx) {
+        _ctx = ctx;
     }
 
-    public IList<BorrowingEntity> GetAll()
-    {
+    public IList<BorrowingEntity> GetAll() {
         return _ctx.BorrowingEntities
             .ToList();
     }
 
-    public BorrowingEntity? GetById(int id)
-    {
+    public BorrowingEntity? GetById(int id) {
         return _ctx.BorrowingEntities
             .FirstOrDefault(b => b.Id == id);
     }
@@ -33,21 +29,18 @@ public class BorrowingRepository : IBorrowingRepository
         return borrowing;
     }
 
-    public BorrowingEntity Update(BorrowingEntity borrowing)
-    {
+    public BorrowingEntity Update(BorrowingEntity borrowing) {
         _ctx.BorrowingEntities.Update(borrowing);
         _ctx.SaveChanges();
 
         return borrowing;
     }
 
-    public bool Delete(int id)
-    {
+    public bool Delete(int id) {
         var borrowing = _ctx.BorrowingEntities
             .FirstOrDefault(b => b.Id == id);
 
-        if (borrowing == null)
-        {
+        if (borrowing == null) {
             return false;
         }
 

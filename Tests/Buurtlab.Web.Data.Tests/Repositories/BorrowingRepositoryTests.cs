@@ -6,17 +6,17 @@ namespace BuurtLab.Web.Data.Tests.Repositories
 {
     public class BorrowingRepositoryTests
     {
-        private readonly BuurtLabDbContext _ctx;
+        private readonly BuurtLabDBContext _ctx;
         private readonly BorrowingRepository _repository;
 
         public BorrowingRepositoryTests()
         {
-            var options = new DbContextOptionsBuilder<BuurtLabDbContext>()
+            var options = new DbContextOptionsBuilder<BuurtLabDBContext>()
                 .UseInMemoryDatabase($"tests-{Guid.NewGuid()}")
                 .Options;
-            _ctx = new BuurtLabDbContext(options);
+            _ctx = new BuurtLabDBContext(options);
 
-            _repository = new BorrowingRepository(options);
+            _repository = new BorrowingRepository(_ctx);
 
         }
 
